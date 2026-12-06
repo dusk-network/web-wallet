@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Removed
+
+### Fixed
+
+## [2.0.1] - 2026-12-06
+
+### Added
+
 - Describe the wallet to search engines and link previews: a description, a picture for shared links, and, without JavaScript, what the wallet is and its official addresses; testnet's and devnet's pages stay out of search results
 - Fold Home's Activity away where it's a column of its own, from 64rem, with a button at the end of its header: a slim rail keeps that button where it was, Home takes the width, and the same button opens it again, as this device remembers
 - Ask "Leave this payment?" before a Send with a payment in it is left, a link's or one typed, Stay the main answer
@@ -33,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Upgrade to SvelteKit 3, `cross-spawn` 7.1.2, and `ws` 8.23.1 / 7.5.14
 - Show amounts inside sends, stakes and other flows while balances are hidden, from the form and Max to the review and the result, and keep them hidden where you browse: Home, Activity, Staking's overview and what's held with Sozu, the Bridge's Transfers, saved requests, the tab's title, notifications and toasts
 - Put each stake's Unstake or Claim rewards beside its balance, quieter than the ways to stake, and on phones say what tells the two ways apart on their buttons, the full comparison behind Compare both
 - Call adding to a stake "Add to native stake" or "Add to Sozu stake", not "Stake more" and "Stake with Sozu", and put each way's button over its column in Staking's comparison
@@ -1337,6 +1348,7 @@ dusk-network/rusk#3984: https://github.com/dusk-network/rusk/issues/3984
 <!-- VERSIONS -->
 
 [Unreleased]: https://github.com/dusk-network/web-wallet/tree/main
+[2.0.1]: https://github.com/dusk-network/web-wallet/tree/web-wallet-v2.0.1
 [2.0.0]: https://github.com/dusk-network/web-wallet/tree/web-wallet-v2.0.0
 [1.8.0]: https://github.com/dusk-network/web-wallet/tree/web-wallet-v1.8.0
 [1.7.3]: https://github.com/dusk-network/web-wallet/tree/web-wallet-v1.7.3
