@@ -1,12 +1,13 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { redirect as svelteKitRedirect } from "@sveltejs/kit";
-import { base } from "$app/paths";
+import { basePath } from "$lib/navigation/addBasePath";
 
 import { redirect } from "..";
 
 vi.mock("@sveltejs/kit");
 
 describe("redirect", () => {
+  const base = basePath();
   const redirectMock = vi.mocked(svelteKitRedirect);
 
   afterEach(() => {

@@ -2,7 +2,8 @@
 
 <script>
   import { onDestroy, onMount } from "svelte";
-  import { page } from "$app/stores";
+  import { toStore } from "svelte/store";
+  import { page } from "$app/state";
 
   import { updateOperation } from "$lib/contracts";
   import { BridgeContract } from "$lib/containers";
@@ -16,8 +17,10 @@
   // shows, so its Review opens with it.
   onMount(() => gasPriceStore.keepFresh());
 
+  const pageUrl = toStore(() => page.url);
+
   // A link can open the card on a route: `?route=bsc-to-dusk`.
-  $: ({ url } = $page);
+  $: url = $pageUrl;
 </script>
 
 {#if import.meta.env.VITE_FEATURE_BRIDGE === "true" || import.meta.env.VITE_FEATURE_MIGRATE === "true"}

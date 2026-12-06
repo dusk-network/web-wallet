@@ -1,5 +1,6 @@
 <script>
-  import { page } from "$app/stores";
+  import { toStore } from "svelte/store";
+  import { page } from "$app/state";
   import { ProfileGenerator } from "@dusk/w3sper";
   import { wholeActivity } from "$lib/activity";
   import { verifiedNamesOf } from "$lib/activity/counterpartyNames";
@@ -25,7 +26,7 @@
   /**
    * How many sheets an address has open: a contact, and its form over it.
    *
-   * @param {URL} at
+   * @param {{ searchParams: Pick<URLSearchParams, "get" | "has"> }} at
    */
   const sheetsAt = (at) =>
     Number(at.searchParams.has("contact")) +
@@ -38,7 +39,7 @@
    * @param {CustomEvent<{ edit: boolean, id: string | null }>} event
    */
   function select({ detail: { edit, id } }) {
-    const next = new URL(url);
+    const next = new URL(url.href);
 
     next.searchParams.delete("contact");
     next.searchParams.delete("edit");
@@ -97,7 +98,9 @@
       .catch(() => {});
   }
 
-  $: ({ url } = $page);
+  const pageUrl = toStore(() => page.url);
+
+  $: url = $pageUrl;
   $: ({ language } = $settingsStore);
   // All of the history, not the page History has shown so far: whom the
   // profile paid, and its last payment with each, however far back.

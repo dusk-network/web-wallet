@@ -1,6 +1,7 @@
 <script>
   import { onMount } from "svelte";
-  import { page } from "$app/stores";
+  import { toStore } from "svelte/store";
+  import { page } from "$app/state";
   import {
     arrivalTitle,
     followNotificationClicks,
@@ -22,8 +23,10 @@
   // the wallet locked since, the unlock goes on to it.
   onMount(() => followNotificationClicks((href) => goto(href)));
 
+  const pageUrl = toStore(() => page.url);
+
   // Each page's own title: a payment request's page is the request's.
-  $: title = tabTitle($page.url.pathname, peekPlace());
+  $: title = tabTitle($pageUrl.pathname, peekPlace());
 
   /** @param {StorageEvent} event */
   function handleStorageChange({ key, oldValue, newValue, storageArea }) {

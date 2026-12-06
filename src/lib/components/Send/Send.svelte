@@ -3,7 +3,7 @@
 <script>
   import { amountForField, readAmount } from "@dusk-network/app-core/amounts";
   import { createEventDispatcher, onDestroy, onMount, tick } from "svelte";
-  import { get } from "svelte/store";
+  import { get, toStore } from "svelte/store";
   import {
     mdiAlertOutline,
     mdiArrowLeft,
@@ -33,7 +33,7 @@
     isDuskName,
   } from "@duskdomains/sdk/names";
   import { beforeNavigate, goto as navigateTo } from "$app/navigation";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { resolve } from "$app/paths";
   import { BALANCE_MASK } from "$lib/constants";
   import {
@@ -411,7 +411,9 @@
   // a reload goes, which keep it, nor a step of its own, as its review, at
   // the same address, nor once it's sent. Send at another address, as for
   // another person from the search, is another payment: it asks too.
-  beforeNavigate(({ cancel, delta, to, type, willUnload }) => {
+  beforeNavigate((navigation) => {
+    const { cancel, to, type, willUnload } = navigation;
+
     if (
       isLeft ||
       willUnload ||
@@ -419,8 +421,8 @@
       step === "done" ||
       !holdsPayment ||
       !get(walletStore).initialized ||
-      (to.url.pathname === $page?.url?.pathname &&
-        to.url.search === $page?.url?.search)
+      (to.url.pathname === page?.url?.pathname &&
+        to.url.search === page?.url?.search)
     ) {
       return;
     }
@@ -431,10 +433,9 @@
     cancel();
     leaving = {
       go:
-        type === "popstate" && delta
-          ? () => history.go(delta)
-          : // eslint-disable-next-line svelte/no-navigation-without-resolve -- where it was going, its base path in it
-            () => void navigateTo(to.url.href, options),
+        navigation.type === "popstate" && navigation.delta
+          ? () => history.go(navigation.delta)
+          : () => void navigateTo(to.url.href, options),
     };
   });
 
@@ -1358,7 +1359,9 @@
     }
   }
 
-  $: followHistory(Boolean($page.state?.sendReview));
+  const pageState = toStore(() => page?.state);
+
+  $: followHistory(Boolean($pageState?.sendReview));
 
   // What's typed, kept as it's typed, for as long as it hasn't gone out.
   $: typed = {
@@ -2021,7 +2024,7 @@
   // Once the send goes out, the review's step leaves the history, and the
   // browser puts the page back where the form was scrolled: the result shows
   // from its top again.
-  $: if (step === "done" && !$page?.state?.sendReview) {
+  $: if (step === "done" && !$pageState?.sendReview) {
     window.scrollTo(0, 0);
   }
 </script>
@@ -2062,7 +2065,7 @@
         reviewWhenReady = false;
       }}
     >
-      <a class="send__back" href={resolve("/dashboard/")}
+      <a class="send__back" href={resolve("dashboard/")}
         ><Icon path={mdiArrowLeft} />Home</a
       >
       <h1 class="send__title" id="{id}-title" use:pageTitle={step !== "review"}>

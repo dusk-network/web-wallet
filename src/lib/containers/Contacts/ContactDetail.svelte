@@ -316,7 +316,7 @@
   <section class="contact-detail__activity">
     <header class="contact-detail__activity-header">
       <SectionHead level={3}>Activity</SectionHead>
-      <a class="text-link" href={resolve("/dashboard/transactions/")}
+      <a class="text-link" href={resolve("dashboard/transactions/")}
         >See all <Icon path={mdiChevronRight} /></a
       >
     </header>

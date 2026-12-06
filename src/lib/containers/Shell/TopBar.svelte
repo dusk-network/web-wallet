@@ -2,6 +2,7 @@
   import { createEventDispatcher } from "svelte";
   import { mdiAlertOutline, mdiCogOutline, mdiMagnify } from "@mdi/js";
   import { resolve } from "$app/paths";
+  import { routePath } from "$lib/navigation/addBasePath";
   import { Icon } from "$lib/dusk/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { AddressPicker } from "$lib/components";
@@ -90,7 +91,7 @@
     <a
       aria-label="Dusk Wallet, home"
       class="top-bar__brand"
-      href={resolve("/dashboard/")}
+      href={resolve("dashboard/")}
     >
       <DuskGlyph />
       <DuskWordmark />
@@ -104,7 +105,7 @@
           aria-current={tab.id === activeTab ? "page" : undefined}
           class="top-bar__tab"
           class:top-bar__tab--on={tab.id === activeTab}
-          href={resolve(`${tab.href}/`)}>{tab.label}</a
+          href={resolve(`${routePath(tab.href)}/`)}>{tab.label}</a
         >
       {/each}
     </nav>
@@ -145,7 +146,7 @@
       class:top-bar__settings--on={settingsOpen}
       data-tooltip-id="main-tooltip"
       data-tooltip-text="Settings"
-      href={resolve("/settings/")}
+      href={resolve("settings/")}
     >
       <Icon path={mdiCogOutline} />
     </a>

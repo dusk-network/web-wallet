@@ -2,8 +2,9 @@
 
 <script>
   import { onMount } from "svelte";
+  import { toStore } from "svelte/store";
   import { feeToKeep } from "$lib/wallet-reserve";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { wholeActivity } from "$lib/activity";
   import { Send } from "$lib/components";
   import { executeSend, getGasLimits, getGasSettings } from "$lib/contracts";
@@ -76,7 +77,7 @@
    * or a contact, or a link's amount and memo with it, or why a link fills in
    * nothing. It's read as any link is, whichever address it's opened at.
    *
-   * @param {URL} at
+   * @param {{ search: string, searchParams: Pick<URLSearchParams, "has"> }} at
    * @param {import("@dusk-network/networks").Network | null} net
    * @param {string} language
    */
@@ -89,9 +90,11 @@
         )
       : null;
 
+  const pageUrl = toStore(() => page.url);
+
   // The form starts again with another request, as from the search while it
   // shows.
-  $: ({ url } = $page);
+  $: url = $pageUrl;
   $: asked = askedBy(url, $nodeNetwork, $settingsStore.language);
   $: askedKey = JSON.stringify(asked);
 
@@ -168,7 +171,7 @@
     initialMemo={asked?.memo ?? ""}
     initialProblem={asked?.problem ?? ""}
     initialRecipient={asked?.to ?? ""}
-    isSendBack={Boolean($page.state?.sendBack)}
+    isSendBack={Boolean(page.state?.sendBack)}
     keepForLater={$feeToKeep}
     {knownNames}
     on:keyChange={keyChangeHandler}

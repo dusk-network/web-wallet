@@ -7,7 +7,7 @@
  * has one.
  */
 
-import { base } from "$app/paths";
+import { basePath } from "./addBasePath";
 import { onDestroy } from "svelte";
 import { get } from "svelte/store";
 
@@ -62,6 +62,7 @@ const kept = {
  * @param {Pick<URL, "pathname" | "search">} where
  */
 export function keepPlace({ pathname, search }) {
+  const base = basePath();
   const path =
     base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
 

@@ -258,21 +258,43 @@ vi.mock("$lib/web3/walletConnection", () => ({
   modal: { open: mocks.modalOpen },
 }));
 
-vi.mock("$app/stores", () => {
-  const still = (/** @type {any} */ value) => ({
-    /** @param {(value: any) => void} run */
-    subscribe(run) {
-      run(value);
-
-      return () => {};
-    },
-  });
+vi.mock("$app/state", async () => {
+  const { fromStore } = await import("svelte/store");
+  const reactive = fromStore(mocks.page);
 
   return {
-    getStores: () => ({ navigating: still(null), page: mocks.page }),
-    navigating: still(null),
-    page: mocks.page,
-    updated: { check: async () => false, ...still(false) },
+    navigating: {
+      complete: null,
+      delta: null,
+      from: null,
+      to: null,
+      type: null,
+      willUnload: null,
+    },
+    page: {
+      get data() {
+        return reactive.current.data;
+      },
+      get error() {
+        return reactive.current.error;
+      },
+      get form() {
+        return reactive.current.form;
+      },
+      get params() {
+        return reactive.current.params;
+      },
+      get route() {
+        return reactive.current.route;
+      },
+      get status() {
+        return reactive.current.status;
+      },
+      get url() {
+        return reactive.current.url;
+      },
+    },
+    updated: { check: async () => false, current: false },
   };
 });
 

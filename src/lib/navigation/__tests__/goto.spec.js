@@ -1,10 +1,11 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import * as appNavigation from "$app/navigation";
-import { base } from "$app/paths";
+import { basePath } from "$lib/navigation/addBasePath";
 
 import { goto } from "..";
 
 describe("goto", () => {
+  const base = basePath();
   const gotoSpy = vi.spyOn(appNavigation, "goto");
 
   afterEach(() => {

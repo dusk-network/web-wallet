@@ -10,8 +10,8 @@
  * shows a tab's title: the screen that shows the transfer says it there.
  */
 
-import { dev } from "$app/environment";
-import { base } from "$app/paths";
+import { dev } from "$app/env";
+import { basePath } from "$lib/navigation/addBasePath";
 import { derived, get, writable } from "svelte/store";
 
 import settingsStore from "$lib/stores/settingsStore";
@@ -73,6 +73,8 @@ function worker() {
   if (!hasWorker()) {
     return Promise.resolve(null);
   }
+
+  const base = basePath();
 
   registering ??= navigator.serviceWorker
     .register(`${base}/service-worker.js`, {
@@ -207,6 +209,7 @@ export function stopArrivalNotice() {
  * @param {{ href: string, id: string, onOpen: () => void, said: string | (() => string) }} ended
  */
 async function notify({ href, id, onOpen, said }) {
+  const base = basePath();
   const icon = `${base}/favicon.png`;
   const registration = await worker();
 
@@ -289,6 +292,7 @@ export function followNotificationClicks(open) {
       return;
     }
 
+    const base = basePath();
     const url = new URL(data.url, location.href);
     const path = url.pathname.startsWith(`${base}/`)
       ? url.pathname.slice(base.length)

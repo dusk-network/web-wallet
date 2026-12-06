@@ -14,12 +14,23 @@ const pageStore = vi.hoisted(() => ({
   page: null,
 }));
 
-vi.mock("$app/stores", async () => {
-  const { writable } = await import("svelte/store");
+vi.mock("$app/state", async () => {
+  const { fromStore, writable } = await import("svelte/store");
 
-  pageStore.page = writable({ url: new URL("http://localhost/") });
+  pageStore.page = writable({ state: {}, url: new URL("http://localhost/") });
 
-  return { page: pageStore.page };
+  const reactive = fromStore(pageStore.page);
+
+  return {
+    page: {
+      get state() {
+        return reactive.current.state;
+      },
+      get url() {
+        return reactive.current.url;
+      },
+    },
+  };
 });
 
 // A step of the history, as SvelteKit's shallow routing makes one.

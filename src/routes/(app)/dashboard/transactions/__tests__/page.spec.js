@@ -54,14 +54,26 @@ const stores = vi.hoisted(() => ({
   profile: { account: "account-shown", address: "address-shown" },
 }));
 
-vi.mock("$app/stores", async () => {
-  const { writable } = await import("svelte/store");
+vi.mock("$app/state", async () => {
+  const { fromStore, writable } = await import("svelte/store");
 
   stores.page = writable({
+    state: {},
     url: new URL("http://localhost/some-base-path/dashboard/transactions"),
   });
 
-  return { page: stores.page };
+  const reactive = fromStore(stores.page);
+
+  return {
+    page: {
+      get state() {
+        return reactive.current.state;
+      },
+      get url() {
+        return reactive.current.url;
+      },
+    },
+  };
 });
 
 vi.mock("$lib/navigation/goto", () => ({

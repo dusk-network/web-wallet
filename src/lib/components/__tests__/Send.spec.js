@@ -21,7 +21,6 @@ import { paidInSentence, timeLabel } from "$lib/activity/present";
 import { CONFIRM_DELAY } from "$lib/dusk/motion";
 import { shortenAddress } from "$lib/dusk/string";
 import { afterConfirmDelay, getAsHTMLElement } from "$lib/dusk/test-helpers";
-import { page } from "$app/stores";
 import {
   cancelWaitingSends,
   dropUnsent,
@@ -200,16 +199,29 @@ const TOTAL = /total/i;
 beforeAll(() => openTestContacts());
 
 // The page's history state, as the tests move it.
-vi.mock("$app/stores", async () => {
-  const { writable } = await import("svelte/store");
+const pageState = vi.hoisted(() => ({
+  /** @type {(state: { sendReview?: boolean }) => void} */
+  set: () => {},
+}));
 
-  return { page: writable({ state: {} }) };
+vi.mock("$app/state", async () => {
+  const { fromStore, writable } = await import("svelte/store");
+  const current = writable({ state: {} });
+  const reactive = fromStore(current);
+
+  pageState.set = (state) => current.set({ state });
+
+  return {
+    page: {
+      get state() {
+        return reactive.current.state;
+      },
+    },
+  };
 });
 
 const historyAt = (/** @type {{ sendReview?: boolean }} */ state) =>
-  /** @type {import("svelte/store").Writable<any>} */ (
-    /** @type {unknown} */ (page)
-  ).set({ state });
+  pageState.set(state);
 
 // Another wallet's addresses here are made up: none of them is two keys.
 const madeUpAddresses = vi.hoisted(() => new Set());

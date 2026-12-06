@@ -1,4 +1,4 @@
-import { base } from "$app/paths";
+import { basePath } from "$lib/navigation/addBasePath";
 import { asksPayment } from "$lib/payment-requests/asked";
 import {
   mdiContactsOutline,
@@ -56,6 +56,7 @@ export function shellTabs({ history = true, stake }) {
  * @param {string} pathname
  */
 export function appPath(pathname) {
+  const base = basePath();
   const path =
     base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
 

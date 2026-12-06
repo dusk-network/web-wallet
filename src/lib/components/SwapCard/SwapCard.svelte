@@ -5,6 +5,7 @@
 
   import { resolve } from "$app/paths";
   import { Icon } from "$lib/dusk/components";
+  import { routePath } from "$lib/navigation/addBasePath";
 
   /**
    * The card the Bridge and Migrate pages move DUSK with: From and To
@@ -32,7 +33,7 @@
 </script>
 
 <div class="swap-page" class:swap-page--wide={wide}>
-  <a class="swap-page__back" href={resolve(back.href)}
+  <a class="swap-page__back" href={resolve(routePath(back.href))}
     ><Icon path={mdiArrowLeft} />{back.text}</a
   >
   <section aria-label={label} class="swap-card">

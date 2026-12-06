@@ -7,7 +7,7 @@
    * amount, date or claim date, state, and what needs doing. A row opens to
    * its steps, where a withdrawal is proved or claimed.
    */
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { resolve } from "$app/paths";
   import { onMount, tick } from "svelte";
   import { mdiArrowRight, mdiWalletOutline } from "@mdi/js";
@@ -727,7 +727,7 @@
    * which is checked.
    */
   function openLinked() {
-    const linked = $page.url.searchParams.get("tx");
+    const linked = page.url.searchParams.get("tx");
 
     if (!linked) {
       return;
@@ -936,11 +936,11 @@
 <SwapCard label="Bridge activity" wide>
   <div class="swap-top" slot="top">
     <nav aria-label="Bridge and transfers" class="swap-tabs">
-      <a class="swap-tab" href={resolve("/dashboard/bridge/")}>Bridge</a>
+      <a class="swap-tab" href={resolve("dashboard/bridge/")}>Bridge</a>
       <a
         aria-current="page"
         class="swap-tab"
-        href={resolve("/dashboard/bridge/transactions/")}>Transfers</a
+        href={resolve("dashboard/bridge/transactions/")}>Transfers</a
       >
     </nav>
   </div>

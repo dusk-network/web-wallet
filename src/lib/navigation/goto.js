@@ -29,7 +29,6 @@ const goto = (url, ...rest) => {
 
   going = asked;
 
-  // eslint-disable-next-line svelte/no-navigation-without-resolve -- addBasePath adds the base path
   return svelteGoto(path, ...rest).finally(() => {
     if (going === asked) {
       going = null;

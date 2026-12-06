@@ -1,7 +1,6 @@
 import { pushState } from "$app/navigation";
-import { page } from "$app/stores";
+import { page } from "$app/state";
 import { onDestroy } from "svelte";
-import { get } from "svelte/store";
 
 import { nothingWentOut } from "$lib/transactions/describeFailure";
 
@@ -15,7 +14,7 @@ import { nothingWentOut } from "$lib/transactions/describeFailure";
 export default function reviewStep(name) {
   let isGone = false;
 
-  const isAt = () => Boolean(get(page)?.state?.[name]);
+  const isAt = () => Boolean(page?.state?.[name]);
 
   /** The review's place in the history goes, if it has one. */
   const leave = () => {

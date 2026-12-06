@@ -1,11 +1,55 @@
+import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { coverageConfigDefaults } from "vitest/config";
 import { default as basicSsl } from "@vitejs/plugin-basic-ssl";
+import { execSync } from "child_process";
 import { defineConfig, loadEnv } from "vite";
 import { readFileSync } from "fs";
 import { resolve } from "path";
 
+import { cspDirectives } from "./scripts/csp.js";
+
 const supportedBrowsers = ["chrome129", "edge129", "firefox130", "safari18"];
+
+/**
+ * SvelteKit's configuration for a Vite mode: its static fallback, hash-based
+ * Content-Security-Policy (built from the mode's `.env` files and any
+ * environment overrides), base path, and commit version.
+ *
+ * @param {string} [mode]
+ * @returns {Parameters<typeof sveltekit>[0]}
+ */
+export function kitConfig(mode = "production") {
+  const env = loadEnv(mode, process.cwd());
+  const fallBackBase = env.VITE_BASE_PATH ? `${env.VITE_BASE_PATH}/` : "";
+
+  return {
+    adapter: adapter({ fallback: `${fallBackBase}index.html` }),
+    // Kit 3 dropped the built-in $lib alias; keep it so existing imports work.
+    alias: { $lib: "src/lib" },
+
+    // Only the wallet's own scripts, its inline ones by their hashes, which
+    // every page carries in its policy, and what it reads from
+    // (scripts/csp.js): Cloudflare sends it as a header too
+    // (deploy/stage.js).
+    csp: { directives: cspDirectives(env), mode: "hash" },
+
+    paths: {
+      base: /** @type {"" | `/${string}` | undefined} */ (env.VITE_BASE_PATH),
+      relative: false,
+    },
+
+    preprocess: vitePreprocess(),
+
+    // Registered only by whoever asks to be told when a transfer arrives.
+    serviceWorker: { register: false },
+
+    // The commit built, not the time of the build: the same source builds the
+    // same files. The footer shows it, and the build manifest records it.
+    version: { name: execSync("git rev-parse HEAD").toString().trim() },
+  };
+}
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd());
@@ -16,11 +60,7 @@ export default defineConfig(({ mode }) => {
     readFileSync(resolve("package.json"), "utf8"),
   );
 
-  // SvelteKit loads svelte.config.js here, whose policy names what the
-  // pages read from: from the settings they're given, this mode's.
-  process.env.WEB_WALLET_MODE = mode;
-
-  const commonPlugins = [sveltekit()];
+  const commonPlugins = [sveltekit(kitConfig(mode))];
 
   // needed to use %sveltekit.env.PUBLIC_APP_VERSION% in app.html
   process.env.PUBLIC_APP_VERSION = APP_VERSION;
