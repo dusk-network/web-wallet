@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { base } from "$app/paths";
+import { basePath } from "$lib/navigation/addBasePath";
 
 import { addBasePath } from "..";
 
 describe("addBasePath", () => {
+  const base = basePath();
+
   it("should add the base path to the received path if the received one is an absolute path", () => {
     expect(addBasePath("/")).toBe(`${base}/`);
     expect(addBasePath("/some-path")).toBe(`${base}/some-path`);

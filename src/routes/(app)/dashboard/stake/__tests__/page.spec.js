@@ -17,18 +17,25 @@ const page = vi.hoisted(() => ({
   url: new URL("http://localhost/some-base-path/dashboard/stake"),
 }));
 
-vi.mock("$app/stores", async () => {
-  const { readable } = await import("svelte/store");
-
-  return {
-    // No navigation under way: a form left is left by a link.
-    navigating: readable(null),
-    page: {
-      subscribe: (/** @type {(value: any) => void} */ run) =>
-        readable({ url: page.url }).subscribe(run),
+vi.mock("$app/state", () => ({
+  // No navigation under way: a form left is left by a link.
+  navigating: {
+    complete: null,
+    delta: null,
+    from: null,
+    to: null,
+    type: null,
+    willUnload: null,
+  },
+  page: {
+    get state() {
+      return {};
     },
-  };
-});
+    get url() {
+      return page.url;
+    },
+  },
+}));
 
 const network = vi.hoisted(() => ({
   /** @type {import("svelte/store").Writable<any> | null} */
@@ -228,7 +235,7 @@ describe("Staking", () => {
   });
 
   afterAll(() => {
-    vi.doUnmock("$app/stores");
+    vi.doUnmock("$app/state");
     vi.doUnmock("$lib/stores");
     vi.doUnmock("$lib/activity");
     vi.doUnmock("$lib/sozu");

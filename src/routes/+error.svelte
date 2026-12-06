@@ -1,11 +1,11 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { AppAnchorButton } from "$lib/components";
   import { WelcomeShell } from "$lib/containers/Shell";
 
-  const { error, status } = $page;
+  const { error, status } = page;
 </script>
 
 <WelcomeShell>

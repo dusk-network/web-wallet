@@ -3,7 +3,7 @@
 <script>
   import { mdiHistory } from "@mdi/js";
 
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
 
   import { AnchorButton, ErrorDetails, Icon } from "$lib/dusk/components";
   import { AppAnchor } from "$lib/components";
@@ -11,7 +11,7 @@
   import { duskExplorerTx } from "$lib/url";
 
   // @ts-ignore
-  const hash = $page.state?.hash ?? null;
+  const hash = page.state?.hash ?? null;
 </script>
 
 <div class="transaction-complete">

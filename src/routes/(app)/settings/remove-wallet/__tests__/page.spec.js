@@ -26,16 +26,13 @@ vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
 
 const page = vi.hoisted(() => ({ url: new URL("http://localhost/") }));
 
-vi.mock("$app/stores", async () => {
-  const { readable } = await import("svelte/store");
-
-  return {
-    page: {
-      subscribe: (/** @type {(value: any) => void} */ run) =>
-        readable({ url: page.url }).subscribe(run),
+vi.mock("$app/state", () => ({
+  page: {
+    get url() {
+      return page.url;
     },
-  };
-});
+  },
+}));
 
 const PASSWORD = "password123";
 

@@ -3,6 +3,7 @@
 <script>
   import { resolve } from "$app/paths";
   import { Icon } from "$lib/dusk/components";
+  import { routePath } from "$lib/navigation/addBasePath";
 
   /** @type {import("./navigation").ShellTab[]} */
   export let tabs;
@@ -18,7 +19,7 @@
       aria-current={tab.id === activeTab ? "page" : undefined}
       class="tab-bar__tab"
       class:tab-bar__tab--on={tab.id === activeTab}
-      href={resolve(`${tab.href}/`)}
+      href={resolve(`${routePath(tab.href)}/`)}
     >
       <Icon path={tab.icon} />
       <span>{tab.label}</span>

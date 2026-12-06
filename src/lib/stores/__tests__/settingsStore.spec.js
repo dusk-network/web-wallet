@@ -69,8 +69,8 @@ describe("Settings store", () => {
 
   describe("In a browser environment", () => {
     beforeAll(() => {
-      vi.doMock("$app/environment", async (importOriginal) => {
-        /** @type {typeof import("$app/environment")} */
+      vi.doMock("$app/env", async (importOriginal) => {
+        /** @type {typeof import("$app/env")} */
         const original = await importOriginal();
 
         return {
@@ -85,7 +85,7 @@ describe("Settings store", () => {
     });
 
     afterAll(() => {
-      vi.doUnmock("$app/environment");
+      vi.doUnmock("$app/env");
     });
 
     it("should get the browser's settings for dark mode and language and use them along the other defaults", async () => {
@@ -439,8 +439,8 @@ describe("Settings store", () => {
 
   describe("In a non browser environment", () => {
     beforeAll(() => {
-      vi.doMock("$app/environment", async (importOriginal) => {
-        /** @type {typeof import("$app/environment")} */
+      vi.doMock("$app/env", async (importOriginal) => {
+        /** @type {typeof import("$app/env")} */
         const original = await importOriginal();
 
         return {
@@ -451,7 +451,7 @@ describe("Settings store", () => {
     });
 
     afterAll(() => {
-      vi.doUnmock("$app/environment");
+      vi.doUnmock("$app/env");
     });
 
     it("should use its own defaults in place of the browser's settings", () => {

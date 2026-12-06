@@ -3,8 +3,9 @@
 <script>
   import { amountForField, readAmount } from "@dusk-network/app-core/amounts";
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { resolve } from "$app/paths";
+  import { routePath } from "$lib/navigation/addBasePath";
   import { onMount } from "svelte";
   import {
     mdiArrowDown,
@@ -985,12 +986,14 @@
       <a
         aria-current="page"
         class="swap-tab"
-        href={resolve("/dashboard/bridge/")}
+        href={resolve("dashboard/bridge/")}
         on:click={() => {
           restarts += 1;
         }}>Bridge</a
       >
-      <a class="swap-tab" href={resolve(withdrawalStatusHref())}>Transfers</a>
+      <a class="swap-tab" href={resolve(routePath(withdrawalStatusHref()))}
+        >Transfers</a
+      >
     </nav>
   </div>
 

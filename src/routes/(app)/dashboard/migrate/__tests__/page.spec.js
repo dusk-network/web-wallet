@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { networks } from "@dusk-network/networks";
-import { base } from "$app/paths";
+import { basePath } from "$lib/navigation/addBasePath";
 
 import { setNodeNetwork } from "$lib/stores/nodeNetwork";
 import routesStopped from "$lib/test-helpers/routesStopped";
@@ -19,6 +19,8 @@ function sentTo() {
 }
 
 describe("Migrate", () => {
+  const base = basePath();
+
   afterEach(() => {
     setNodeNetwork(null);
   });

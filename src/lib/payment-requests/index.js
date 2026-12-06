@@ -5,7 +5,7 @@
  * device.
  */
 
-import { base } from "$app/paths";
+import { basePath } from "$lib/navigation/addBasePath";
 import {
   LINK_DISAGREES,
   LINK_SEVERAL,
@@ -42,7 +42,7 @@ export { REQUEST_FIELDS, asksPayment } from "./asked";
  * This web wallet's own address: its Send is read on any network, and links
  * are made for it where the network's file names no web wallet.
  */
-export const ownWalletUrl = () => `${location.origin}${base}`;
+export const ownWalletUrl = () => `${location.origin}${basePath()}`;
 
 /** What's said of a link whose recipient is no address, as one cut short. */
 export const LINK_BAD_ADDRESS =

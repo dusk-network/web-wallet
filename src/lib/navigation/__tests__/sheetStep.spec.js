@@ -7,12 +7,31 @@ const stores = vi.hoisted(() => ({
   page: null,
 }));
 
-vi.mock("$app/stores", async () => {
-  const { writable: makeStore } = await import("svelte/store");
+vi.mock("$app/state", async () => {
+  const { fromStore, writable: makeStore } = await import("svelte/store");
 
   stores.page = makeStore({ state: {}, url: new URL(location.href) });
 
-  return { navigating: makeStore(null), page: stores.page };
+  const reactive = fromStore(stores.page);
+
+  return {
+    navigating: {
+      complete: null,
+      delta: null,
+      from: null,
+      to: null,
+      type: null,
+      willUnload: null,
+    },
+    page: {
+      get state() {
+        return reactive.current.state;
+      },
+      get url() {
+        return reactive.current.url;
+      },
+    },
+  };
 });
 
 const mocks = vi.hoisted(() => ({ goto: vi.fn() }));
@@ -72,7 +91,7 @@ describe("sheetStep", () => {
 
     expect(mocks.goto).toHaveBeenCalledExactlyOnceWith(
       "/list?open=1",
-      expect.objectContaining({ keepFocus: true, noScroll: true }),
+      expect.objectContaining({ reset: false }),
     );
     expect(mocks.goto.mock.lastCall?.[1]).not.toHaveProperty("replaceState");
     expect(back).not.toHaveBeenCalled();
@@ -83,7 +102,7 @@ describe("sheetStep", () => {
 
     expect(mocks.goto).toHaveBeenLastCalledWith(
       "/list?open=1&edit=1",
-      expect.objectContaining({ keepFocus: true, noScroll: true }),
+      expect.objectContaining({ reset: false }),
     );
     expect(mocks.goto.mock.lastCall?.[1]).not.toHaveProperty("replaceState");
   });
@@ -112,9 +131,8 @@ describe("sheetStep", () => {
     expect(mocks.goto).toHaveBeenCalledExactlyOnceWith(
       "/list?open=B",
       expect.objectContaining({
-        keepFocus: true,
-        noScroll: true,
         replaceState: true,
+        reset: false,
       }),
     );
 
@@ -152,9 +170,8 @@ describe("sheetStep", () => {
     expect(mocks.goto).toHaveBeenCalledExactlyOnceWith(
       "/list",
       expect.objectContaining({
-        keepFocus: true,
-        noScroll: true,
         replaceState: true,
+        reset: false,
       }),
     );
   });
@@ -167,9 +184,8 @@ describe("sheetStep", () => {
     expect(mocks.goto).toHaveBeenCalledExactlyOnceWith(
       "/list?open=2",
       expect.objectContaining({
-        keepFocus: true,
-        noScroll: true,
         replaceState: true,
+        reset: false,
       }),
     );
   });

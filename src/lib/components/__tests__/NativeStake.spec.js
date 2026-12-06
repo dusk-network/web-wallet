@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
 
-import { page } from "$app/stores";
 import { CONFIRM_DELAY } from "$lib/dusk/motion";
 import { afterConfirmDelay } from "$lib/dusk/test-helpers";
 
@@ -27,16 +26,29 @@ vi.mock("$lib/transactions", async (importOriginal) => ({
 }));
 
 // The page's history state, as the tests move it.
-vi.mock("$app/stores", async () => {
-  const { writable } = await import("svelte/store");
+const pageState = vi.hoisted(() => ({
+  /** @type {(state: { stakeReview?: boolean }) => void} */
+  set: () => {},
+}));
 
-  return { page: writable({ state: {} }) };
+vi.mock("$app/state", async () => {
+  const { fromStore, writable } = await import("svelte/store");
+  const current = writable({ state: {} });
+  const reactive = fromStore(current);
+
+  pageState.set = (state) => current.set({ state });
+
+  return {
+    page: {
+      get state() {
+        return reactive.current.state;
+      },
+    },
+  };
 });
 
 const historyAt = (/** @type {{ stakeReview?: boolean }} */ state) =>
-  /** @type {import("svelte/store").Writable<any>} */ (
-    /** @type {unknown} */ (page)
-  ).set({ state });
+  pageState.set(state);
 
 const HASH = "8dcf6f8a4b5f0a6e1d2c3b4a59687766554433221100ffeeddccbbaa993db55e";
 const DUSK = 1_000_000_000n;

@@ -9,8 +9,9 @@
    * on Dusk to this profile's public account.
    */
   import { pushState } from "$app/navigation";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { createEventDispatcher, onDestroy, tick } from "svelte";
+  import { toStore } from "svelte/store";
   import { formatUnits } from "viem";
   import {
     mdiArrowDown,
@@ -427,7 +428,7 @@
 
   /** The revoke's review: a step of its own in the history, as a migration's. */
   function goToRevokeReview() {
-    if (!$page.state?.routeRevoke) {
+    if (!page.state?.routeRevoke) {
       pushState("", { routeRevoke: true });
     }
 
@@ -440,7 +441,7 @@
    * the history no more: the step there may be a newer screen's review.
    */
   function leaveRevokeReview() {
-    if ($page.state?.routeRevoke && !left) {
+    if (page.state?.routeRevoke && !left) {
       history.back();
     }
 
@@ -530,7 +531,7 @@
 
   /** A step of its own in the history: a phone's Back returns to the form. */
   function goToReview() {
-    if (!$page.state?.routeReview) {
+    if (!page.state?.routeReview) {
       pushState("", { routeReview: true });
     }
 
@@ -538,7 +539,7 @@
   }
 
   function leaveReview() {
-    if ($page.state?.routeReview) {
+    if (page.state?.routeReview) {
       history.back();
     }
 
@@ -702,10 +703,12 @@
   $: ({ language } = $settingsStore);
   // What the Sent screen says is on its way.
   $: sentWhat = `${formatDuskExact(amountLux, language)} DUSK`;
+  const pageState = toStore(() => page.state);
+
   $: ({ address, chainId, isConnected } = $account);
   $: follow(isConnected ? address : undefined, chainId);
-  $: followHistory(Boolean($page.state?.routeReview));
-  $: followRevokeHistory(Boolean($page.state?.routeRevoke));
+  $: followHistory(Boolean($pageState?.routeReview));
+  $: followRevokeHistory(Boolean($pageState?.routeRevoke));
   $: readOpenApproval(
     (step === "form" || step === "revoke") &&
       isConnected &&

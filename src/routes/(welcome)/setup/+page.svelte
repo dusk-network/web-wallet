@@ -1,7 +1,7 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { version } from "$app/environment";
+  import { version } from "$app/env";
   import { AppAnchor, AppAnchorButton } from "$lib/components";
   import { settingsStore } from "$lib/stores";
   import { mdiKeyOutline, mdiRestore, mdiWalletOutline } from "@mdi/js";

@@ -3,8 +3,8 @@
 <script>
   import { amountForField, readAmount } from "@dusk-network/app-core/amounts";
   import { onDestroy, onMount, tick } from "svelte";
-  import { get } from "svelte/store";
-  import { page } from "$app/stores";
+  import { get, toStore } from "svelte/store";
+  import { page } from "$app/state";
   import { mdiPercentOutline } from "@mdi/js";
 
   import {
@@ -509,7 +509,9 @@
     isGone = true;
   });
 
-  $: followHistory(Boolean($page.state?.stakeReview));
+  const pageState = toStore(() => page.state);
+
+  $: followHistory(Boolean($pageState?.stakeReview));
 
   // What's typed, kept as it's typed, for as long as it hasn't gone out.
   $: typed = {

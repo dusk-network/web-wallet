@@ -3,8 +3,10 @@
 <script>
   import { amountForField, readAmount } from "@dusk-network/app-core/amounts";
   import { onMount } from "svelte";
-  import { page } from "$app/stores";
+  import { toStore } from "svelte/store";
+  import { page } from "$app/state";
   import { resolve } from "$app/paths";
+  import { routePath } from "$lib/navigation/addBasePath";
   import {
     mdiAlertCircleOutline,
     mdiClockOutline,
@@ -160,7 +162,9 @@
     isGasValid = areValidGasSettings(gasPrice, gasLimit, gasLimits);
   });
 
-  $: followHistory(Boolean($page.state?.stakeReview));
+  const pageState = toStore(() => page.state);
+
+  $: followHistory(Boolean($pageState?.stakeReview));
 
   // What's typed, kept as it's typed, for as long as it hasn't gone out.
   $: typed = {
@@ -322,7 +326,7 @@
               {#if check.isMinimum && liquidHref}
                 <a
                   class="native-stake__link text-link"
-                  href={resolve(liquidHref)}>{liquidText}</a
+                  href={resolve(routePath(liquidHref))}>{liquidText}</a
                 >
               {/if}
             </div>
@@ -331,8 +335,9 @@
           <div class="native-stake__note">
             <p>Not enough for the {minimumText} DUSK minimum and fees.</p>
             {#if liquidHref}
-              <a class="native-stake__link text-link" href={resolve(liquidHref)}
-                >{liquidText}</a
+              <a
+                class="native-stake__link text-link"
+                href={resolve(routePath(liquidHref))}>{liquidText}</a
               >
             {/if}
           </div>

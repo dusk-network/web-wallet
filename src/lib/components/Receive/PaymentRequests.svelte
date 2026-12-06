@@ -21,6 +21,7 @@
     wholeActivity,
   } from "$lib/activity";
   import { resolve } from "$app/paths";
+  import { routePath } from "$lib/navigation/addBasePath";
   import { LOOK_FOR_MS } from "$lib/activity/arrivals";
   import { paidInSentence } from "$lib/activity/present";
   import { claimDay } from "$lib/bridge/claimDate";
@@ -659,7 +660,7 @@
                       aria-label={`See in Activity: the payment of ${day}`}
                       class="text-link tap-link"
                       href={resolve(
-                        `/dashboard/transactions/?tx=${payment.hash}`,
+                        `dashboard/transactions/?tx=${payment.hash}`,
                       )}>See in Activity</a
                     >
                     {#if refund?.back && !refund.sent}
@@ -667,7 +668,7 @@
                       <a
                         aria-label={`Send back the payment of ${day}`}
                         class="text-link tap-link"
-                        href={resolve(back)}
+                        href={resolve(routePath(back))}
                         on:click={(event) => sendBack(event, back)}>Send back</a
                       >
                     {/if}
@@ -692,7 +693,7 @@
                         aria-label={`See in Activity: what was sent back for the payment of ${day}`}
                         class="text-link tap-link"
                         href={resolve(
-                          `/dashboard/transactions/?tx=${sent.hash}`,
+                          `dashboard/transactions/?tx=${sent.hash}`,
                         )}>See in Activity</a
                       ></span
                     >
@@ -705,7 +706,7 @@
             {#if match.hash && !again.length}
               <a
                 class="text-link tap-link"
-                href={resolve(`/dashboard/transactions/?tx=${match.hash}`)}
+                href={resolve(`dashboard/transactions/?tx=${match.hash}`)}
                 >See in Activity</a
               >
             {/if}

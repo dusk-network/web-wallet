@@ -9,8 +9,9 @@
    * the wallet, never typed.
    */
   import { pushState } from "$app/navigation";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { createEventDispatcher } from "svelte";
+  import { toStore } from "svelte/store";
   import {
     mdiArrowDown,
     mdiArrowLeft,
@@ -205,7 +206,7 @@
   }
 
   function leaveReview() {
-    if ($page.state?.routeReview) {
+    if (page.state?.routeReview) {
       history.back();
     }
 
@@ -230,7 +231,7 @@
     if (!isConnected) {
       modal.open(route.chain.chainId);
     } else if (primary.ready) {
-      if (!$page.state?.routeReview) {
+      if (!page.state?.routeReview) {
         pushState("", { routeReview: true });
       }
 
@@ -247,9 +248,11 @@
     draft.save(typed);
   }
 
+  const pageState = toStore(() => page.state);
+
   // A flow the person started shows its figures, with balances hidden too.
   $: ({ language } = $settingsStore);
-  $: followHistory(Boolean($page.state?.routeReview));
+  $: followHistory(Boolean($pageState?.routeReview));
   $: ({ address, isConnected } = $account);
   $: chainName = route.chain.name;
   $: amountLux = readDuskInput(amount, language) ?? 0n;

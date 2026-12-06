@@ -2,8 +2,8 @@
 
 <script>
   import { onDestroy, onMount } from "svelte";
-  import { get } from "svelte/store";
-  import { page } from "$app/stores";
+  import { get, toStore } from "svelte/store";
+  import { page } from "$app/state";
   import { Gas } from "@dusk/w3sper";
   import {
     mdiDatabaseArrowDownOutline,
@@ -324,7 +324,7 @@
   /**
    * What liquid staking opens on: a stake, or an unstake.
    *
-   * @param {URL} pageUrl
+   * @param {{ searchParams: Pick<URLSearchParams, "get"> }} pageUrl
    * @returns {"stake" | "unstake"}
    */
   const actionOf = (pageUrl) =>
@@ -343,7 +343,9 @@
     settings: getGasSettings(operation, custom, nodePrice),
   });
 
-  $: ({ url } = $page);
+  const pageUrl = toStore(() => page.url);
+
+  $: url = $pageUrl;
   $: flow = url.searchParams.get("flow");
   $: liquidAction = actionOf(url);
   $: ({ customGasLimit, customGasPrice, language } = $settingsStore);

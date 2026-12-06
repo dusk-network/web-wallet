@@ -1,7 +1,8 @@
 <script>
   import { onDestroy } from "svelte";
+  import { toStore } from "svelte/store";
   import { pushState } from "$app/navigation";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { mdiChevronDown } from "@mdi/js";
   import { Button, Icon } from "$lib/dusk/components";
   import { SyncBar } from "$lib/components";
@@ -279,8 +280,8 @@
     open = true;
 
     // After Forward the history is at the panel's step already.
-    if (!$page?.state?.networkPanel) {
-      pushState("", { ...$page?.state, networkPanel: true });
+    if (!page?.state?.networkPanel) {
+      pushState("", { ...page?.state, networkPanel: true });
     }
   }
 
@@ -306,7 +307,7 @@
 
     open = false;
 
-    if (wasOpen && $page?.state?.networkPanel) {
+    if (wasOpen && page?.state?.networkPanel) {
       history.back();
     }
   }
@@ -342,8 +343,11 @@
     }
   }
 
-  $: followPage(String($page?.url ?? ""));
-  $: followHistory(Boolean($page?.state?.networkPanel));
+  const pageUrl = toStore(() => page?.url);
+  const pageState = toStore(() => page?.state);
+
+  $: followPage(String($pageUrl ?? ""));
+  $: followHistory(Boolean($pageState?.networkPanel));
 </script>
 
 <svelte:window

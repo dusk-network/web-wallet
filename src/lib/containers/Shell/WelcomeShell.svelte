@@ -1,5 +1,6 @@
 <script>
-  import { page } from "$app/stores";
+  import { toStore } from "svelte/store";
+  import { page } from "$app/state";
   import { networkStore } from "$lib/stores";
 
   import TestnetStrip from "./TestnetStrip.svelte";
@@ -17,8 +18,10 @@
    * heading, as the wallet's pages have theirs.
    */
 
+  const pageUrl = toStore(() => page.url);
+
   $: networkName = shownNetwork($networkStore);
-  $: name = pageName($page.url.pathname);
+  $: name = pageName($pageUrl.pathname);
 </script>
 
 <div

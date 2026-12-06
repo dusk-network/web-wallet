@@ -344,7 +344,7 @@
         DUSK on Ethereum or BNB Smart Chain?
         <a
           class="text-link tap-link"
-          href={resolve(`/dashboard/bridge/?route=${migration.id}`)}
+          href={resolve(`dashboard/bridge/?route=${migration.id}`)}
           >Migrate it to Dusk</a
         >
       </p>

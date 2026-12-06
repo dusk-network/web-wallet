@@ -34,19 +34,30 @@ const page = vi.hoisted(() => ({
   url: new URL("http://localhost/some-base-path/dashboard/send"),
 }));
 
-vi.mock("$app/stores", async () => {
-  const { readable, writable } = await import("svelte/store");
+vi.mock("$app/state", async () => {
+  const { fromStore, writable } = await import("svelte/store");
 
   page.store = writable({ url: page.url });
 
+  const reactive = fromStore(page.store);
+
   return {
     // No navigation under way.
-    navigating: readable(null),
+    navigating: {
+      complete: null,
+      delta: null,
+      from: null,
+      to: null,
+      type: null,
+      willUnload: null,
+    },
     page: {
-      subscribe: (/** @type {(value: any) => void} */ run) =>
-        /** @type {NonNullable<typeof page.store>} */ (page.store).subscribe(
-          run,
-        ),
+      get state() {
+        return {};
+      },
+      get url() {
+        return reactive.current.url;
+      },
     },
   };
 });
@@ -161,7 +172,7 @@ describe("Send page", () => {
   });
 
   afterAll(() => {
-    vi.doUnmock("$app/stores");
+    vi.doUnmock("$app/state");
     vi.doUnmock("$lib/activity");
     vi.doUnmock("$lib/dusk-domains");
     vi.doUnmock("$lib/dusk/string");

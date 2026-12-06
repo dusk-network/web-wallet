@@ -1,7 +1,7 @@
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
-import config from "../svelte.config.js";
+import { kitConfig } from "../vite.config.js";
 import { cspDirectives } from "./csp.js";
 
 /** The settings deployments.json lists for a site. */
@@ -15,8 +15,10 @@ describe("The wallet's Content-Security-Policy", () => {
     );
 
     // The build's, with SvelteKit's hashes.
-    expect(config.kit?.csp?.mode).toBe("hash");
-    expect(config.kit?.csp?.directives?.["script-src"]).toStrictEqual([
+    const config = kitConfig();
+
+    expect(config.csp?.mode).toBe("hash");
+    expect(config.csp?.directives?.["script-src"]).toStrictEqual([
       "self",
       "wasm-unsafe-eval",
     ]);
@@ -40,23 +42,13 @@ describe("The wallet's Content-Security-Policy", () => {
       node: process.env.VITE_NODE_URL,
     };
 
-    /** What a build in `mode` reads from: Vite's config, then SvelteKit's. */
+    /** What a build in `mode` reads from: Vite's config for that mode. */
     const connectOf = async () => {
       vi.resetModules();
 
-      const { default: viteConfig } = await import("../vite.config.js");
-      const { plugins = [] } = await /** @type {any} */ (viteConfig)({
-        command: "build",
-        isPreview: false,
-        isSsrBuild: false,
-        mode,
-      });
+      const { kitConfig: built } = await import("../vite.config.js");
 
-      await Promise.all(plugins);
-
-      const { default: built } = await import("../svelte.config.js");
-
-      return built.kit?.csp?.directives?.["connect-src"] ?? [];
+      return built(mode).csp?.directives?.["connect-src"] ?? [];
     };
 
     /** @param {string} name @param {string | undefined} value */

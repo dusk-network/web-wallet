@@ -68,12 +68,18 @@ vi.mock("$lib/bridge/bridgeTimes", async () => {
 });
 
 // The page's history state, as the tests move it.
-vi.mock("$app/stores", async () => {
-  const { readable, writable } = await import("svelte/store");
-
+vi.mock("$app/state", () => ({
   // No navigation under way: a form left is left by a link.
-  return { navigating: readable(null), page: writable({ state: {} }) };
-});
+  navigating: {
+    complete: null,
+    delta: null,
+    from: null,
+    to: null,
+    type: null,
+    willUnload: null,
+  },
+  page: { state: {} },
+}));
 
 vi.mock("$app/navigation", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),

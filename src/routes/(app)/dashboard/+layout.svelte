@@ -1,6 +1,7 @@
 <script>
+  import { toStore } from "svelte/store";
   import { afterNavigate } from "$app/navigation";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { appPath } from "$lib/containers/Shell";
 
   /** Pages laid out across the window; the others are one column. */
@@ -27,7 +28,9 @@
     }
   });
 
-  $: ({ url } = $page);
+  const pageUrl = toStore(() => page.url);
+
+  $: url = $pageUrl;
 </script>
 
 <svelte:window

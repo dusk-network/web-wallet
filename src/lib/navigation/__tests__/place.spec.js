@@ -74,13 +74,37 @@ vi.mock("$app/navigation", () => ({
   pushState: () => {},
 }));
 
-vi.mock("$app/stores", async (importOriginal) => {
-  const { writable } = await import("svelte/store");
+vi.mock("$app/state", async (importOriginal) => {
+  const { fromStore, writable } = await import("svelte/store");
   const original = /** @type {any} */ (await importOriginal());
 
   nav.navigating = writable(null);
 
-  return { ...original, navigating: nav.navigating };
+  const reactive = fromStore(nav.navigating);
+
+  return {
+    ...original,
+    navigating: {
+      get complete() {
+        return reactive.current?.complete ?? null;
+      },
+      get delta() {
+        return reactive.current?.delta ?? null;
+      },
+      get from() {
+        return reactive.current?.from ?? null;
+      },
+      get to() {
+        return reactive.current?.to ?? null;
+      },
+      get type() {
+        return reactive.current?.type ?? null;
+      },
+      get willUnload() {
+        return reactive.current?.willUnload ?? null;
+      },
+    },
+  };
 });
 
 const DUSK = 1_000_000_000n;

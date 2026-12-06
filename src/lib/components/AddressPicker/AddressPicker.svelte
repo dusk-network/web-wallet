@@ -2,8 +2,9 @@
 
 <script>
   import { pushState } from "$app/navigation";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { createEventDispatcher, onMount } from "svelte";
+  import { toStore } from "svelte/store";
   import { makeClassName, randomUUID, shortenAddress } from "$lib/dusk/string";
   import { mdiChevronDown, mdiPlus } from "@mdi/js";
   import { CopyButton, Icon } from "$lib/dusk/components";
@@ -82,8 +83,8 @@
       expanded = true;
 
       // After Forward the history is at the list's step already.
-      if (!$page?.state?.profileMenu) {
-        pushState("", { ...$page?.state, profileMenu: true });
+      if (!page?.state?.profileMenu) {
+        pushState("", { ...page?.state, profileMenu: true });
       }
     }
   }
@@ -99,7 +100,7 @@
 
     expanded = false;
 
-    if (wasOpen && !leaving && $page?.state?.profileMenu) {
+    if (wasOpen && !leaving && page?.state?.profileMenu) {
       history.back();
     }
   }
@@ -143,8 +144,11 @@
     }
   }
 
-  $: followPage(String($page?.url ?? ""));
-  $: followHistory(Boolean($page?.state?.profileMenu));
+  const pageUrl = toStore(() => page?.url);
+  const pageState = toStore(() => page?.state);
+
+  $: followPage(String($pageUrl ?? ""));
+  $: followHistory(Boolean($pageState?.profileMenu));
 
   /** @type {import("svelte/elements").MouseEventHandler<HTMLDivElement>} */
   function handleTriggerClick() {
@@ -187,7 +191,7 @@
 
   // Add wallet's page takes the list's step in the history.
   function handleAddWallet() {
-    dispatch("addWallet", { replace: Boolean($page?.state?.profileMenu) });
+    dispatch("addWallet", { replace: Boolean(page?.state?.profileMenu) });
     closeDropDown({ leaving: true });
   }
 

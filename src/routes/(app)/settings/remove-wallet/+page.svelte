@@ -9,7 +9,8 @@
    * for Settings.
    */
   import { mdiArrowLeft, mdiCheck } from "@mdi/js";
-  import { page } from "$app/stores";
+  import { toStore } from "svelte/store";
+  import { page } from "$app/state";
 
   import { Agreement, Button } from "$lib/dusk/components";
   import { toast } from "$lib/dusk/components/Toast/store";
@@ -65,8 +66,10 @@
     }
   }
 
+  const pageUrl = toStore(() => page.url);
+
   $: ({ profiles, walletKey, wallets } = $walletStore);
-  $: key = $page.url.searchParams.get("wallet") ?? "";
+  $: key = $pageUrl.searchParams.get("wallet") ?? "";
   $: held = wallets.find((w) => w.key === key);
   $: wallet =
     held && wallets.length > 1

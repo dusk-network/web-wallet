@@ -82,7 +82,7 @@
 
 <a
   class="activity-row"
-  href={resolve(`/dashboard/transactions/?tx=${row.hash}`)}
+  href={resolve(`dashboard/transactions/?tx=${row.hash}`)}
 >
   <span aria-hidden="true" class="activity-row__icon"
     ><Icon path={ACTIVITY_ICONS[p.icon]} /></span

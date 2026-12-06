@@ -176,7 +176,7 @@
         {#if hasPastStaking}
           <a
             class="explainer-card__link explainer-card__link--secondary text-link"
-            href={resolve("/dashboard/transactions/?kind=staking")}
+            href={resolve("dashboard/transactions/?kind=staking")}
             >Past staking</a
           >
         {/if}
@@ -198,7 +198,7 @@
       {/if}
       <a
         class="explainer-card__link text-link"
-        href={resolve("/dashboard/stake/")}
+        href={resolve("dashboard/stake/")}
         >Open staking <Icon path={mdiChevronRight} /></a
       >
     </li>

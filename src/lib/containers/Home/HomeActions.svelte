@@ -2,6 +2,7 @@
 
 <script>
   import { resolve } from "$app/paths";
+  import { routePath } from "$lib/navigation/addBasePath";
   import { Icon } from "$lib/dusk/components";
 
   /** @type {{ href: "/dashboard/allocate/" | "/dashboard/bridge/" | "/dashboard/receive/" | "/dashboard/send/" | "/dashboard/stake/", icon: string, id: string, label: string, primary?: boolean }[]} */
@@ -16,7 +17,7 @@
         <a
           class="home-actions__action"
           class:home-actions__action--primary={action.primary}
-          href={resolve(action.href)}
+          href={resolve(routePath(action.href))}
         >
           <span class="home-actions__icon"><Icon path={action.icon} /></span>
           <span class="home-actions__label">{action.label}</span>

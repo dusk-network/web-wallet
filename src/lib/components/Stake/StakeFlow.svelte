@@ -50,7 +50,7 @@
   class:stake-flow--review={isReviewing}
 >
   <section aria-labelledby="{id}-title" class="stake-flow__form">
-    <a class="stake-flow__back" href={resolve("/dashboard/stake/")}
+    <a class="stake-flow__back" href={resolve("dashboard/stake/")}
       ><Icon path={mdiArrowLeft} />Staking</a
     >
     <h2 class="stake-flow__title" id="{id}-title">{title}</h2>

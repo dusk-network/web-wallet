@@ -1,5 +1,4 @@
-import { page } from "$app/stores";
-import { get } from "svelte/store";
+import { page } from "$app/state";
 
 import addBasePath from "./addBasePath";
 import goto from "./goto";
@@ -32,9 +31,9 @@ function placeOf(href) {
  * @param {number} to How many will be
  */
 export default function sheetStep(href, from, to) {
-  const { state, url } = get(page);
+  const { state, url } = page;
   const behind = state?.sheets ?? [];
-  const options = { keepFocus: true, noScroll: true };
+  const options = { reset: false };
 
   if (to > from) {
     return goto(href, {

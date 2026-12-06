@@ -1,6 +1,7 @@
 <script>
   import { onDestroy } from "svelte";
-  import { page } from "$app/stores";
+  import { toStore } from "svelte/store";
+  import { page } from "$app/state";
   import { activityState, isHistoryEnabled, keptActivity } from "$lib/activity";
   import { HistoryView } from "$lib/containers/History";
   import { appPath } from "$lib/containers/Shell";
@@ -20,7 +21,7 @@
    * A filter from the address: the default for one that isn't there, or
    * isn't one.
    *
-   * @param {URL} at
+   * @param {{ searchParams: Pick<URLSearchParams, "get"> }} at
    * @param {keyof typeof FILTERS} name
    */
   const filterOf = (at, name) => {
@@ -32,7 +33,7 @@
   /**
    * The kind of rows shown, from the address.
    *
-   * @param {URL} at
+   * @param {{ searchParams: Pick<URLSearchParams, "get"> }} at
    * @returns {import("$lib/activity/present").ActivityKindFilter}
    */
   const kindOf = (at) =>
@@ -59,7 +60,7 @@
    * @param {string | null} hash
    */
   function select(hash) {
-    const next = new URL(url);
+    const next = new URL(url.href);
 
     if (hash) {
       next.searchParams.set("tx", hash);
@@ -81,7 +82,7 @@
    * @param {Record<string, string>} picked
    */
   function filter(picked) {
-    const next = new URL(url);
+    const next = new URL(url.href);
 
     for (const [name, value] of Object.entries(picked)) {
       if (value === "all" || value === "") {
@@ -94,7 +95,9 @@
     go(next);
   }
 
-  $: ({ url } = $page);
+  const pageUrl = toStore(() => page.url);
+
+  $: url = $pageUrl;
   $: ({ language } = $settingsStore);
   $: ({ networkName } = $networkStore);
   $: ({ currentProfile, profiles } = $walletStore);

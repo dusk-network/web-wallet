@@ -106,8 +106,8 @@
       class="activity-panel__more text-link"
       href={resolve(
         only
-          ? `/dashboard/transactions/?kind=${only}`
-          : "/dashboard/transactions/",
+          ? `dashboard/transactions/?kind=${only}`
+          : "dashboard/transactions/",
       )}>See all <Icon path={mdiChevronRight} /></a
     >
   </header>

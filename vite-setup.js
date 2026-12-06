@@ -5,7 +5,6 @@
 import * as matchers from "@testing-library/jest-dom/matchers";
 import { afterEach, expect, vi } from "vitest";
 
-import { readable } from "svelte/store";
 import { ResizeObserver } from "@juggle/resize-observer";
 import crypto from "node:crypto";
 import { locks } from "node:worker_threads";
@@ -145,24 +144,21 @@ afterEach(() => {
   dismissToasts();
 });
 
-// Mock SvelteKit runtime module $app/environment
-vi.mock("$app/environment", () => ({
+// Mock SvelteKit runtime module $app/env
+vi.mock("$app/env", () => ({
   browser: false,
   building: false,
   dev: true,
   version: "any",
 }));
 
-// Mock app paths: `resolve` adds the same base path as `base` says
+// Mock app paths: `resolve` adds the base path
 vi.mock("$app/paths", async (importOriginal) => {
   /** @type {typeof import("$app/paths")} */
   const paths = await importOriginal();
 
   return {
     ...paths,
-    get base() {
-      return "/some-base-path";
-    },
     /** @type {typeof paths.resolve} */
     resolve: (...args) => `/some-base-path${paths.resolve(...args)}`,
   };
@@ -181,50 +177,30 @@ vi.mock("$app/navigation", () => ({
   pushState: () => {},
 }));
 
-// Mock SvelteKit runtime module $app/stores
-vi.mock("$app/stores", () => {
-  const getStores = () => {
-    const navigating = readable(null);
-    const page = readable({
-      data: {},
-      error: null,
-      form: undefined,
-      params: {},
-      route: {
-        id: null,
-      },
-      status: 200,
-      url: new URL("http://localhost"),
-    });
-    const updated = {
-      check: async () => false,
-      subscribe: readable(false).subscribe,
-    };
-
-    return { navigating, page, updated };
-  };
-
-  const page = {
-    subscribe(fn) {
-      return getStores().page.subscribe(fn);
+// Mock SvelteKit runtime module $app/state
+vi.mock("$app/state", () => ({
+  navigating: {
+    complete: null,
+    delta: null,
+    from: null,
+    to: null,
+    type: null,
+    willUnload: null,
+  },
+  page: {
+    data: {},
+    error: null,
+    form: undefined,
+    params: {},
+    route: {
+      id: null,
     },
-  };
-  const navigating = {
-    subscribe(fn) {
-      return getStores().navigating.subscribe(fn);
-    },
-  };
-  const updated = {
+    state: {},
+    status: 200,
+    url: new URL("http://localhost"),
+  },
+  updated: {
     check: async () => false,
-    subscribe(fn) {
-      return getStores().updated.subscribe(fn);
-    },
-  };
-
-  return {
-    getStores,
-    navigating,
-    page,
-    updated,
-  };
-});
+    current: false,
+  },
+}));

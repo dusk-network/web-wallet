@@ -1,6 +1,7 @@
 <script>
+  import { toStore } from "svelte/store";
   import { pushState } from "$app/navigation";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { isHistoryEnabled } from "$lib/activity";
   import { contractDescriptors } from "$lib/contracts";
   import { pageHasTitle } from "$lib/navigation";
@@ -64,7 +65,7 @@
   function openSearch() {
     if (!searchOpen) {
       searchOpen = true;
-      pushState("", { ...$page.state, search: true });
+      pushState("", { ...page.state, search: true });
     }
   }
 
@@ -72,7 +73,7 @@
   function closeSearch() {
     searchOpen = false;
 
-    if ($page.state?.search) {
+    if (page.state?.search) {
       history.back();
     }
   }
@@ -133,8 +134,11 @@
     typing = isInField(event);
   }
 
-  $: ({ url } = $page);
-  $: followSearch(Boolean($page.state?.search));
+  const pageUrl = toStore(() => page.url);
+  const pageState = toStore(() => page.state);
+
+  $: url = $pageUrl;
+  $: followSearch(Boolean($pageState?.search));
   $: activeTab = tabOf(tabs, url.pathname);
 
   // A flow on a tab's page, as staking's, keeps the tab marked but has the
