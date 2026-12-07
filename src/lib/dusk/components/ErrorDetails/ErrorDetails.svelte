@@ -3,7 +3,7 @@
 <script>
   import { displayText } from "@dusk-network/app-core/text";
 
-  import { makeClassName } from "$lib/dusk/string";
+  import { makeClassName } from "@duskit/string";
 
   /** @type {String | Undefined} */
   export let className = undefined;

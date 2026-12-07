@@ -20,7 +20,7 @@
   import { onMount } from "svelte";
 
   import { MemoText } from "$lib/components";
-  import { AnchorButton, Button } from "$lib/dusk/components";
+  import { AnchorButton, Button } from "@duskit/components";
   import { getPrimaryName, resolveDuskName } from "$lib/dusk-domains";
   import { formatDuskExact } from "$lib/dusk/currency";
   import { shortenAddress } from "$lib/dusk/string";
@@ -322,7 +322,7 @@
     gap: 0.75rem;
     padding: 1rem;
     border: 1px solid var(--surface-border-color);
-    border-radius: var(--control-border-radius-size);
+    border-radius: var(--border-radius-lg);
     background-color: var(--surface-soft-color);
   }
 

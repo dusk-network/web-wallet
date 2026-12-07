@@ -10,7 +10,7 @@
    */
   import { onMount } from "svelte";
 
-  import { makeClassName } from "$lib/dusk/string";
+  import { makeClassName } from "@duskit/string";
   import holdToShow, { HOLD_TO_SHOW_TEXT } from "$lib/security/holdToShow";
 
   /** Whether it's held now. */

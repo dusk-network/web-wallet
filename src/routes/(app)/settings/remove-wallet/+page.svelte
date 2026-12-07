@@ -12,7 +12,7 @@
   import { toStore } from "svelte/store";
   import { page } from "$app/state";
 
-  import { Agreement, Button } from "$lib/dusk/components";
+  import { Agreement, Button } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { shortenAddress } from "$lib/dusk/string";
   import { AppAnchorButton, UnlockPasswordField } from "$lib/components";
@@ -140,7 +140,7 @@
         href="/settings"
         icon={{ path: mdiArrowLeft }}
         text="Back"
-        variant="tertiary"
+        variant="secondary"
       />
     </div>
   </section>

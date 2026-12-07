@@ -16,11 +16,8 @@ import "core-js/stable/structured-clone";
 // adds in-memory replacement for IndexedDB
 import "fake-indexeddb/auto";
 
-import {
-  IntersectionObserver,
-  MediaQueryList,
-  MediaQueryListEvent,
-} from "./src/lib/dusk/mocks";
+import { IntersectionObserverMock } from "@duskit/test-helpers";
+import { MediaQueryList, MediaQueryListEvent } from "./src/lib/dusk/mocks";
 import { dismissToasts } from "./src/lib/dusk/components/Toast/store";
 
 // Mocking wallet connection modules
@@ -76,9 +73,7 @@ Object.defineProperty(window, "litIssuedWarnings", {
 
 // Adding missing bits in JSDOM
 
-vi.mock("./src/lib/dusk/mocks/IntersectionObserver");
-
-global.IntersectionObserver = IntersectionObserver;
+global.IntersectionObserver = IntersectionObserverMock;
 global.ResizeObserver = ResizeObserver;
 global.MediaQueryListEvent = MediaQueryListEvent;
 global.MediaQueryList = MediaQueryList;

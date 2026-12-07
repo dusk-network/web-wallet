@@ -8,7 +8,7 @@
   import { mdiCheck } from "@mdi/js";
   import { onMount } from "svelte";
 
-  import { Button, Switch } from "$lib/dusk/components";
+  import { Button, Switch } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { UnlockPasswordField } from "$lib/components";
   import {
@@ -128,7 +128,7 @@
       aria-label="Unlock with fingerprint or face"
       disabled={busy}
       on:change={(event) => turn(event.detail)}
-      value={isOn || isEditing}
+      checked={isOn || isEditing}
     />
   </label>
   {#if isEditing}
@@ -152,7 +152,7 @@
           disabled={busy}
           on:click={stopEditing}
           text="Cancel"
-          variant="tertiary"
+          variant="secondary"
         />
       </div>
     </form>

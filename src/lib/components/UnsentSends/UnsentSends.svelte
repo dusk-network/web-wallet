@@ -6,7 +6,7 @@
 
   import { isHistoryEnabled } from "$lib/activity";
   import { SENT_AFTER_DONT_SEND } from "$lib/activity/present";
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { networkStore, settingsStore, walletStore } from "$lib/stores";
   import {
@@ -273,7 +273,7 @@
           on:click={() => dontSendNow(send)}
           size="small"
           text="Don't send"
-          variant="tertiary"
+          variant="secondary"
         />
       </div>
     </Banner>
@@ -306,7 +306,7 @@
           on:click={() => dropUnsent(send.id)}
           size="small"
           text="Done"
-          variant="tertiary"
+          variant="secondary"
         />
       </div>
     </Banner>
@@ -369,7 +369,7 @@
           on:click={() => dropUnsent(send.id)}
           size="small"
           text="Don't send"
-          variant="tertiary"
+          variant="secondary"
         />
       </div>
     </Banner>

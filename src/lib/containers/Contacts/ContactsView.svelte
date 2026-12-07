@@ -10,7 +10,7 @@
     mdiMagnify,
     mdiSendOutline,
   } from "@mdi/js";
-  import { AnchorButton, Button, Icon } from "$lib/dusk/components";
+  import { AnchorButton, Button, Icon } from "@duskit/components";
   import { BalanceValue, SectionHead } from "$lib/components";
   import { sidePanel } from "$lib/dusk/motion";
   import { alikeContacts, contactNameText, removeContact } from "$lib/contacts";

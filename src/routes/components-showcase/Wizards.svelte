@@ -1,5 +1,6 @@
 <script>
-  import { AnchorButton, Wizard, WizardStep } from "$lib/dusk/components";
+  import { AnchorButton } from "@duskit/components";
+  import { Wizard, WizardStep } from "$lib/dusk/components";
   import { mdiSendCheck } from "@mdi/js";
   function progressStepOne() {
     console.log("Step 1");

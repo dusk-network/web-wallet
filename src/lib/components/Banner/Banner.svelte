@@ -7,8 +7,8 @@
     mdiAlertOutline,
   } from "@mdi/js";
 
-  import { makeClassName } from "$lib/dusk/string";
-  import { Icon } from "$lib/dusk/components";
+  import { makeClassName } from "@duskit/string";
+  import { Icon } from "@duskit/components";
 
   import "./Banner.css";
 

@@ -1,8 +1,7 @@
 <script>
   import { mdiHome } from "@mdi/js";
 
-  import { Button } from "$lib/dusk/components";
-  import AnchorButton from "$lib/dusk/components/AnchorButton/AnchorButton.svelte";
+  import { AnchorButton, Button } from "@duskit/components";
 </script>
 
 <section>

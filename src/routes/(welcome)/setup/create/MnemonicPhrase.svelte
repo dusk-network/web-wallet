@@ -6,9 +6,10 @@
    * switcher can keep a picture of the page as it's left.
    */
   import { onMount } from "svelte";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
 
-  import { Button, Words } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
+  import { Words } from "$lib/dusk/components";
   import { HoldToShow } from "$lib/components";
   import { WarningCard } from "$lib/containers/Cards";
   import onPageHidden from "$lib/security/onPageHidden";

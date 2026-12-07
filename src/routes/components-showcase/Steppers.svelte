@@ -8,7 +8,7 @@
     mdiFlaskEmptyOutline,
   } from "@mdi/js";
 
-  import { Button, Stepper } from "$lib/dusk/components";
+  import { Button, Stepper } from "@duskit/components";
 
   const stepperA = writable({
     step: 1,
@@ -111,12 +111,7 @@
   </div>
 
   <div class="steppers__container">
-    <Stepper
-      activeStep={stepD}
-      showStepNumbers={false}
-      steps={stepsD}
-      variant="secondary"
-    />
+    <Stepper activeStep={stepD} showStepNumbers={false} steps={stepsD} />
 
     <div class="steppers__buttons">
       <Button on:click={handleStepChange} text="Previous" size="small" />
@@ -146,7 +141,7 @@
       width: 100%;
       padding: 2rem;
       background-color: var(--surface-color);
-      border-radius: var(--control-border-radius-size);
+      border-radius: var(--border-radius-lg);
       flex-direction: column;
     }
 

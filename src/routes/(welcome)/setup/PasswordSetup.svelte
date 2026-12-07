@@ -1,7 +1,7 @@
 <script>
   import { mdiKeyOutline } from "@mdi/js";
-  import { Textbox } from "$lib/dusk/components";
-  import { randomUUID } from "$lib/dusk/string";
+  import { Textbox } from "@duskit/components";
+  import { randomUUID } from "@duskit/string";
   import { ToggleableCard } from "$lib/containers/Cards";
   import { Banner } from "$lib/components";
   import { getPasswordStrength } from "$lib/wallet";

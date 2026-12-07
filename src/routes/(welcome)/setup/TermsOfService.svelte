@@ -1,5 +1,5 @@
 <script>
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { AppAnchor, AppAnchorButton } from "$lib/components";
   import { LEGAL_LINKS } from "$lib/constants";
   import { IconHeadingCard } from "$lib/containers/Cards";
@@ -32,7 +32,7 @@
         className="actions__action"
         href="/setup"
         text="Cancel"
-        variant="tertiary"
+        variant="secondary"
       />
       <Button
         className="actions__action"

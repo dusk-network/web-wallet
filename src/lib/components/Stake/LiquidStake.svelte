@@ -26,8 +26,10 @@
     formatTotal,
   } from "$lib/dusk/currency";
   import { englishWords, getDecimalSeparator } from "$lib/dusk/number";
-  import { randomUUID, shortenAddress } from "$lib/dusk/string";
-  import { Button, CopyButton, Icon, Textbox } from "$lib/dusk/components";
+  import { randomUUID } from "@duskit/string";
+  import { shortenAddress } from "$lib/dusk/string";
+  import { Button, CopyButton, Icon, Textbox } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import { formDraft, gasToKeep, keptGas, reviewStep } from "$lib/navigation";
   import { SOZU_URL } from "$lib/sozu/config";
   import { stDuskLines } from "$lib/sozu/facts";
@@ -1111,12 +1113,12 @@
                 >{shortenAddress(status.contracts.pool)}</code
               >
               <CopyButton
-                icon={false}
+                className="liquid-stake__copy"
+                label="Copy"
                 name="contract ID"
+                rawValue={status.contracts.pool}
                 size="small"
-                text="Copy"
-                value={status.contracts.pool}
-                variant="tertiary"
+                variant="secondary"
               />
             </dd>
           </dl>
@@ -1170,7 +1172,7 @@
         {#key termsChanged}
           <Button
             className="stake-flow__send"
-            confirm
+            confirmDelay={CONFIRM_DELAY}
             disabled={!canSend || isChecking}
             on:click={send}
             text={canSend
@@ -1340,6 +1342,11 @@
     & code {
       font-family: var(--code-font-family);
       font-size: 0.8125rem;
+    }
+
+    /* Beside a short ID, Copy is the word alone. */
+    & :global(.liquid-stake__copy .dusk-icon) {
+      display: none;
     }
   }
 

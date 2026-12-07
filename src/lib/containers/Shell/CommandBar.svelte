@@ -7,7 +7,7 @@
     mdiMagnify,
   } from "@mdi/js";
   import { MemoText } from "$lib/components";
-  import { Icon } from "$lib/dusk/components";
+  import { Icon } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { announce } from "$lib/dusk/announce";
   import { COPIED_FOR } from "$lib/dusk/motion";

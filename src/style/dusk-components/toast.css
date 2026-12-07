@@ -47,7 +47,7 @@
 }
 
 .dusk-toast__item-icon-wrapper--error {
-  background-color: var(--error-color);
+  background-color: var(--calm-danger);
 }
 
 .dusk-toast__item-icon-wrapper--error .dusk-toast__item-icon {

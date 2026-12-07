@@ -4,7 +4,7 @@
   import withdrawalClaims from "$lib/bridge/withdrawalClaims";
   import { createEventDispatcher, tick } from "svelte";
   import { mdiTrayArrowDown } from "@mdi/js";
-  import { Button, Icon, Select } from "$lib/dusk/components";
+  import { Button, Icon, Select } from "@duskit/components";
   import { BalanceValue, MemoText } from "$lib/components";
   import { displayText } from "@dusk-network/app-core/text";
   import { transactionsFound } from "$lib/containers/Shell/search";
@@ -351,7 +351,7 @@
           on:click={() => dispatch("filter", { q: "" })}
           size="small"
           text="Clear search"
-          variant="tertiary"
+          variant="secondary"
         />
       </p>
     {/if}

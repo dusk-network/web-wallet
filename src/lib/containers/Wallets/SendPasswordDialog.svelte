@@ -6,9 +6,9 @@
    */
   import { onMount, tick } from "svelte";
 
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { formatDuskExact } from "$lib/dusk/currency";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
   import { UnlockPasswordField } from "$lib/components";
   import { InvalidPasswordError } from "$lib/errors";
   import { settingsStore } from "$lib/stores";

@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.625rem;
-  border-radius: var(--control-border-radius-size);
+  border-radius: var(--border-radius-lg);
   list-style-type: none;
   counter-reset: list-counter;
 }
@@ -31,7 +31,7 @@
 .dusk-words__word::before {
   content: counter(list-counter);
   border: 1px solid var(--surface-border-color);
-  border-radius: var(--control-border-radius-size);
+  border-radius: var(--border-radius-lg);
   background-color: var(--surface-color);
   color: var(--on-background-color);
   height: var(--words-word-index-size);

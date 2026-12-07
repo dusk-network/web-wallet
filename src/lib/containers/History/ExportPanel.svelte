@@ -32,13 +32,10 @@
   import { RewardsByYear } from "$lib/components";
   import { hasPrice } from "$lib/prices";
   import { contactNamesOf, contactsStore } from "$lib/contacts";
-  import { Button, Select, Textbox } from "$lib/dusk/components";
+  import { Button, Select, Textbox } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
-  import {
-    isValidEvmAddress,
-    randomUUID,
-    shortenAddress,
-  } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
+  import { isValidEvmAddress, shortenAddress } from "$lib/dusk/string";
   import { WalletChangedError } from "$lib/errors";
   import { sozuStore } from "$lib/sozu";
   import { settingsStore, walletStore } from "$lib/stores";
@@ -417,11 +414,21 @@
     <div class="export-panel__dates">
       <label class="export-panel__field">
         <span>From</span>
-        <Textbox bind:value={from} disabled={isBusy} type="date" />
+        <input
+          bind:value={from}
+          class="dusk-textbox dusk-textbox-date"
+          disabled={isBusy}
+          type="date"
+        />
       </label>
       <label class="export-panel__field">
         <span>To</span>
-        <Textbox bind:value={to} disabled={isBusy} type="date" />
+        <input
+          bind:value={to}
+          class="dusk-textbox dusk-textbox-date"
+          disabled={isBusy}
+          type="date"
+        />
       </label>
     </div>
   {/if}
@@ -459,7 +466,7 @@
                   removeExportAddress(account?.address ?? "", address)}
                 size="small"
                 text="Remove"
-                variant="tertiary"
+                variant="secondary"
               />
             </li>
           {/each}

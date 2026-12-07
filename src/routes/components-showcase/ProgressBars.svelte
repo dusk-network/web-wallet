@@ -1,10 +1,10 @@
 <script>
-  import { ProgressBar } from "$lib/dusk/components";
+  import { ProgressBar } from "@duskit/components";
 </script>
 
 <section>
   <ProgressBar />
-  <ProgressBar currentPercentage={0} />
-  <ProgressBar currentPercentage={50} />
-  <ProgressBar currentPercentage={100} />
+  <ProgressBar value={0} />
+  <ProgressBar value={50} />
+  <ProgressBar value={100} />
 </section>

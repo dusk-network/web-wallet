@@ -1,9 +1,10 @@
 <script>
+  import { mdiAlertOutline } from "@mdi/js";
   import { flip } from "svelte/animate";
-  import Icon from "../Icon/Icon.svelte";
+  import { Icon, NOTIFICATION_EVENT_KEY, notifier } from "@duskit/components";
   import { closeUp, messageIn, messageOut } from "$lib/dusk/motion";
-  import { makeClassName } from "$lib/dusk/string";
-  import { toastList, toastTimer } from "./store";
+  import { makeClassName } from "@duskit/string";
+  import { toast, toastList, toastTimer } from "./store";
   import { onMount } from "svelte";
 
   /** @type {String | Undefined} */
@@ -14,8 +15,35 @@
 
   const classes = makeClassName(["dusk-toast", className]);
 
+  /**
+   * What Duskit's components toast, as a copy that failed, shows as the
+   * wallet's own toasts do.
+   *
+   * @param {Event} event
+   */
+  function toastFromDuskit(event) {
+    const { detail } =
+      /** @type {CustomEvent<import("@duskit/components").NotificationInput>} */ (
+        event
+      );
+
+    if (detail.mode === "toast") {
+      toast(
+        detail.type,
+        detail.text ?? detail.title ?? "",
+        detail.type === "error" || detail.type === "warning"
+          ? mdiAlertOutline
+          : undefined,
+      );
+    }
+  }
+
   onMount(() => {
     $toastTimer = timer;
+    notifier.addEventListener(NOTIFICATION_EVENT_KEY, toastFromDuskit);
+
+    return () =>
+      notifier.removeEventListener(NOTIFICATION_EVENT_KEY, toastFromDuskit);
   });
 </script>
 

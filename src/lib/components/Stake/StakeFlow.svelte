@@ -2,10 +2,10 @@
   import { createEventDispatcher, tick } from "svelte";
   import { mdiArrowLeft } from "@mdi/js";
   import { resolve } from "$app/paths";
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
   import ReviewWallet from "../ReviewWallet/ReviewWallet.svelte";
   import SectionHead from "../SectionHead/SectionHead.svelte";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
 
   /**
    * A staking flow as a page: the form, and beside it a summary with Review

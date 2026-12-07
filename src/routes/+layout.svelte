@@ -9,7 +9,8 @@
   import { tabTitle } from "$lib/containers/Shell/navigation";
   import { settingsStore } from "$lib/stores";
   import { goto, logout, peekPlace } from "$lib/navigation";
-  import { Toast, Tooltip } from "$lib/dusk/components";
+  import { Tooltip } from "@duskit/components";
+  import { Toast } from "$lib/dusk/components";
 
   import "../style/main.css";
 

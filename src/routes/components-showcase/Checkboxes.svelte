@@ -1,5 +1,5 @@
 <script>
-  import { Agreement, Checkbox } from "$lib/dusk/components";
+  import { Agreement, Checkbox } from "@duskit/components";
 </script>
 
 <section>

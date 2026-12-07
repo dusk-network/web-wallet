@@ -25,7 +25,7 @@
   import { LOOK_FOR_MS } from "$lib/activity/arrivals";
   import { paidInSentence } from "$lib/activity/present";
   import { claimDay } from "$lib/bridge/claimDate";
-  import { Button, CopyButton } from "$lib/dusk/components";
+  import { Button, CopyButton } from "@duskit/components";
   import { formatDusk, formatDuskExact } from "$lib/dusk/currency";
   import { goto } from "$lib/navigation";
   import {
@@ -469,11 +469,35 @@
   let asking = null;
 
   /**
-   * Each card's Copy request, by its request's ID, to copy once asked.
+   * Each card's actions, by its request's ID: its Copy request is pressed
+   * again once asked.
    *
-   * @type {Record<string, CopyButton>}
+   * @type {Record<string, HTMLDivElement>}
    */
-  const copyButtons = {};
+  const actionsOf = {};
+
+  /** Whether Copy request copies now, as once Copy anyway is pressed. */
+  let copyingAnyway = false;
+
+  /**
+   * Holds a press on a card's Copy request, before it copies, to ask first.
+   *
+   * @param {MouseEvent} event
+   * @param {string} id
+   * @param {number | null} paidOn
+   */
+  function holdCopy(event, id, paidOn) {
+    const target = /** @type {Element} */ (event.target);
+
+    if (
+      !copyingAnyway &&
+      target.closest(".dusk-copy-button") &&
+      asksFirst(id, "Copy", paidOn)
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
 
   /**
    * Whether a press on a card is held to ask first, as its request was paid
@@ -500,7 +524,11 @@
     asking = null;
 
     if (verb === "Copy") {
-      void copyButtons[request.id]?.copyNow();
+      copyingAnyway = true;
+      /** @type {HTMLButtonElement | null | undefined} */ (
+        actionsOf[request.id]?.querySelector(".dusk-copy-button")
+      )?.click();
+      copyingAnyway = false;
     } else if (verb === "Share") {
       void share(request);
     }
@@ -702,7 +730,12 @@
               {/each}
             </ul>
           {/if}
-          <div class="requests__actions">
+          <div
+            bind:this={actionsOf[request.id]}
+            class="requests__actions"
+            on:click|capture={(event) => holdCopy(event, request.id, paidOn)}
+            role="presentation"
+          >
             {#if match.hash && !again.length}
               <a
                 class="text-link tap-link"
@@ -717,13 +750,11 @@
               >
             {/if}
             <CopyButton
-              bind:this={copyButtons[request.id]}
-              hold={() => asksFirst(request.id, "Copy", paidOn)}
+              label="Copy request"
               name={`request for ${amountOf(request)}${request.memo ? `, ${request.memo}` : ""}`}
+              rawValue={messageOf(request, saidBy)}
               size="small"
-              text="Copy request"
-              value={messageOf(request, saidBy)}
-              variant="tertiary"
+              variant="secondary"
             />
             {#if hasShare}
               <Button
@@ -735,7 +766,7 @@
                 }}
                 size="small"
                 text="Share"
-                variant="tertiary"
+                variant="secondary"
               />
             {/if}
             <Button
@@ -743,7 +774,7 @@
               on:click={() => forgetRequest(request.id)}
               size="small"
               text="Remove"
-              variant="tertiary"
+              variant="secondary"
             />
           </div>
           <!-- Asked on the card itself, never only said after. -->

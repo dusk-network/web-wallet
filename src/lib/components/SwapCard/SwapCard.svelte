@@ -4,7 +4,7 @@
   import { mdiArrowLeft } from "@mdi/js";
 
   import { resolve } from "$app/paths";
-  import { Icon } from "$lib/dusk/components";
+  import { Icon } from "@duskit/components";
   import { routePath } from "$lib/navigation/addBasePath";
 
   /**

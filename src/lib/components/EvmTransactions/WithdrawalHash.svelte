@@ -1,7 +1,7 @@
 <script>
   import { mdiOpenInNew } from "@mdi/js";
 
-  import { AnchorButton, CopyButton } from "$lib/dusk/components";
+  import { AnchorButton, CopyButton } from "@duskit/components";
 
   import AppAnchorButton from "../AppAnchorButton/AppAnchorButton.svelte";
   import { shortened } from "./withdrawalPresentation";
@@ -29,8 +29,8 @@
       data-tooltip-id="main-tooltip"
       data-tooltip-text="Copy to clipboard"
       name={name.toLowerCase()}
-      {value}
-      variant="tertiary"
+      rawValue={value}
+      variant="secondary"
     />
     {#if href}
       {#if external}
@@ -42,7 +42,7 @@
           icon={{ path: mdiOpenInNew }}
           rel="noopener noreferrer"
           target="_blank"
-          variant="tertiary"
+          variant="secondary"
         />
       {:else}
         <AppAnchorButton
@@ -51,7 +51,7 @@
           data-tooltip-text={`View in ${explorerName}`}
           {href}
           icon={{ path: mdiOpenInNew }}
-          variant="tertiary"
+          variant="secondary"
         />
       {/if}
     {/if}

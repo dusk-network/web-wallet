@@ -1,25 +1,10 @@
 @import "@duskit/css/main.css";
+@import url("./duskit-components.css");
 @import url("./duskit-bridge.css");
-@import url("./dusk-components/agreement.css");
-@import url("./dusk-components/anchor.css");
-@import url("./dusk-components/badge.css");
-@import url("./dusk-components/button.css");
-@import url("./dusk-components/card.css");
-@import url("./dusk-components/checkbox.css");
 @import url("./dusk-components/error-alert.css");
 @import url("./dusk-components/error-details.css");
-@import url("./dusk-components/exclusive-choice.css");
 @import url("./dusk-components/mnemonic.css");
-@import url("./dusk-components/icon.css");
-@import url("./dusk-components/progress-bar.css");
-@import url("./dusk-components/select.css");
-@import url("./dusk-components/stepper.css");
-@import url("./dusk-components/suspense.css");
-@import url("./dusk-components/switch.css");
-@import url("./dusk-components/textbox.css");
-@import url("./dusk-components/throbber.css");
 @import url("./dusk-components/toast.css");
-@import url("./dusk-components/tooltip.css");
 @import url("./dusk-components/wizard.css");
 @import url("./dusk-components/words.css");
 @import url("./app-components/headings.css");
@@ -86,11 +71,11 @@ fieldset {
   background-color: var(--calm-s0);
 }
 
+/* A naked button is drawn by its own class, its ring too. */
 :is(
-  .dusk-anchor-button:not(.dusk-anchor-button__disabled),
-  .dusk-button:enabled,
+  .dusk-anchor-button:not(.dusk-anchor-button--disabled),
+  .dusk-button:enabled:not(.dusk-button--variant--naked),
   .dusk-select:enabled,
-  .dusk-switch[aria-disabled="false"],
   .dusk-textbox:read-write:enabled,
   *[role="menuitem"]
 ):focus,

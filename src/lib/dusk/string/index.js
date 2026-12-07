@@ -1,5 +1,2 @@
-export { default as cleanNumberString } from "./cleanNumberString";
 export { default as isValidEvmAddress } from "./isValidEvmAddress";
-export { default as makeClassName } from "./makeClassName";
-export { default as randomUUID } from "./randomUUID";
 export { default as shortenAddress } from "./shortenAddress";

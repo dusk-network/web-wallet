@@ -2,8 +2,9 @@
   import { mdiAlertOutline, mdiContentPaste, mdiRedoVariant } from "@mdi/js";
   import { wordlist as enDictionary } from "@scure/bip39/wordlists/english.js";
 
-  import { Button, Textbox, Words } from "$lib/dusk/components";
-  import { makeClassName } from "$lib/dusk/string";
+  import { Button, Textbox } from "@duskit/components";
+  import { Words } from "$lib/dusk/components";
+  import { makeClassName } from "@duskit/string";
   import { findFirstNMatches } from "$lib/dusk/array";
   import { toast } from "$lib/dusk/components/Toast/store";
 
@@ -28,7 +29,7 @@
   /** @type {string} */
   let currentInput = "";
 
-  /** @type {Textbox} */
+  /** @type {Textbox<"text">} */
   let textboxElement;
 
   let enteredWordIndex = Array(wordLimit).fill("");
@@ -170,7 +171,7 @@
         <Button
           icon={{ path: mdiContentPaste }}
           text="Paste recovery phrase"
-          variant="tertiary"
+          variant="secondary"
           on:click={pasteMnemonic}
         />
       {/if}
@@ -179,7 +180,7 @@
         on:click={undoLastWord}
         icon={{ path: mdiRedoVariant }}
         text="Undo"
-        variant="tertiary"
+        variant="secondary"
       />
     </div>
   {/if}
@@ -206,11 +207,11 @@
           <div class="dusk-mnemonic__suggestions-wrapper">
             {#each suggestions as suggestion, index (`${suggestion}-${index}`)}
               <Button
-                variant="tertiary"
+                variant="secondary"
                 text={suggestion}
                 data-value={suggestion}
                 on:click={handleWordButtonClick}
-                tabindex="0"
+                tabindex={0}
               />
             {/each}
           </div>
@@ -218,7 +219,7 @@
       {:else}
         {#each mnemonicPhrase as word, index (`${word}-${index}`)}
           <Button
-            variant="tertiary"
+            variant="secondary"
             text={word}
             data-value={word}
             disabled={enteredWordIndex.includes(index.toString())}

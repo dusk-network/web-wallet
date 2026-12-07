@@ -5,7 +5,8 @@
 
   import { page } from "$app/state";
 
-  import { AnchorButton, ErrorDetails, Icon } from "$lib/dusk/components";
+  import { AnchorButton, Icon } from "@duskit/components";
+  import { ErrorDetails } from "$lib/dusk/components";
   import { AppAnchor } from "$lib/components";
   import { MESSAGES } from "$lib/constants";
   import { duskExplorerTx } from "$lib/url";

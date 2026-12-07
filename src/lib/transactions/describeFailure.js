@@ -19,7 +19,7 @@
 
 import { mdiDecagramOutline, mdiTimerSand } from "@mdi/js";
 
-import { getErrorFrom } from "$lib/dusk/error";
+import { getErrorFrom } from "@duskit/error";
 
 import { isOutcomeUnknown, mayHaveSent } from "./outcomeUnknown";
 

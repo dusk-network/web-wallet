@@ -1,5 +1,5 @@
 <script>
-  import { makeClassName } from "$lib/dusk/string";
+  import { makeClassName } from "@duskit/string";
 
   /**
    * @type {string[]}

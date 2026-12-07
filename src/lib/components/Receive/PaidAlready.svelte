@@ -12,7 +12,7 @@
   import { onMount } from "svelte";
 
   import { paidInSentence } from "$lib/activity/present";
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { settingsStore } from "$lib/stores";
 
   import Banner from "../Banner/Banner.svelte";
@@ -61,7 +61,7 @@
         on:click={onCancel}
         size="small"
         text="Cancel"
-        variant="tertiary"
+        variant="secondary"
       />
     </div>
   </Banner>

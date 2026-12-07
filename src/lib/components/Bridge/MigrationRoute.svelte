@@ -21,7 +21,8 @@
     mdiClockOutline,
   } from "@mdi/js";
 
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import {
     figureWidth,
     formatDusk,
@@ -858,7 +859,7 @@
             on:click={goToRevokeReview}
             size="small"
             text="Revoke"
-            variant="tertiary"
+            variant="secondary"
           />
         </div>
       {/if}
@@ -1131,7 +1132,7 @@
     {:else if chainId === route.chain.chainId}
       <Button
         className="route-review__primary"
-        confirm
+        confirmDelay={CONFIRM_DELAY}
         disabled={approved === undefined || !isConnected}
         icon={{ path: mdiArrowUpBoldBoxOutline, position: "before" }}
         on:click={send}
@@ -1228,7 +1229,7 @@
     {:else if chainId === route.chain.chainId}
       <Button
         className="route-review__primary"
-        confirm
+        confirmDelay={CONFIRM_DELAY}
         disabled={Boolean(revoking) || !isConnected}
         on:click={revoke}
         text="Revoke in your wallet"

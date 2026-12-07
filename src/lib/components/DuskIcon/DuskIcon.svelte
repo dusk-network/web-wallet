@@ -1,8 +1,8 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { Icon } from "$lib/dusk/components";
-  import { logo } from "$lib/dusk/icons";
+  import { Icon } from "@duskit/components";
+  import { logo } from "@duskit/icons";
 
   /** @type {string | undefined} */
   export let className = undefined;

@@ -19,7 +19,7 @@
     profileNameCheck,
   } from "@dusk-network/app-core/names";
 
-  import { Button, Textbox } from "$lib/dusk/components";
+  import { Button, Textbox } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { shortenAddress } from "$lib/dusk/string";
   import { FieldLimit, SectionHead } from "$lib/components";

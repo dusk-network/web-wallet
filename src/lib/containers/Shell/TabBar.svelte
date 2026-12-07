@@ -2,7 +2,7 @@
 
 <script>
   import { resolve } from "$app/paths";
-  import { Icon } from "$lib/dusk/components";
+  import { Icon } from "@duskit/components";
   import { routePath } from "$lib/navigation/addBasePath";
 
   /** @type {import("./navigation").ShellTab[]} */

@@ -5,9 +5,10 @@
   import { page } from "$app/state";
   import { createEventDispatcher, onMount } from "svelte";
   import { toStore } from "svelte/store";
-  import { makeClassName, randomUUID, shortenAddress } from "$lib/dusk/string";
+  import { makeClassName, randomUUID } from "@duskit/string";
+  import { shortenAddress } from "$lib/dusk/string";
   import { mdiChevronDown, mdiPlus } from "@mdi/js";
-  import { CopyButton, Icon } from "$lib/dusk/components";
+  import { CopyButton, Icon } from "@duskit/components";
   import { handlePageClick } from "$lib/dusk/ui-helpers/handlePageClick";
   import { normalizeWalletName, profileNameAt } from "$lib/wallets/directory";
 
@@ -475,18 +476,20 @@
       <CopyButton
         className="address-picker__copy-button"
         name="public account"
-        text="Public"
+        label="Public"
+        rawValue={account}
         title="Copy public account"
-        value={account}
+        variant="naked"
       />
     {/if}
     {#if address}
       <CopyButton
         className="address-picker__copy-button"
         name="shielded address"
-        text="Shielded"
+        label="Shielded"
+        rawValue={address}
         title="Copy shielded address"
-        value={address}
+        variant="naked"
       />
     {/if}
   </div>

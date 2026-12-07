@@ -1,6 +1,6 @@
 <script>
   import QrScanner from "qr-scanner";
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { createEventDispatcher, onDestroy, onMount } from "svelte";
 
   /** The longest side of a camera's frame as it's read, in pixels. */

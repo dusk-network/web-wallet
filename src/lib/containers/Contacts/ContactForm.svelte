@@ -2,7 +2,7 @@
   import { NAME_SAVE_YES } from "@dusk-network/app-core/names";
   import { createEventDispatcher, onMount } from "svelte";
   import { mdiClose, mdiInformationOutline } from "@mdi/js";
-  import { Button, Icon, Textbox } from "$lib/dusk/components";
+  import { Button, Icon, Textbox } from "@duskit/components";
   import { FieldLimit, FullAddress, SectionHead } from "$lib/components";
   import {
     addressType,
@@ -304,7 +304,7 @@
               isDeleting = true;
             }}
             text="Delete contact"
-            variant="tertiary"
+            variant="secondary"
           />
         {/if}
       {/if}

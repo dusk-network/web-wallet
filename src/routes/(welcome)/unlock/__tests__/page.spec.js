@@ -12,7 +12,7 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 import { ProfileGenerator } from "@dusk/w3sper";
 
-import { getAsHTMLElement } from "$lib/dusk/test-helpers";
+import { getAsHTMLElement } from "@duskit/test-helpers";
 import {
   keptMigrations,
   rememberMigration,
@@ -37,8 +37,8 @@ import { useWalletData } from "$lib/wallets/walletData";
 import UnlockWallet from "../+page.svelte";
 
 // The same IDs each run, for the snapshots.
-vi.mock("$lib/dusk/string", async (importOriginal) => ({
-  .../** @type {typeof import("$lib/dusk/string")} */ (await importOriginal()),
+vi.mock("@duskit/string", async (importOriginal) => ({
+  .../** @type {typeof import("@duskit/string")} */ (await importOriginal()),
   randomUUID: () => "some-generated-id",
 }));
 

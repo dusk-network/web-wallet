@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import { getAsHTMLElement } from "$lib/dusk/test-helpers";
+import { getAsHTMLElement } from "@duskit/test-helpers";
 
+import { Toast } from "$lib/dusk/components";
 import { Receive } from "..";
 
-vi.mock("$lib/dusk/components/Toast/store", () => ({
+vi.mock("$lib/dusk/components/Toast/store", async (importOriginal) => ({
+  .../** @type {object} */ (await importOriginal()),
   toast: vi.fn(),
 }));
 
@@ -86,6 +88,9 @@ describe("Receive", () => {
       Object.assign(navigator, {
         clipboard: { writeText: vi.fn().mockRejectedValue(error) },
       });
+
+      // A copy that fails is toasted by Duskit, and shown as the wallet's.
+      render(Toast);
 
       const { getByRole } = render(Receive, { address, name: "alice.dusk" });
 

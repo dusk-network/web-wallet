@@ -14,7 +14,8 @@
     withdrawalActionFailure,
     withdrawalStageProgress,
   } from "$lib/bridge/withdrawalLifecycle";
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import { duskExplorerTx } from "$lib/url";
   import { duskEvm } from "$lib/web3/walletConnection";
 
@@ -226,7 +227,7 @@
       <div class="status-actions">
         {#if selectedStage === "ready_to_prove"}
           <Button
-            confirm
+            confirmDelay={CONFIRM_DELAY}
             disabled={isSubmitting}
             text={isSubmitting ? "Submitting" : "Prove on Dusk"}
             on:click={() => dispatch("prove")}
@@ -234,7 +235,7 @@
           />
         {:else}
           <Button
-            confirm
+            confirmDelay={CONFIRM_DELAY}
             disabled={isSubmitting}
             text={isSubmitting ? "Submitting" : "Claim on Dusk"}
             on:click={() => dispatch("finalize")}

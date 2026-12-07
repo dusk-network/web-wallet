@@ -13,18 +13,13 @@
     formatFee,
   } from "$lib/dusk/currency";
   import { getDecimalSeparator } from "$lib/dusk/number";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
   import { formDraft, gasToKeep, keptGas } from "$lib/navigation";
   import { settingsStore } from "$lib/stores";
   import { nothingWentOut } from "$lib/transactions";
 
-  import {
-    Button,
-    Stepper,
-    Textbox,
-    Wizard,
-    WizardStep,
-  } from "$lib/dusk/components";
+  import { Button, Stepper, Textbox } from "@duskit/components";
+  import { Wizard, WizardStep } from "$lib/dusk/components";
   import {
     BalanceValue,
     GasSettings,

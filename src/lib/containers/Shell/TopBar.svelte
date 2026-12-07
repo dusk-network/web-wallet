@@ -3,7 +3,7 @@
   import { mdiAlertOutline, mdiCogOutline, mdiMagnify } from "@mdi/js";
   import { resolve } from "$app/paths";
   import { routePath } from "$lib/navigation/addBasePath";
-  import { Icon } from "$lib/dusk/components";
+  import { Icon } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { AddressPicker } from "$lib/components";
   import { getPrimaryName, getVerifiedName } from "$lib/dusk-domains";

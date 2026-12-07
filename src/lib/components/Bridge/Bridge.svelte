@@ -26,7 +26,8 @@
   } from "@wagmi/core";
   import { Gas } from "@dusk/w3sper";
 
-  import { AnchorButton, Button, Icon } from "$lib/dusk/components";
+  import { AnchorButton, Button, Icon } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import {
     AppAnchorButton,
     BalanceValue,
@@ -1378,7 +1379,7 @@
       {/if}
       <Button
         className="route-review__primary"
-        confirm
+        confirmDelay={CONFIRM_DELAY}
         disabled={isNextButtonDisabled ||
           !isConnected ||
           (isWithdrawing && !withdrawalQuote) ||
@@ -1431,7 +1432,7 @@
             <AppAnchorButton
               href={withdrawalStatusHref(hash)}
               text="Track withdrawal"
-              variant="tertiary"
+              variant="secondary"
             />
           {/if}
         </svelte:fragment>

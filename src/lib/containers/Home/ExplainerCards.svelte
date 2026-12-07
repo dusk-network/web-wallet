@@ -6,7 +6,7 @@
     mdiLayersOutline,
   } from "@mdi/js";
   import { resolve } from "$app/paths";
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
   import { BalanceValue } from "$lib/components";
   import { lastReadText } from "$lib/activity/present";
   import { formatDusk, formatDuskExact } from "$lib/dusk/currency";

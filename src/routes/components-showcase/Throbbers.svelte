@@ -1,5 +1,5 @@
 <script>
-  import { Throbber } from "$lib/dusk/components";
+  import { Throbber } from "@duskit/components";
 </script>
 
 <section>

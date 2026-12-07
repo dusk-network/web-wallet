@@ -1,5 +1,5 @@
 <script>
-  import { Select } from "$lib/dusk/components";
+  import { Select } from "@duskit/components";
 
   const someOptions = [
     "apple",

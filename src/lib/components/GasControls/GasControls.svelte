@@ -4,7 +4,7 @@
   import { createEventDispatcher, onMount } from "svelte";
   import { BigIntInput } from "$lib/components";
   import { createNumberFormatter } from "$lib/dusk/number";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
   import { settingsStore } from "$lib/stores";
 
   /** @type {bigint} */

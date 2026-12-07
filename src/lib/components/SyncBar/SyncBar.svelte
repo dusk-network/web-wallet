@@ -1,5 +1,5 @@
 <script>
-  import { ProgressBar } from "$lib/dusk/components";
+  import { ProgressBar } from "@duskit/components";
   import { settingsStore } from "$lib/stores";
 
   /** @type {bigint} */
@@ -14,7 +14,7 @@
 
 <!-- The blocks it syncs, said: no bare numbers. -->
 <div class="sync-bar">
-  <ProgressBar currentPercentage={progress * 100} />
+  <ProgressBar value={progress * 100} />
   <p class="sync-bar__blocks">
     <span>From block {from.toLocaleString(language)}</span>
     <span>to {last.toLocaleString(language)}</span>

@@ -76,11 +76,11 @@
       padding: 0;
       background: none;
 
-      & > .dusk-card__header-container {
+      & > .dusk-card__header {
         padding: 0 0 0.5rem;
       }
 
-      & > .dusk-card__body-container {
+      & > .dusk-card__body {
         padding: 0.5rem 0 0;
       }
 

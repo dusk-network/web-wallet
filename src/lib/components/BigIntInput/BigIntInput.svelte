@@ -2,8 +2,8 @@
 
 <script>
   import { createEventDispatcher, onMount, tick } from "svelte";
-  import { Textbox } from "$lib/dusk/components";
-  import { makeClassName } from "$lib/dusk/string";
+  import { Textbox } from "@duskit/components";
+  import { makeClassName } from "@duskit/string";
   import "./BigIntInput.css";
 
   /** @type {string | undefined} */

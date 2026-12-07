@@ -18,7 +18,6 @@ import { onAPhone } from "$lib/test-helpers";
 import * as walletLib from "$lib/wallet";
 import * as navigation from "$lib/navigation";
 import vault from "$lib/vault";
-import * as shuffleArray from "$lib/dusk/array";
 
 import Create from "../+page.svelte";
 import { load } from "../+page.js";
@@ -48,20 +47,6 @@ describe("Create", async () => {
   const currentBlockHeight = 1536n;
   const mnemonic =
     "cart dad sail wreck robot grit combine noble rapid farm slide sad";
-  const mnemonicShuffled = [
-    "grit",
-    "wreck",
-    "cart",
-    "dad",
-    "rapid",
-    "sail",
-    "robot",
-    "combine",
-    "noble",
-    "slide",
-    "sad",
-    "farm",
-  ];
   const pwd = "passwordpassword";
   const seed = walletLib.getSeedFromMnemonic(mnemonic);
   const userId = await walletLib
@@ -104,7 +89,6 @@ describe("Create", async () => {
   });
 
   vi.spyOn(walletLib, "generateMnemonic").mockReturnValue(mnemonic);
-  vi.spyOn(shuffleArray, "shuffleArray").mockReturnValue(mnemonicShuffled);
 
   const gotoSpy = vi.spyOn(navigation, "goto");
   const settingsResetSpy = vi.spyOn(settingsStore, "reset");

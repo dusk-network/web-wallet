@@ -13,9 +13,9 @@ export const toastList = writable([]);
 export const toastTimer = writable(0);
 
 /**
- * @param {TooltipType} type
+ * @param {ToastType} type
  * @param {string} message
- * @param {string} icon
+ * @param {string | undefined} icon
  * @param {number} [ms] How long it shows, if not as long as the others
  */
 
