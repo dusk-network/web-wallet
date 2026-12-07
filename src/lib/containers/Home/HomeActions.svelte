@@ -3,7 +3,7 @@
 <script>
   import { resolve } from "$app/paths";
   import { routePath } from "$lib/navigation/addBasePath";
-  import { Icon } from "$lib/dusk/components";
+  import { Icon } from "@duskit/components";
 
   /** @type {{ href: "/dashboard/allocate/" | "/dashboard/bridge/" | "/dashboard/receive/" | "/dashboard/send/" | "/dashboard/stake/", icon: string, id: string, label: string, primary?: boolean }[]} */
   export let actions;

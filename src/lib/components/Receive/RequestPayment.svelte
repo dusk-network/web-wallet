@@ -15,9 +15,9 @@
   import { readAmount } from "@dusk-network/app-core/amounts";
   import { displayText, numbersNote } from "@dusk-network/app-core/text";
 
-  import { Button, CopyButton, Icon, Textbox } from "$lib/dusk/components";
+  import { Button, CopyButton, Icon, Textbox } from "@duskit/components";
   import { formatDusk } from "$lib/dusk/currency";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
   import { formDraft } from "$lib/navigation";
   import { makeRequestLink, requestText } from "$lib/payment-requests";
   import { settingsStore } from "$lib/stores";
@@ -136,8 +136,11 @@
    */
   let asking = null;
 
-  /** @type {CopyButton} */
-  let copyButton;
+  /** @type {HTMLDivElement} */
+  let actions;
+
+  /** Whether Copy request copies now, as once Copy anyway is pressed. */
+  let copyingAnyway = false;
 
   /**
    * Whether a press is held to ask first, as the request was paid already.
@@ -150,6 +153,24 @@
     return asking !== null;
   }
 
+  /**
+   * Holds a press on Copy request, before it copies, to ask first.
+   *
+   * @param {MouseEvent} event
+   */
+  function holdCopy(event) {
+    const target = /** @type {Element} */ (event.target);
+
+    if (
+      !copyingAnyway &&
+      target.closest(".dusk-copy-button") &&
+      asksFirst("Copy")
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
   /** Gives it out all the same, as asked: copied, or shared. */
   function giveAnyway() {
     const verb = asking;
@@ -157,7 +178,11 @@
     asking = null;
 
     if (verb === "Copy") {
-      void copyButton?.copyNow();
+      copyingAnyway = true;
+      /** @type {HTMLButtonElement | null} */ (
+        actions.querySelector(".dusk-copy-button")
+      )?.click();
+      copyingAnyway = false;
     } else if (verb === "Share") {
       void share();
     }
@@ -289,15 +314,18 @@
     {#if request}
       <!-- What it asks in a line, then its link: copied, or shared, beside
         each other. -->
-      <div class="request__actions">
+      <div
+        bind:this={actions}
+        class="request__actions"
+        on:click|capture={holdCopy}
+        role="presentation"
+      >
         <CopyButton
-          bind:this={copyButton}
           className="request__copy"
-          hold={() => asksFirst("Copy")}
+          label="Copy request"
           name="request"
-          onCopied={onUse}
-          text="Copy request"
-          value={requestText(request, {
+          onCopy={onUse}
+          rawValue={requestText(request, {
             language,
             name: requestName,
             net: $nodeNetwork,

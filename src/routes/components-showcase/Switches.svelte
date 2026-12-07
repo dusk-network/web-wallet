@@ -1,5 +1,5 @@
 <script>
-  import { Switch } from "$lib/dusk/components";
+  import { Switch } from "@duskit/components";
 
   /** @param {CustomEvent} event */
   function handleSwitchChange(event) {
@@ -12,7 +12,7 @@
 <section>
   <div>
     <span>Switch ({value}):</span>
-    <Switch bind:value on:change={handleSwitchChange} />
+    <Switch bind:checked={value} on:change={handleSwitchChange} />
   </div>
   <div>
     <span>Disabled switch:</span>

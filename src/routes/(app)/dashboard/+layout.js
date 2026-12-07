@@ -1,6 +1,6 @@
 import { get } from "svelte/store";
 
-import { failureToRejection } from "$lib/dusk/http";
+import { failureToRejection } from "@duskit/http";
 import { networkStore } from "$lib/stores";
 
 const createEmptyObject = () => ({});

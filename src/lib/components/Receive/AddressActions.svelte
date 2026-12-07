@@ -8,7 +8,7 @@
    */
   import { mdiShareVariantOutline, mdiTrayArrowDown } from "@mdi/js";
 
-  import { Button, CopyButton } from "$lib/dusk/components";
+  import { Button, CopyButton } from "@duskit/components";
 
   /** @type {string} */
   export let address;
@@ -26,8 +26,8 @@
   <CopyButton
     className="address-actions__copy"
     name="address"
-    text="Copy address"
-    value={address}
+    label="Copy address"
+    rawValue={address}
     variant="secondary"
   />
   <div class="address-actions__row">

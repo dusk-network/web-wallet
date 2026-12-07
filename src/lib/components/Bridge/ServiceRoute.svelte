@@ -20,7 +20,8 @@
     mdiClockOutline,
   } from "@mdi/js";
 
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import {
     figureWidth,
     formatDusk,
@@ -615,7 +616,7 @@
     </details>
     <Button
       className="route-review__primary"
-      confirm
+      confirmDelay={CONFIRM_DELAY}
       disabled={arrivesLux === 0n || !isConnected || !isGasValid}
       icon={{ path: mdiArrowUpBoldBoxOutline, position: "before" }}
       on:click={send}

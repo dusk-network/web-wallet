@@ -19,7 +19,8 @@ import {
   Send,
   Unstake,
 } from "$lib/components";
-import { afterConfirmDelay, getAsHTMLElement } from "$lib/dusk/test-helpers";
+import { getAsHTMLElement } from "@duskit/test-helpers";
+import { afterConfirmDelay } from "$lib/dusk/test-helpers";
 import { networkStore, settingsStore, walletStore } from "$lib/stores";
 import { openTestContacts, stubWalletNetwork } from "$lib/test-helpers";
 import { outcomeUnknown } from "$lib/transactions";

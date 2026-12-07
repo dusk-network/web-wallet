@@ -3,7 +3,7 @@
   import { alikeContacts, contactNamesOf, contactsStore } from "$lib/contacts";
   import withdrawalClaims from "$lib/bridge/withdrawalClaims";
   import { mdiChevronRight } from "@mdi/js";
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
   import { SectionHead } from "$lib/components";
   import { describeRow, groupByDay, isOfKind } from "$lib/activity/present";
   import { settingsStore, walletStore } from "$lib/stores";

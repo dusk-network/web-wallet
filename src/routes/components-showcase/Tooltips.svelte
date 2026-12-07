@@ -1,5 +1,5 @@
 <script>
-  import { Tooltip } from "$lib/dusk/components";
+  import { Tooltip } from "@duskit/components";
 </script>
 
 <section>
@@ -7,36 +7,32 @@
     data-tooltip-id="showcase-tooltip"
     data-tooltip-text="Some tooltip text"
     data-tooltip-place="right"
-    data-tooltip-type="info"
     tabIndex="0"
   >
-    Info tooltip
+    Tooltip on the right
   </span>
   <span
     data-tooltip-id="showcase-tooltip"
     data-tooltip-text="Some tooltip text"
     data-tooltip-place="bottom"
-    data-tooltip-type="warning"
     tabIndex="0"
   >
-    Warning tooltip
+    Tooltip below
   </span>
   <span
     data-tooltip-id="showcase-tooltip"
     data-tooltip-text="Some tooltip text"
-    data-tooltip-type="error"
     tabIndex="0"
   >
-    Error tooltip
+    Tooltip above
   </span>
   <span
     data-tooltip-id="showcase-tooltip"
     data-tooltip-text="Some tooltip text"
     data-tooltip-place="left"
-    data-tooltip-type="success"
     tabIndex="0"
   >
-    Success tooltip
+    Tooltip on the left
   </span>
 </section>
 <Tooltip id="showcase-tooltip" />

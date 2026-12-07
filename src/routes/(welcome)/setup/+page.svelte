@@ -48,14 +48,14 @@
         >
           <AppAnchorButton
             href="/setup/create"
-            variant={userId || offersElsewhere ? "tertiary" : "primary"}
+            variant={userId || offersElsewhere ? "secondary" : "primary"}
             size={userId || offersElsewhere ? "small" : "default"}
             text="Create new wallet"
             icon={{ path: mdiWalletOutline }}
           />
           <AppAnchorButton
             href="/setup/restore/"
-            variant="tertiary"
+            variant="secondary"
             size={userId || offersElsewhere ? "small" : "default"}
             text="Restore wallet"
             icon={{ path: mdiRestore }}

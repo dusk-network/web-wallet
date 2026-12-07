@@ -1,5 +1,5 @@
 <script>
-  import { Agreement } from "$lib/dusk/components";
+  import { Agreement } from "@duskit/components";
   import { IconHeadingCard } from "$lib/containers/Cards";
   import { Banner } from "$lib/components";
 

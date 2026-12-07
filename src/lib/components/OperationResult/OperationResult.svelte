@@ -3,16 +3,26 @@
 <script>
   import { mdiCheckDecagramOutline } from "@mdi/js";
 
-  import { makeClassName } from "$lib/dusk/string";
-  import { Icon, Suspense } from "$lib/dusk/components";
+  import { makeClassName } from "@duskit/string";
+  import { Icon, Suspense } from "@duskit/components";
+  import { ErrorAlert } from "$lib/dusk/components";
 
   import { AppAnchorButton } from "..";
 
   /** @type {string|undefined} */
   export let className = undefined;
 
-  /** @type {Promise<any>} */
+  /** What it waits for: the hash of what it sent. */
+  /** @type {Promise<string>} */
   export let operation;
+
+  /**
+   * The hash `operation` resolved with: Suspense's slot doesn't carry its
+   * type.
+   *
+   * @param {unknown} result
+   */
+  const hashOf = (result) => /** @type {string} */ (result);
 
   /** @type {string} */
   export let errorMessage = "Operation failed";
@@ -21,7 +31,7 @@
    * What an error means, in a sentence that says what to do, and the
    * heading over it where it isn't `errorMessage`: none by default.
    *
-   * @type {((error: Error) => { heading?: string, sentence: string }) | undefined}
+   * @type {((error: Error) => { heading?: string, icon?: string, sentence: string }) | undefined}
    */
   export let describeError = undefined;
 
@@ -41,35 +51,36 @@
   $: classes = makeClassName(["operation-result", className]);
 </script>
 
-<Suspense
-  className={classes}
-  {describeError}
-  {errorMessage}
-  gap="large"
-  {pendingMessage}
-  waitFor={operation}
->
+<Suspense className={classes} gap="large" {pendingMessage} waitFor={operation}>
   <svelte:fragment slot="success-content" let:result>
     <!-- Without a message, what's shown says it all. -->
     {#if successMessage}
       <Icon path={mdiCheckDecagramOutline} size="large" />
       <b>{successMessage}</b>
     {/if}
-    <slot name="success-content" {result} />
+    <slot name="success-content" result={hashOf(result)} />
     <AppAnchorButton
       href="/dashboard"
       on:click={handleGoHomeClick}
-      variant="tertiary"
+      variant="secondary"
       text="Home"
     />
   </svelte:fragment>
-  <svelte:fragment slot="error-extra-content" let:error>
+  <svelte:fragment slot="error-content" let:error>
+    {@const described = describeError?.(error)}
+    <ErrorAlert
+      className="dusk-suspense__error"
+      description={described?.sentence}
+      {error}
+      icon={described?.icon}
+      summary={described?.heading ?? errorMessage}
+    />
     <slot name="error-actions" {error} />
     <AppAnchorButton
       href="/dashboard"
       on:click={handleGoHomeClick}
       text="Home"
-      variant="tertiary"
+      variant="secondary"
     />
   </svelte:fragment>
 </Suspense>

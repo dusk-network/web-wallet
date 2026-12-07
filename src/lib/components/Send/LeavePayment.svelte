@@ -6,8 +6,8 @@
    */
   import { createEventDispatcher, onMount, tick } from "svelte";
 
-  import { Button } from "$lib/dusk/components";
-  import { randomUUID } from "$lib/dusk/string";
+  import { Button } from "@duskit/components";
+  import { randomUUID } from "@duskit/string";
 
   /**
    * What leaving clears, in a sentence.

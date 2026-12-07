@@ -17,7 +17,7 @@
     CopyButton,
     Icon,
     Textbox,
-  } from "$lib/dusk/components";
+  } from "@duskit/components";
   import {
     BalanceValue,
     FieldLimit,
@@ -521,8 +521,9 @@
             <CopyButton
               className="tx-detail__copy"
               name="address"
-              text="Copy"
-              value={String(target)}
+              label="Copy"
+              rawValue={String(target)}
+              variant="naked"
             />
             {#if canSave && !isSavingContact}
               <Button
@@ -532,7 +533,7 @@
                 }}
                 size="small"
                 text="Save to contacts"
-                variant="tertiary"
+                variant="secondary"
               />
             {:else if isSavingContact}
               <form
@@ -622,8 +623,9 @@
             <CopyButton
               className="tx-detail__copy"
               name="DuskEVM transaction ID"
-              text="Copy"
-              value={arrival}
+              label="Copy"
+              rawValue={arrival}
+              variant="naked"
             />
           </dd>
         </div>
@@ -721,8 +723,9 @@
             <CopyButton
               className="tx-detail__copy"
               name="transaction ID"
-              text="Copy"
-              value={row.hash}
+              label="Copy"
+              rawValue={row.hash}
+              variant="naked"
             />
           </dd>
         </div>
@@ -745,8 +748,9 @@
               <CopyButton
                 className="tx-detail__copy"
                 name="contract ID"
-                text="Copy"
-                value={contract}
+                label="Copy"
+                rawValue={contract}
+                variant="naked"
               />
             </dd>
           </div>

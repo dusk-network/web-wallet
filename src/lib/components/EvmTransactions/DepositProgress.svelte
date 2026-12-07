@@ -38,7 +38,7 @@
       href={`/dashboard/bridge/transactions?tx=${transactionHash}`}
       text="Track in Transfers"
     />
-    <AppAnchorButton href="/dashboard" text="Home" variant="tertiary" />
+    <AppAnchorButton href="/dashboard" text="Home" variant="secondary" />
   </div>
 </div>
 

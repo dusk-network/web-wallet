@@ -20,7 +20,8 @@ import {
 import { paidInSentence, timeLabel } from "$lib/activity/present";
 import { CONFIRM_DELAY } from "$lib/dusk/motion";
 import { shortenAddress } from "$lib/dusk/string";
-import { afterConfirmDelay, getAsHTMLElement } from "$lib/dusk/test-helpers";
+import { getAsHTMLElement } from "@duskit/test-helpers";
+import { afterConfirmDelay } from "$lib/dusk/test-helpers";
 import {
   cancelWaitingSends,
   dropUnsent,
@@ -67,8 +68,8 @@ vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
   generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
 }));
 
-vi.mock("$lib/dusk/string", async (importOriginal) => {
-  /** @type {typeof import("$lib/dusk/string")} */
+vi.mock("@duskit/string", async (importOriginal) => {
+  /** @type {typeof import("@duskit/string")} */
   const original = await importOriginal();
 
   return {

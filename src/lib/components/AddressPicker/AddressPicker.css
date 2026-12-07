@@ -3,7 +3,7 @@
   background-color: var(--surface-color);
   border: 1px solid var(--surface-border-color);
   padding: 0.75rem 1rem;
-  border-radius: var(--control-border-radius-size);
+  border-radius: var(--border-radius-lg);
   user-select: none;
   z-index: 2;
 }
@@ -101,8 +101,8 @@
   background-color: var(--surface-color);
   border: 1px solid var(--surface-border-color);
   padding: 0.75em;
-  border-bottom-left-radius: var(--control-border-radius-size);
-  border-bottom-right-radius: var(--control-border-radius-size);
+  border-bottom-left-radius: var(--border-radius-lg);
+  border-bottom-right-radius: var(--border-radius-lg);
   box-shadow: 0 18px 48px rgb(0 0 0 / 0.22);
   border-top: none;
   display: flex;
@@ -152,7 +152,7 @@
   padding: 0.75em;
   cursor: pointer;
   transition: background-color 0.2s ease;
-  border-radius: var(--control-border-radius-size);
+  border-radius: var(--border-radius-lg);
   background-color: transparent;
 }
 
@@ -194,7 +194,8 @@
   flex-shrink: 0;
 }
 
-.address-picker__copy-button {
+/* Over Duskit's button, as the copy button is one. */
+.address-picker__copy-buttons > .address-picker__copy-button {
   all: unset;
   display: flex;
   align-items: center;
@@ -203,17 +204,17 @@
   padding: 0 0.5em;
   font-size: 0.75em;
   cursor: pointer;
-  border-radius: var(--control-border-radius-size);
+  border-radius: var(--border-radius-lg);
   transition: background-color 0.2s ease;
   color: var(--muted-color);
 }
 
-.address-picker__copy-button:hover {
+.address-picker__copy-buttons > .address-picker__copy-button:hover {
   background-color: var(--surface-soft-color);
   color: var(--on-surface-color);
 }
 
-.address-picker__copy-button:focus-visible {
+.address-picker__copy-buttons > .address-picker__copy-button:focus-visible {
   outline: 2px solid var(--secondary-color);
   outline-offset: 2px;
 }
@@ -238,7 +239,7 @@
 /* On phones, taps of at least 44 px. */
 @media (max-width: 30rem), (pointer: coarse) {
   .address-picker__trigger,
-  .address-picker__copy-button {
+  .address-picker__copy-buttons > .address-picker__copy-button {
     min-height: 44px;
   }
 }
@@ -368,7 +369,7 @@
   width: 100%;
   min-height: 44px;
   padding: 0 0.75em;
-  border-radius: var(--control-border-radius-size);
+  border-radius: var(--border-radius-lg);
   font-size: 0.9em;
   font-weight: 500;
   cursor: pointer;

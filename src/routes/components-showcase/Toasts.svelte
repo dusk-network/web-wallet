@@ -1,5 +1,6 @@
 <script>
-  import { Button, Toast } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
+  import { Toast } from "$lib/dusk/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { mdiAlertCircleOutline, mdiCopyleft } from "@mdi/js";
 

@@ -84,13 +84,10 @@
     readDuskInput,
   } from "$lib/components/Stake/stakeAmount";
   import { getDecimalSeparator } from "$lib/dusk/number";
-  import {
-    isValidEvmAddress,
-    makeClassName,
-    randomUUID,
-    shortenAddress,
-  } from "$lib/dusk/string";
-  import { AnchorButton, Button, Icon, Textbox } from "$lib/dusk/components";
+  import { makeClassName, randomUUID } from "@duskit/string";
+  import { isValidEvmAddress, shortenAddress } from "$lib/dusk/string";
+  import { AnchorButton, Button, Icon, Textbox } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import { toast } from "$lib/dusk/components/Toast/store";
   import {
     AmountInCurrency,
@@ -2462,7 +2459,7 @@
                   }}
                   size="small"
                   text="Save to contacts"
-                  variant="tertiary"
+                  variant="secondary"
                 />
               {/if}
             </div>
@@ -2819,7 +2816,7 @@
         {#key isRepeat}
           <Button
             className="send__send"
-            confirm
+            confirmDelay={CONFIRM_DELAY}
             disabled={!canSend}
             on:click={send}
             text={`Send${sendAmountInLux > 0n ? ` ${amountText} DUSK` : ""}${isRepeat ? " again" : ""}`}

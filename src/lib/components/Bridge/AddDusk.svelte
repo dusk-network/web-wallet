@@ -5,7 +5,7 @@
    * for that address and chain, it says so in its place; a refusal says
    * nothing.
    */
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import {
     addDusk,
     addedKey,
@@ -85,7 +85,7 @@
     on:click={add}
     size="small"
     text={`Add DUSK to ${connector?.name || "your wallet"}`}
-    variant="tertiary"
+    variant="secondary"
   />
 {:else if isDone}
   <p class="add-dusk add-dusk--done" role="status">

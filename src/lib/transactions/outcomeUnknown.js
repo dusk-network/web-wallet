@@ -1,4 +1,4 @@
-import { getErrorFrom } from "$lib/dusk/error";
+import { getErrorFrom } from "@duskit/error";
 
 /**
  * What sends ran into once their transaction may have gone out: after the

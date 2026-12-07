@@ -1,6 +1,7 @@
 <script>
   import { AppAnchorButton } from "$lib/components";
-  import { Button, Suspense } from "$lib/dusk/components";
+  import { Button, Suspense } from "@duskit/components";
+  import { ErrorAlert } from "$lib/dusk/components";
   import { isHistoryEnabled } from "$lib/activity";
   import {
     CHECK_BALANCE_FIRST,
@@ -79,8 +80,6 @@
 
 <Suspense
   className="deposit-result"
-  describeError={describe}
-  errorMessage="Deposit submission failed"
   gap="large"
   pendingMessage="Submitting on Dusk"
   waitFor={shown}
@@ -109,20 +108,28 @@
           variant="secondary"
         />
       {/if}
-      <AppAnchorButton href="/dashboard" text="Home" variant="tertiary" />
+      <AppAnchorButton href="/dashboard" text="Home" variant="secondary" />
     {:else}
       <DepositProgress {transactionHash} />
     {/if}
   </svelte:fragment>
-  <svelte:fragment slot="error-extra-content" let:error>
-    {#if hasHistory && describe(error).outcomeUnknown}
+  <svelte:fragment slot="error-content" let:error>
+    {@const described = describe(error)}
+    <ErrorAlert
+      className="dusk-suspense__error"
+      description={described.sentence}
+      {error}
+      icon={described.icon}
+      summary={described.heading ?? "Deposit submission failed"}
+    />
+    {#if hasHistory && described.outcomeUnknown}
       <AppAnchorButton
         href="/dashboard/transactions"
         text="Open Activity"
         variant="secondary"
       />
     {:else}
-      {#if onRetry && describe(error).canRetry}
+      {#if onRetry && described.canRetry}
         <Button
           className="deposit-result__button"
           on:click={onRetry}
@@ -130,7 +137,7 @@
           variant="primary"
         />
       {/if}
-      <AppAnchorButton href="/dashboard" text="Home" variant="tertiary" />
+      <AppAnchorButton href="/dashboard" text="Home" variant="secondary" />
     {/if}
   </svelte:fragment>
 </Suspense>

@@ -3,8 +3,8 @@
 <script>
   import { mdiEthereum } from "@mdi/js";
 
-  import { Icon } from "$lib/dusk/components";
-  import { logo } from "$lib/dusk/icons";
+  import { Icon } from "@duskit/components";
+  import { logo } from "@duskit/icons";
 
   /** The network: "duskDs", "duskEvm", "ethereum" or "bsc". */
   /** @type {string} */

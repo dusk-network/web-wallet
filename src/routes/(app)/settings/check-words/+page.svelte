@@ -14,7 +14,7 @@
   import { onDestroy, tick } from "svelte";
   import { RECOVERY_WORDS_SHOW } from "@dusk-network/app-core/recovery-words";
 
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import {
     AppAnchorButton,
     RecoveryWordsCheck,
@@ -149,7 +149,7 @@
       href="/settings"
       icon={{ path: mdiArrowLeft }}
       text="Back"
-      variant="tertiary"
+      variant="secondary"
     />
   </div>
 </section>

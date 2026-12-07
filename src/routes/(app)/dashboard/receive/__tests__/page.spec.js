@@ -123,8 +123,8 @@ vi.mock("$app/navigation", async (importOriginal) => ({
   goto: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock("$lib/dusk/string", async (importOriginal) => {
-  /** @type {typeof import("$lib/dusk/string")} */
+vi.mock("@duskit/string", async (importOriginal) => {
+  /** @type {typeof import("@duskit/string")} */
   const original = await importOriginal();
 
   return {
@@ -202,7 +202,7 @@ describe("Receive", () => {
     await vi.advanceTimersByTimeAsync(0);
 
     return qr.encoded.get(
-      document.querySelector("img.receive__qr")?.getAttribute("src") ?? "",
+      document.querySelector(".receive__qr img")?.getAttribute("src") ?? "",
     );
   };
 
@@ -220,7 +220,7 @@ describe("Receive", () => {
 
   afterAll(() => {
     vi.doUnmock("$lib/dusk-domains");
-    vi.doUnmock("$lib/dusk/string");
+    vi.doUnmock("@duskit/string");
     vi.doUnmock("$lib/stores");
     vi.useRealTimers();
   });

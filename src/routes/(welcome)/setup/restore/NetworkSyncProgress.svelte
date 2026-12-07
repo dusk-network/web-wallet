@@ -3,7 +3,8 @@
 <script>
   import { mdiCubeOutline } from "@mdi/js";
 
-  import { Button, ErrorAlert } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
+  import { ErrorAlert } from "$lib/dusk/components";
   import { logout } from "$lib/navigation";
 
   import { SyncBar } from "$lib/components";
@@ -47,7 +48,7 @@
     />
     <Button
       text="Lock wallet and exit"
-      variant="tertiary"
+      variant="secondary"
       on:click={() => logout(false)}
     />
   {:else if !syncStarted || (syncStatus.isInProgress && !syncStatus.progress)}

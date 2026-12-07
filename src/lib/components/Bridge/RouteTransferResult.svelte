@@ -93,5 +93,5 @@
 <AppAnchorButton
   href={`/dashboard/bridge/transactions?tx=${hash}`}
   text={outcome?.heading ? "View in Transfers" : "Track in Transfers"}
-  variant="tertiary"
+  variant="secondary"
 />

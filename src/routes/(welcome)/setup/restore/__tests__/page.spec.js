@@ -18,8 +18,8 @@ import fixtures from "$lib/vault/__tests__/fixtures/login-v1.json";
 import Restore from "../+page.svelte";
 
 // The same IDs each run, for the snapshots.
-vi.mock("$lib/dusk/string", async (importOriginal) => ({
-  .../** @type {typeof import("$lib/dusk/string")} */ (await importOriginal()),
+vi.mock("@duskit/string", async (importOriginal) => ({
+  .../** @type {typeof import("@duskit/string")} */ (await importOriginal()),
   randomUUID: () => "some-generated-id",
 }));
 

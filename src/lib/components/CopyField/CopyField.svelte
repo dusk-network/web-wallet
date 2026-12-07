@@ -3,8 +3,8 @@
 <script>
   import "./CopyField.css";
 
-  import { CopyButton, Textbox } from "$lib/dusk/components";
-  import { makeClassName } from "$lib/dusk/string";
+  import { CopyButton, Textbox } from "@duskit/components";
+  import { makeClassName } from "@duskit/string";
 
   /** @type {string | undefined} */
   export let className = undefined;
@@ -30,7 +30,7 @@
     className="copy-field__content"
     value={displayValue}
     type="text"
-    readOnly
+    readonly
   />
   <CopyButton
     className="copy-field__button"
@@ -38,7 +38,7 @@
     data-tooltip-text="Copy to clipboard"
     {disabled}
     {name}
-    value={rawValue}
+    {rawValue}
     variant="primary"
   />
 </div>

@@ -1,6 +1,6 @@
 <script>
   import { GAS_PRICE_BUSY } from "@dusk-network/app-core/gas";
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { GasControls, GasFee } from "$lib/components";
   import {
     areValidGasSettings,
@@ -63,7 +63,7 @@
     <dd>
       <Button
         size="small"
-        variant="tertiary"
+        variant="secondary"
         on:click={() => {
           isExpanded = !isExpanded;
         }}

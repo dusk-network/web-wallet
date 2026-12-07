@@ -10,7 +10,7 @@
   import { lastReadText } from "$lib/activity/present";
   import { DOCUMENTATION_LINKS } from "$lib/constants";
   import { formatDusk, formatDuskExact } from "$lib/dusk/currency";
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
   import {
     AppAnchor,
     AppAnchorButton,

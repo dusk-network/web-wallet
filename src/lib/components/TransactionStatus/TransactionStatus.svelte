@@ -13,12 +13,8 @@
   import { SENT_AFTER_DONT_SEND, timeLabel } from "$lib/activity/present";
   import { handOverSend, tellSendEnd } from "$lib/bridge/sendArrival";
   import { formatDuskExact, formatFee } from "$lib/dusk/currency";
-  import {
-    AnchorButton,
-    Button,
-    ErrorDetails,
-    Icon,
-  } from "$lib/dusk/components";
+  import { AnchorButton, Button, Icon } from "@duskit/components";
+  import { ErrorDetails } from "$lib/dusk/components";
   import { settingsStore, walletStore } from "$lib/stores";
   import networkReach from "$lib/stores/networkReach";
   import { followTransaction, unsentSends } from "$lib/transactions";
@@ -544,7 +540,7 @@
       margin: 0;
       padding: 1em;
       border: 1px solid var(--surface-border-color);
-      border-radius: var(--control-border-radius-size);
+      border-radius: var(--border-radius-lg);
       background-color: var(--surface-soft-color);
 
       & dt {

@@ -3,7 +3,7 @@ import { writable } from "svelte/store";
 
 import { stakeInfo } from "$lib/mock-data";
 
-import { mockReadableStore } from "$lib/dusk/test-helpers";
+import { mockReadableStore } from "@duskit/test-helpers";
 
 const seed = new Uint8Array(64);
 const seeder = async () => seed;

@@ -8,9 +8,9 @@
    */
   import { mdiArrowLeft, mdiCheck } from "@mdi/js";
 
-  import { Button, Textbox } from "$lib/dusk/components";
+  import { Button, Textbox } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
   import { AppAnchorButton } from "$lib/components";
   import { InvalidPasswordError } from "$lib/errors";
   import { goto, pageTitle } from "$lib/navigation";
@@ -206,7 +206,7 @@
       href="/settings"
       icon={{ path: mdiArrowLeft }}
       text="Back"
-      variant="tertiary"
+      variant="secondary"
     />
   </div>
 </section>

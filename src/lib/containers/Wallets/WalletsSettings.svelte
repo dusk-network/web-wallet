@@ -10,7 +10,7 @@
   import { mdiAlertOutline, mdiCheck, mdiPlus } from "@mdi/js";
   import { tick } from "svelte";
 
-  import { Button, Textbox } from "$lib/dusk/components";
+  import { Button, Textbox } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { shortenAddress } from "$lib/dusk/string";
   import { AppAnchorButton, FieldLimit, SectionHead } from "$lib/components";
@@ -173,7 +173,7 @@
               disabled={saving}
               on:click={stopRenaming}
               text="Cancel"
-              variant="tertiary"
+              variant="secondary"
             />
           </div>
           <p class="wallets-settings__hint" id="wallet-name-hint-{row.key}">
@@ -196,14 +196,14 @@
                 id="wallet-rename-{row.key}"
                 on:click={() => startRenaming(row.key)}
                 text="Rename"
-                variant="tertiary"
+                variant="secondary"
               />
               {#if rows.length > 1}
                 <AppAnchorButton
                   aria-label={`Remove ${row.label}`}
                   href={`/settings/remove-wallet?wallet=${row.key}`}
                   text="Remove"
-                  variant="tertiary"
+                  variant="secondary"
                 />
               {/if}
             </span>
@@ -218,17 +218,17 @@
         href="/wallets/add"
         icon={{ path: mdiPlus }}
         text="Add wallet"
-        variant="tertiary"
+        variant="secondary"
       />
       <AppAnchorButton
         href="/settings/password"
         text="Change password"
-        variant="tertiary"
+        variant="secondary"
       />
       <AppAnchorButton
         href="/settings/check-words"
         text="Check recovery phrase"
-        variant="tertiary"
+        variant="secondary"
       />
     </div>
   {:else}

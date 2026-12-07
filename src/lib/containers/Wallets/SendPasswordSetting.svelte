@@ -8,11 +8,11 @@
    */
   import { mdiCheck } from "@mdi/js";
 
-  import { Button, Switch, Textbox } from "$lib/dusk/components";
+  import { Button, Switch, Textbox } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { formatDuskExact, formatDuskPlain } from "$lib/dusk/currency";
   import { getDecimalSeparator } from "$lib/dusk/number";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
   import { UnlockPasswordField } from "$lib/components";
   import {
     amountProblem,
@@ -138,7 +138,7 @@
       aria-label="Password for big sends"
       disabled={busy}
       on:change={(event) => startEditing(event.detail)}
-      value={wantsOn}
+      checked={wantsOn}
     />
   </label>
   {#if isEditing}
@@ -193,7 +193,7 @@
           disabled={busy}
           on:click={stopEditing}
           text="Cancel"
-          variant="tertiary"
+          variant="secondary"
         />
       </div>
     </form>
@@ -209,7 +209,7 @@
         on:click={() => startEditing(true)}
         size="small"
         text="Change"
-        variant="tertiary"
+        variant="secondary"
       />
     </div>
   {/if}

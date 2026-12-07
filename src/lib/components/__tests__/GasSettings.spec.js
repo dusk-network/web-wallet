@@ -6,8 +6,8 @@ import { get } from "svelte/store";
 import { gasPriceStore, networkStore, settingsStore } from "$lib/stores";
 import { createCurrencyFormatter } from "$lib/dusk/currency";
 
-vi.mock("$lib/dusk/string", async (importOriginal) => {
-  /** @type {typeof import("$lib/dusk/string")} */
+vi.mock("@duskit/string", async (importOriginal) => {
+  /** @type {typeof import("@duskit/string")} */
   const original = await importOriginal();
 
   return {

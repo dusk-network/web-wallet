@@ -12,11 +12,12 @@
   import { displayText } from "@dusk-network/app-core/text";
 
   import { AppAnchorButton, FullAddress } from "$lib/components";
-  import { CopyButton, Icon, QrCode } from "$lib/dusk/components";
+  import { CopyButton, Icon, QrCode } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { formatDuskExact, formatDuskPlain } from "$lib/dusk/currency";
   import { section } from "$lib/dusk/motion";
-  import { randomUUID, shortenAddress } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
+  import { shortenAddress } from "$lib/dusk/string";
   import { settingsStore } from "$lib/stores";
   import nodeNetwork from "$lib/stores/nodeNetwork";
 
@@ -327,14 +328,14 @@
 <div class="receive">
   <figure class="receive__address-qr-figure" bind:this={figureElement}>
     <QrCode
-      alt={request
+      altText={request
         ? "QR code for your payment request"
         : addressType === "account"
           ? "QR code for your public account"
           : "QR code for your shielded address"}
       value={qrValue}
       className="receive__qr"
-      width={Math.min(qrWidth, maxQrWidth)}
+      size={Math.min(qrWidth, maxQrWidth)}
     />
 
     <!-- The name, when there is one to show with the address, on one line
@@ -360,8 +361,9 @@
             <CopyButton
               className="receive__icon-button receive__copy-button"
               name="name"
+              rawValue={shownName}
               title="Copy name"
-              value={shownName}
+              variant="naked"
             />
           </div>
         {/if}
@@ -446,7 +448,7 @@
         icon={{ path: mdiArrowLeft }}
         href="/dashboard"
         text="Back"
-        variant="tertiary"
+        variant="secondary"
       />
     </div>
   {/if}
@@ -471,7 +473,7 @@
 
     /* As wide as its width attribute says, centered in the figure. */
     :global(&__qr) {
-      border-radius: var(--control-border-radius-size);
+      border-radius: var(--border-radius-lg);
       max-width: 100%;
       padding: 0.625em;
       background-color: var(--surface-soft-color);
@@ -497,7 +499,7 @@
       padding: 0.25em 0.25em 0.25em 1em;
       background-color: var(--surface-soft-color);
       border: 1px solid var(--surface-border-color);
-      border-radius: var(--control-border-radius-size);
+      border-radius: var(--border-radius-lg);
     }
 
     /* Both stay on one line: a long name ends in an ellipsis. */
@@ -515,15 +517,17 @@
       font-weight: 500;
     }
 
-    :global(&__icon-button) {
+    /* Over Duskit's button, as the copy button is one. */
+    & :global(.receive__icon-button) {
       all: unset;
+      position: relative;
       display: flex;
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
       width: 2em;
       height: 2em;
-      border-radius: var(--control-border-radius-size);
+      border-radius: var(--border-radius-lg);
       color: var(--muted-color);
       cursor: pointer;
       transition:
@@ -532,7 +536,7 @@
 
       &:hover,
       &[aria-expanded="true"] {
-        background-color: var(--control-secondary-bg-color-hover);
+        background-color: var(--calm-s3);
         color: var(--on-surface-color);
       }
 
@@ -547,7 +551,7 @@
 
     /* On phones, taps of at least 44 px. */
     @media (max-width: 30rem), (pointer: coarse) {
-      :global(&__icon-button) {
+      & :global(.receive__icon-button) {
         width: 44px;
         height: 44px;
       }

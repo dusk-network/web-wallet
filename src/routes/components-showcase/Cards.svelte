@@ -1,5 +1,5 @@
 <script>
-  import { Card } from "$lib/dusk/components";
+  import { Card } from "@duskit/components";
   import { mdiArrowBottomLeftThin, mdiHome, mdiShieldLock } from "@mdi/js";
   import {
     IconHeadingCard,

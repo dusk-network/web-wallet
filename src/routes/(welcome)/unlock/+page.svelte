@@ -6,8 +6,8 @@
   import { page } from "$app/state";
   import { onDestroy, onMount } from "svelte";
 
-  import { getErrorFrom } from "$lib/dusk/error";
-  import { Button, Textbox } from "$lib/dusk/components";
+  import { getErrorFrom } from "@duskit/error";
+  import { Button, Textbox } from "@duskit/components";
   import {
     InvalidMnemonicError,
     InvalidPasswordError,
@@ -78,7 +78,7 @@
   const hasPassword = vault.exists();
   const modeLabel = hasPassword ? "Password" : "Recovery phrase";
 
-  /** @type {Textbox} */
+  /** @type {Textbox<"password">} */
   let fldSecret;
 
   /** The password, or the phrase's words with a space between. */
@@ -260,7 +260,7 @@
       <Banner role="alert" title={passkeyProblem} variant="warning" />
     {/if}
     <IconHeadingCard
-      tag="article"
+      as="article"
       gap="medium"
       heading={modeLabel}
       icons={[mdiKeyOutline]}
@@ -314,7 +314,7 @@
         />
         {#if modeLabel === "Password"}
           <AppAnchorButton
-            variant="tertiary"
+            variant="secondary"
             href="/setup/restore"
             text="Forgot password?"
           />
@@ -325,7 +325,7 @@
   <footer class="login-footer">
     <AppAnchorButton
       href={hasPasskey ? "/setup?choose" : "/setup"}
-      variant="tertiary"
+      variant="secondary"
       icon={{ path: mdiArrowLeft }}
       text="Back"
     />

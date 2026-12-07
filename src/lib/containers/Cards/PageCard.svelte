@@ -1,7 +1,8 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { Card } from "$lib/dusk/components";
+  import { Card } from "@duskit/components";
+  import { makeClassName } from "@duskit/string";
   import { pageTitle } from "$lib/navigation";
   import "./Card.css";
 
@@ -16,15 +17,22 @@
   /** @type {string | undefined} */
   export let className = undefined;
 
-  /** @type {CardGap} */
+  /**
+   * The space between what the body holds.
+   *
+   * @type {"default" | "medium" | "large"}
+   */
   export let gap = "default";
 </script>
 
-<Card {...$$restProps} {className} {gap}>
-  <header slot="header" class="dusk-card__header">
+<Card
+  {...$$restProps}
+  className={makeClassName([`card--gap-${gap}`, className])}
+>
+  <svelte:fragment slot="header">
     <div class="dusk-card__heading-container">
       <h1 class="h4" use:pageTitle>{heading}</h1>
     </div>
-  </header>
+  </svelte:fragment>
   <slot />
 </Card>

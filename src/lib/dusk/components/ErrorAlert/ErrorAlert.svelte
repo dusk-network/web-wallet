@@ -3,18 +3,17 @@
 <script>
   import { mdiCloseThick } from "@mdi/js";
 
-  import { makeClassName } from "$lib/dusk/string";
+  import { makeClassName } from "@duskit/string";
 
-  import { ErrorDetails, Icon } from "..";
+  import { Icon } from "@duskit/components";
+
+  import ErrorDetails from "../ErrorDetails/ErrorDetails.svelte";
 
   /** @type {string | undefined} */
   export let className = undefined;
 
   /** @type {Error} */
   export let error;
-
-  /** @type {GapSize} */
-  export let gap = "default";
 
   /** @type {string} */
   export let summary;
@@ -35,11 +34,7 @@
    */
   export let description = "";
 
-  $: classes = makeClassName([
-    "dusk-error-alert",
-    gap !== "default" ? `dusk-error-alert--${gap}-gap` : "",
-    className,
-  ]);
+  $: classes = makeClassName(["dusk-error-alert", className]);
 </script>
 
 <div {...$$restProps} class={classes}>

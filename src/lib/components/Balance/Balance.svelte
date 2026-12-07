@@ -1,9 +1,9 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { makeClassName } from "$lib/dusk/string";
+  import { makeClassName } from "@duskit/string";
   import { createCurrencyFormatter, luxToDusk } from "$lib/dusk/currency";
-  import { Icon } from "$lib/dusk/components";
+  import { Icon } from "@duskit/components";
   import {
     mdiEyeOffOutline,
     mdiEyeOutline,

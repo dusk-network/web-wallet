@@ -10,8 +10,8 @@
   import { readAmount } from "@dusk-network/app-core/amounts";
   import { createEventDispatcher } from "svelte";
 
-  import { Button } from "$lib/dusk/components";
-  import { makeClassName } from "$lib/dusk/string";
+  import { Button } from "@duskit/components";
+  import { makeClassName } from "@duskit/string";
 
   /** The amount as the field holds it. */
   /** @type {string} */

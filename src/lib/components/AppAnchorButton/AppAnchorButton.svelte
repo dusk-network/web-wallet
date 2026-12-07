@@ -1,7 +1,7 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { AnchorButton } from "$lib/dusk/components";
+  import { AnchorButton } from "@duskit/components";
   import { addBasePath } from "$lib/navigation";
 
   /** @type {string} */

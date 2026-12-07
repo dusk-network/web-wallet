@@ -9,7 +9,7 @@
   import { mdiArrowLeft, mdiPlus, mdiRestore, mdiWalletOutline } from "@mdi/js";
   import { onDestroy } from "svelte";
 
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import {
     MnemonicInput,
@@ -286,7 +286,7 @@
       icon={{ path: mdiArrowLeft }}
       on:click={back}
       text="Back"
-      variant="tertiary"
+      variant="secondary"
     />
     {#if step === "agree"}
       <Button

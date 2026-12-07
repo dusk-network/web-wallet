@@ -15,7 +15,7 @@
   import { wholeActivity } from "$lib/activity";
   import { duskExplorerTx } from "$lib/url";
   import { duskEvm } from "$lib/web3/walletConnection";
-  import { Badge } from "$lib/dusk/components";
+  import { Badge } from "@duskit/components";
   import { formatDuskExact } from "$lib/dusk/currency";
   import { settingsStore } from "$lib/stores";
 

@@ -10,12 +10,12 @@
   import {
     Anchor,
     Button,
-    ErrorDetails,
     Icon,
     Select,
     Switch,
     Textbox,
-  } from "$lib/dusk/components";
+  } from "@duskit/components";
+  import { ErrorDetails } from "$lib/dusk/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import {
     AppAnchorButton,
@@ -410,7 +410,7 @@
                 return store;
               });
             }}
-            value={darkMode}
+            checked={darkMode}
           />
         </label>
         {#if hasPassword}
@@ -473,7 +473,7 @@
             <Switch
               aria-label="Custom gas"
               on:change={handleCustomGasChange}
-              value={hasCustomGas}
+              checked={hasCustomGas}
             />
           </label>
           {#if customGasLimit !== null && customGasPrice !== null}
@@ -610,7 +610,7 @@
                     isConfirmingResync = false;
                   }}
                   text="Cancel"
-                  variant="tertiary"
+                  variant="secondary"
                 />
               </div>
             {:else}
@@ -686,7 +686,6 @@
           data-tooltip-disabled={!syncStatus.isInProgress}
           data-tooltip-id="main-tooltip"
           data-tooltip-text="Can't reset while syncing"
-          data-tooltip-type="warning"
           on:click={handleResetWalletClick}
           text={reset.button}
         />
@@ -699,11 +698,11 @@
   <AppAnchorButton
     href="/dashboard"
     disabled={!isGasValid}
-    variant="tertiary"
+    variant="secondary"
     icon={{ path: mdiArrowLeft }}
     text="Back"
   />
-  <Button on:click={() => lockWallets()} variant="tertiary" text="Lock" />
+  <Button on:click={() => lockWallets()} variant="secondary" text="Lock" />
 </div>
 
 <style lang="postcss">

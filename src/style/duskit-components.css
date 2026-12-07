@@ -1,0 +1,428 @@
+/*
+ * The wallet's look over Duskit's components, where it differs.
+ *
+ * The root layout imports @duskit/components before this file, so a rule
+ * here wins over Duskit's own of the same weight. Where Duskit's rule weighs
+ * more (:visited, :checked and the like), a token is set on the component
+ * itself instead.
+ */
+
+:root {
+  /* An icon is as tall as the line it stands in. */
+  --display-icon-compact-size: 0.8em;
+  --display-icon-standard-size: 1.2em;
+  --display-icon-prominent-size: 1.8em;
+
+  /* The primary pill fades on hover instead of changing colour. */
+  --interactive-action-primary-bg-hover-color: var(--action-primary-color);
+
+  /* A text link: the text's colour, underlined on hover. */
+  --interactive-anchor-text-color: var(--calm-text);
+  --interactive-anchor-text-hover-color: var(--calm-text);
+  --interactive-anchor-text-visited-color: var(--calm-text);
+  --interactive-anchor-text-active-color: var(--calm-text);
+  --interactive-anchor-decoration-line: none;
+  --interactive-anchor-decoration-offset: auto;
+  --interactive-anchor-decoration-hover-offset: auto;
+  --interactive-anchor-decoration-thickness: auto;
+
+  /* Fields: 12 px corners, and an edge that reads on every surface. */
+  --interactive-control-border-radius-rounded-size: var(--border-radius-lg);
+  --interactive-field-border-color: var(--calm-field-edge);
+
+  /* An invalid field says so in its text alone. */
+  --interactive-field-invalid-bg-color: var(--interactive-field-bg-color);
+  --interactive-field-invalid-border-color: var(
+    --interactive-field-border-color
+  );
+  --interactive-field-invalid-text-color: var(--calm-danger);
+}
+
+/* Buttons */
+
+.dusk-button,
+.dusk-anchor-button {
+  /* As tall as their text and padding make them; phones: see the bridge. */
+  --interactive-control-compact-min-block-size: 0;
+  --interactive-control-standard-min-block-size: 0;
+
+  /* An icon's height, so a button is as tall with an icon as without. */
+  line-height: 1.2;
+
+  /* The focus ring shows at once. */
+  transition-property: background-color, border-color, color, scale;
+}
+
+.dusk-button--size--default,
+.dusk-anchor-button--size--default,
+.dusk-anchor-button--size--default:visited {
+  font-size: 1em;
+  gap: 0.5em;
+  padding: 0.65em 1.25em;
+}
+
+.dusk-button--size--small,
+.dusk-anchor-button--size--small,
+.dusk-anchor-button--size--small:visited {
+  font-size: 0.875em;
+  gap: 0.5em;
+  padding: 0.4em 0.875em;
+}
+
+.dusk-icon-button.dusk-button--size--default,
+.dusk-icon-button.dusk-anchor-button--size--default,
+.dusk-icon-button.dusk-anchor-button--size--default:visited {
+  padding: 0.65em;
+}
+
+.dusk-icon-button.dusk-button--size--small,
+.dusk-icon-button.dusk-anchor-button--size--small,
+.dusk-icon-button.dusk-anchor-button--size--small:visited {
+  padding: 0.4em;
+}
+
+/* A button's or a step's icon is the line's height, small ones' too. */
+.dusk-button__icon,
+.dusk-anchor-button__icon,
+.dusk-stepper__step > .dusk-icon {
+  width: var(--display-icon-standard-size);
+  height: var(--display-icon-standard-size);
+}
+
+/*
+ * Beside an icon, the label is as wide as its words, and gives way to a
+ * narrow button: the two stay centred together.
+ */
+.dusk-icon-button--labeled
+  > :is(.dusk-button__text, .dusk-anchor-button__text) {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.dusk-button--variant--primary:enabled:hover,
+.dusk-anchor-button--variant--primary:hover {
+  opacity: 0.88;
+}
+
+.dusk-button.dusk-icon-button:enabled:hover:not(:active),
+.dusk-anchor-button.dusk-icon-button:hover:not(:active) {
+  --_button-scale: 1.1;
+}
+
+/*
+ * A disabled button looks disabled: no fill, an edge that shows on a card
+ * as on the page, and muted text.
+ */
+.dusk-button:disabled,
+.dusk-anchor-button.dusk-anchor-button--disabled,
+.dusk-anchor-button.dusk-anchor-button--disabled:hover,
+.dusk-anchor-button.dusk-anchor-button--disabled:visited {
+  --_button-bg-color: transparent;
+  --_button-border-color: var(--calm-line2);
+  --_button-text-color: var(--calm-subtle);
+
+  opacity: 1;
+}
+
+/* Cards */
+
+.dusk-card {
+  gap: 0;
+  border-radius: var(--border-radius-xl);
+  padding: 0.25rem 0;
+}
+
+/* In line with the body: a heading starts where the text and fields do. */
+.dusk-card__header,
+.dusk-card__footer {
+  padding: 0.5rem 1rem;
+}
+
+.dusk-card__header,
+.dusk-card__body,
+.dusk-card__footer {
+  font-size: inherit;
+}
+
+.dusk-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625em;
+  padding: 1rem;
+}
+
+.dusk-card__body:empty {
+  display: none;
+}
+
+.card--gap-medium > .dusk-card__body {
+  gap: 1.25em;
+}
+
+.card--gap-large > .dusk-card__body {
+  gap: 1.875em;
+}
+
+/* Badges: a neutral chip, a status word carrying its colour. */
+
+.dusk-badge {
+  --_badge-bg-color: var(--calm-s2);
+  --_badge-text-color: var(--calm-muted);
+
+  padding: 0.3em 0.75em;
+  font-family: inherit;
+  font-size: 0.8125em;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 0 none;
+}
+
+.dusk-badge--variant--neutral {
+  --_badge-text-color: var(--calm-text);
+}
+
+.dusk-badge--variant--warning {
+  --_badge-text-color: var(--calm-pending);
+}
+
+.dusk-badge--variant--error {
+  --_badge-text-color: var(--calm-danger);
+}
+
+.dusk-badge--variant--success {
+  --_badge-text-color: var(--calm-online);
+}
+
+/* Checkboxes: an 18 px box, ringed in a field's edge colour until ticked. */
+
+.dusk-checkbox {
+  --interactive-control-standard-min-block-size: 1.125rem;
+  --interactive-toggle-standard-indicator-size: 1.125rem;
+  --interactive-control-border-width: 0.125rem;
+  --interactive-toggle-off-color: transparent;
+  --interactive-toggle-off-border-color: var(--calm-field-edge);
+  --interactive-toggle-on-color: var(--calm-text);
+  --interactive-toggle-on-border-color: var(--calm-text);
+  --interactive-toggle-on-mark-color: var(--calm-on-pill);
+
+  cursor: pointer;
+}
+
+.dusk-checkbox:enabled:not(:checked):hover {
+  --interactive-toggle-off-border-color: var(--calm-text);
+}
+
+.dusk-agreement {
+  align-items: flex-start;
+  gap: 0.75em;
+  line-height: 1.5;
+}
+
+/* The box sits centred on the label's first line. */
+.dusk-agreement > .dusk-checkbox {
+  margin-top: calc((1.5em - 1.125rem) / 2);
+}
+
+.dusk-agreement__label {
+  font-size: inherit;
+}
+
+/*
+ * Switches: a 12 px-cornered track on the field's surface; off, the knob is
+ * a ring in a field's edge colour, as an unticked box is.
+ */
+
+.dusk-switch {
+  --interactive-toggle-standard-indicator-size: 2.125em;
+  --interactive-toggle-track-offset: 0.25em;
+  --interactive-control-border-width: 0.0625em;
+  --interactive-control-border-radius-pill-size: var(--border-radius-lg);
+  --interactive-toggle-off-color: var(--calm-s2);
+  --interactive-toggle-off-border-color: var(--calm-line2);
+  --interactive-toggle-off-mark-color: transparent;
+  --interactive-toggle-on-color: var(--calm-s2);
+  --interactive-toggle-on-border-color: var(--calm-line2);
+  --interactive-toggle-on-mark-color: var(--calm-text);
+
+  inline-size: 3.625em;
+  block-size: 2.125em;
+}
+
+.dusk-switch::after {
+  box-shadow: 0 0 0 1px var(--calm-line);
+}
+
+.dusk-switch[aria-checked="false"]::after {
+  box-shadow: inset 0 0 0 0.125rem var(--calm-field-edge);
+}
+
+.dusk-switch[aria-disabled="true"] {
+  opacity: 0.72;
+}
+
+/* Focused, the track is ringed, as a field is. */
+.dusk-switch:not([aria-disabled="true"]):focus {
+  outline: 0 none;
+}
+
+.dusk-switch:not([aria-disabled="true"]):focus::before {
+  border-color: var(--calm-focus);
+  box-shadow: 0 0 0 2px var(--focus-ring-color);
+}
+
+/* Exclusive choices: a pill, the chosen one raised in it. */
+
+.dusk-exclusive-choice {
+  padding: 3px;
+  background-color: var(--calm-s1);
+  border: 0 none;
+  border-radius: var(--border-radius-pill);
+}
+
+.dusk-exclusive-choice__label,
+.dusk-exclusive-choice__label:not(:first-of-type) {
+  --_label-text-color: var(--calm-muted);
+
+  padding: 0.5em 0.875em;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1;
+  border: 0 none;
+  border-radius: var(--border-radius-pill);
+}
+
+.dusk-exclusive-choice__radio:checked + .dusk-exclusive-choice__label {
+  --_label-bg-color: var(--calm-s3);
+  --_label-text-color: var(--calm-text);
+}
+
+/* Focused, the whole pill is ringed: see main.css. */
+.dusk-exclusive-choice__radio:focus-visible + .dusk-exclusive-choice__label {
+  outline: 0 none;
+}
+
+.dusk-exclusive-choice__radio:enabled:not(:checked)
+  + .dusk-exclusive-choice__label:hover {
+  --_label-bg-color: var(--calm-s2);
+  --_label-text-color: var(--calm-text);
+}
+
+/* Steppers: 22 px steps on a hairline rail. */
+
+.dusk-stepper {
+  --feedback-raw-text-size: 0.6875rem;
+  --feedback-box-standard-gap: 0.75rem;
+  --feedback-meter-track-standard-block-size: 0.125em;
+  --feedback-meter-track-bg-color: var(--calm-line2);
+  --feedback-meter-track-text-color: var(--calm-text);
+}
+
+.dusk-stepper__step {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  /* The rail's tint on the page's colour: solid, so the rail stays behind. */
+  background:
+    linear-gradient(
+      var(--feedback-meter-track-bg-color),
+      var(--feedback-meter-track-bg-color)
+    ),
+    var(--background-color);
+  border: 1px solid var(--calm-line2);
+}
+
+.dusk-stepper__step--processed {
+  background: var(--feedback-meter-filler-bg-color);
+  border-color: var(--feedback-meter-filler-bg-color);
+}
+
+.dusk-stepper__step-label {
+  font-family: inherit;
+  font-size: 0.75em;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--calm-muted);
+}
+
+/* Fields: 52 px tall, as Send's are. */
+
+.dusk-textbox {
+  min-block-size: 3.25rem;
+  padding: 0.625em 0.875em;
+  font-size: 1em;
+}
+
+.dusk-textbox::placeholder {
+  color: var(--calm-muted);
+  opacity: 1;
+}
+
+.dusk-textbox:focus {
+  --interactive-field-invalid-text-color: var(--interactive-field-text-color);
+}
+
+.dusk-textbox:read-only {
+  opacity: 1;
+}
+
+.dusk-textbox:disabled,
+.dusk-select:disabled {
+  opacity: 0.58;
+}
+
+.dusk-select {
+  padding: 0.75em 2.25em 0.75em 1.25em;
+  font-size: 1em;
+  line-height: normal;
+}
+
+/* Tooltips */
+
+.dusk-tooltip {
+  --display-box-compact-gap: 0.625em;
+  --display-box-compact-padding-block: 0.75em;
+  --display-box-compact-padding-inline: 1.25em;
+  --display-box-radius-slight-size: var(--border-radius-lg);
+  --display-label-text-size: 1em;
+}
+
+/* Progress bars */
+
+.dusk-progress-bar {
+  --feedback-meter-track-standard-block-size: 0.375em;
+}
+
+/* Suspense: a result's parts centred, and apart. */
+
+.dusk-suspense {
+  align-items: center;
+  justify-content: center;
+}
+
+.dusk-suspense--gap--medium {
+  gap: var(--default-gap);
+}
+
+.dusk-suspense--gap--large {
+  gap: var(--large-gap);
+}
+
+/*
+ * A phone on its side: little height, so a result's parts sit close, and
+ * what follows it, as the offer to be told when a transfer arrives, shows
+ * without a scroll.
+ */
+@media (max-height: 30rem) {
+  .dusk-suspense--gap--large {
+    gap: var(--small-gap);
+  }
+}
+
+/* With less motion the Dusk mark stands still, and the words stay. */
+@media (prefers-reduced-motion: reduce) {
+  .dusk-throbber > g {
+    transform: none;
+  }
+}

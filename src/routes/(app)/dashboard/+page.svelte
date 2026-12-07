@@ -18,7 +18,7 @@
   import { timeLabel } from "$lib/activity/present";
   import { contractDescriptors } from "$lib/contracts";
   import { Banner, MemoText, SectionHead, UnsentSends } from "$lib/components";
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import {
     ActivityPanel,
@@ -304,7 +304,7 @@
               on:click={() => cancelSend(send)}
               size="small"
               text="Don't send"
-              variant="tertiary"
+              variant="secondary"
             />
           </div>
         </Banner>
@@ -385,7 +385,7 @@
       }}
       on:click={toggleActivity}
       size="small"
-      variant="tertiary"
+      variant="secondary"
     />
     <div class="home__side-panel" id="home-activity">
       {#if isHistoryEnabled()}

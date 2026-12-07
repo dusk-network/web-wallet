@@ -21,7 +21,7 @@
     resumeDepositTracking,
   } from "$lib/bridge/depositActivity";
   import { DEPOSIT, WITHDRAWAL, routeTime } from "$lib/bridge/routeTimes";
-  import { Button, Icon, Textbox } from "$lib/dusk/components";
+  import { Button, Icon, Textbox } from "@duskit/components";
   import { errorMessage } from "$lib/dusk/error";
   import { section } from "$lib/dusk/motion";
   import { settingsStore, walletStore } from "$lib/stores";

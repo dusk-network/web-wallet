@@ -12,7 +12,7 @@
   import { networkStore, walletStore } from "$lib/stores";
   import nodeNetwork from "$lib/stores/nodeNetwork";
   import { PaymentRequests, Receive, RequestPayment } from "$lib/components";
-  import { ExclusiveChoice } from "$lib/dusk/components";
+  import { ExclusiveChoice } from "@duskit/components";
   import { PageCard } from "$lib/containers/Cards";
   import { nodeBaseUrl } from "$lib/url";
   import { openProfileNames } from "$lib/wallets";

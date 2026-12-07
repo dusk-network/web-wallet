@@ -1,7 +1,8 @@
 <script>
   import { onDestroy } from "svelte";
 
-  import { Button, ErrorDetails, Throbber } from "$lib/dusk/components";
+  import { Button, Throbber } from "@duskit/components";
+  import { ErrorDetails } from "$lib/dusk/components";
   import { Banner } from "$lib/components";
   import { WelcomeShell } from "$lib/containers/Shell";
   import { networkStore } from "$lib/stores";

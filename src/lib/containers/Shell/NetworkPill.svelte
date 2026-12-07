@@ -4,7 +4,7 @@
   import { pushState } from "$app/navigation";
   import { page } from "$app/state";
   import { mdiChevronDown } from "@mdi/js";
-  import { Button, Icon } from "$lib/dusk/components";
+  import { Button, Icon } from "@duskit/components";
   import { SyncBar } from "$lib/components";
   import { handlePageClick } from "$lib/dusk/ui-helpers/handlePageClick";
   import { lastReadText } from "$lib/activity/present";

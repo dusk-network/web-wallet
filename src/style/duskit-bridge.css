@@ -4,32 +4,32 @@
    * colour only where it carries meaning (pending, failed, online, focus).
    * The dark values are the extension's; the light ones mirror them.
    */
-  --calm-s0: #f6f5f2;
-  --calm-s1: #eeede9;
-  --calm-s2: #e5e3de;
-  --calm-s3: #dad8d2;
+  --calm-s0: var(--background-color);
+  --calm-s1: var(--surface-color);
+  --calm-s2: var(--surface-layer-color);
+  --calm-s3: var(--action-secondary-strong-color);
   --calm-panel: #f1f0ec;
-  --calm-field: #fff;
-  --calm-text: #141416;
-  --calm-muted: #5b5862;
+  --calm-field: var(--surface-embedded-color);
+  --calm-text: var(--on-background-color);
+  --calm-muted: var(--on-neutral-subtle-color);
   --calm-subtle: #6a6771;
   --calm-line: rgb(20 20 22 / 0.09);
   --calm-line2: rgb(20 20 22 / 0.15);
 
   /* A field's edge where it must read as one: 3:1 or more on every surface. */
   --calm-field-edge: #78757f;
-  --calm-pending: #8a5a00;
-  --calm-danger: #b42318;
+  --calm-pending: var(--status-warning-color);
+  --calm-danger: var(--status-error-color);
   --calm-online: #1e8e4e;
-  --calm-pill: #141416;
-  --calm-on-pill: #f6f5f2;
+  --calm-pill: var(--action-primary-color);
+  --calm-on-pill: var(--on-action-primary-color);
   --calm-scrim: rgb(20 20 22 / 0.4);
 
   /*
    * The chain's blue, for links to chain objects, text links and the focus
    * ring, and nothing else: 5.47:1 on the light page, 8.55:1 on the dark.
    */
-  --chain-blue: #005ed1;
+  --chain-blue: var(--text-accent-primary-color);
   --calm-focus: var(--chain-blue);
 
   /* Violet is a test network, as on the bridge. */
@@ -59,76 +59,22 @@
   --motion-shift: 4px;
 
   /*
-   * Compatibility bridge for app-local components that still consume the
+   * Compatibility bridge for app-local styles that still use the
    * pre-Duskit token names, mapped onto the calm look.
    */
-
-  --granite-grey: #636167;
-  --jet: #2e2d30;
-  --smokey-black: #101010;
-
-  --light-grey: #e2dfe9;
-  --magnolia: #edeaf3;
-  --silver-metallic: #a8a5af;
-  --taupe-grey: #908e94;
-
-  --cornflower: #71b1ff;
-  --cornflower-dark: #0b79ff;
-  --cornflower-light: #a4cdff;
-  --accent-light-900: #04336b;
-  --accent-dark-900: #abd1ff;
-
-  --success-500: #16db93;
-  --success-700: #0f9363;
-  --warning-500: #ffcf23;
-  --warning-700: #d1a300;
-  --error-500: #ed254e;
-  --error-700: #8e112c;
-  --info-500: #71b1ff;
-  --info-700: #0863d1;
-
-  --page-background-color: var(--calm-s0);
-  --background-color: var(--calm-s0);
   --background-color-alt: var(--calm-s1);
-  --primary-color: var(--calm-text);
   --secondary-color: var(--calm-text);
-  --secondary-color-variant-dark: var(--calm-text);
-  --secondary-color-variant-light: var(--calm-muted);
-  --surface-color: var(--calm-s1);
-  --error-color: var(--calm-danger);
-  --error-color-variant-dark: var(--calm-danger);
   --info-color: var(--calm-text);
-  --info-color-variant-dark: var(--calm-text);
   --success-color: var(--calm-online);
-  --success-color-variant-dark: var(--calm-online);
   --warning-color: var(--calm-pending);
-  --warning-color-variant-dark: var(--calm-pending);
   --muted-color: var(--calm-muted);
   --badge-error-color: var(--calm-danger);
   --badge-success-color: var(--calm-online);
-  --badge-warning-color: var(--calm-pending);
   --surface-border-color: var(--calm-line2);
   --surface-border-color-subtle: var(--calm-line);
-  --surface-hover-color: var(--calm-s2);
   --surface-soft-color: var(--calm-s2);
   --focus-ring-color: color-mix(in srgb, var(--chain-blue) 35%, transparent);
-  --progress-bg-color-muted: var(--calm-s3);
   --status-error-bg-color: var(--calm-s1);
-  --status-success-bg-color: var(--calm-s1);
-  --status-warning-bg-color: var(--calm-s1);
-
-  --on-background-color: var(--calm-text);
-  --on-primary-color: var(--calm-on-pill);
-  --on-secondary-color: var(--calm-on-pill);
-  --on-surface-color: var(--calm-text);
-  --on-danger-color: #fff;
-  --on-error-color: var(--calm-on-pill);
-  /* Text on the info, success and warning fills (tooltips): the info fill is
-   * the text colour itself, so its text takes the pill's; success keeps dark
-   * text in both themes, warning flips with the pill. */
-  --on-info-color: var(--calm-on-pill);
-  --on-success-color: #141416;
-  --on-warning-color: var(--calm-on-pill);
 
   --main-font-family: var(--sans-font-family);
   --main-font-size: 16px;
@@ -142,62 +88,8 @@
   --tablet-grid-template-columns: 1fr 1fr;
   --desktop-grid-template-columns: 1fr 1fr 1fr;
 
-  --control-border-radius-size: 0.75rem;
-  --control-border-size: 0.0625em;
-  --control-font-size: 1em;
-  --control-icon-size: 2em;
-  --control-padding: 0.75em 1.25em;
-  --control-small-padding: 0.5em 0.875em;
-
-  --non-button-control-bg-color: var(--calm-field);
-  --non-button-control-text-color: var(--calm-text);
-
-  --control-bg-color: var(--calm-pill);
-  --control-bg-color-hover: var(--calm-pill);
-  --control-border-color: transparent;
-  --control-border-color-hover: transparent;
-  --control-text-color: var(--calm-on-pill);
-  --control-text-color-hover: var(--calm-on-pill);
-
-  --control-secondary-bg-color: var(--calm-s2);
-  --control-secondary-bg-color-hover: var(--calm-s3);
-  --control-secondary-border-color: transparent;
-  --control-secondary-border-color-hover: transparent;
-  --control-secondary-text-color: var(--calm-text);
-
-  --control-tertiary-bg-color: var(--calm-s2);
-  --control-tertiary-bg-color-hover: var(--calm-s3);
-  --control-tertiary-border-color: transparent;
-  --control-tertiary-border-color-hover: transparent;
-  --control-tertiary-text-color: var(--calm-text);
-
-  --anchor-color-on-surface: var(--calm-text);
-  --anchor-color: var(--calm-text);
-  --anchor-color-visited: var(--calm-text);
-  --anchor-color-hover: var(--calm-muted);
-  --anchor-color-active: var(--calm-muted);
-
-  --progress-bar-height: 0.375em;
-  --progress-bg-color: var(--progress-bg-color-muted);
-  --progress-filler-color: var(--calm-text);
-
-  --stepper-bar-height: 0.125em;
-  --stepper-rail-color: var(--calm-line2);
-  --stepper-rail-color-variant-secondary: var(--calm-line2);
-  --stepper-filler-color: var(--calm-text);
-  --stepper-on-filler-color: var(--calm-on-pill);
-  --stepper-on-rail-color: var(--calm-text);
-  --stepper-on-rail-variant-secondary-color: var(--calm-text);
-
-  --checkbox-control-size: 1.125rem;
-  --checkbox-control-border-radius: 0.25rem;
-  --checkbox-control-border-width: 0.125rem;
-  --checkbox-control-border-color: var(--calm-field-edge);
-  --checkbox-control-checked-bg-color: var(--calm-text);
-  --checkbox-control-tick-color: var(--calm-on-pill);
-
   --fieldset-background-color: var(--background-color-alt);
-  --fieldset-border-radius: var(--control-border-radius-size);
+  --fieldset-border-radius: var(--border-radius-lg);
 
   --divider-color-primary: var(--surface-border-color);
   --divider-background-color: var(--background-color);
@@ -209,39 +101,18 @@
 }
 
 :root.dark {
-  --calm-s0: #101010;
-  --calm-s1: #18181b;
-  --calm-s2: #232327;
-  --calm-s3: #2c2c31;
-  --calm-panel: #141416;
-  --calm-field: #0c0c0d;
-  --calm-text: #f2f0eb;
-  --calm-muted: #a8a5af;
+  --calm-panel: var(--grey-950);
   --calm-subtle: #8d8a94;
   --calm-line: rgb(242 240 235 / 0.08);
   --calm-line2: rgb(242 240 235 / 0.14);
   --calm-field-edge: #7c7984;
-  --calm-pending: #e8b96a;
-  --calm-danger: #e37a7a;
-  --calm-online: #3fb871;
-  --calm-pill: #f2f0eb;
-  --calm-on-pill: #141416;
+  --calm-online: var(--green-400);
   --calm-scrim: rgb(5 5 6 / 0.66);
   --calm-test: #b9aeff;
   --calm-test-bg: #1b1830;
   --calm-test-line: rgb(185 174 255 / 0.28);
 
-  --chain-blue: #71b1ff;
-
-  /*
-   * Over Duskit's own dark page, surfaces, text and ring: the calm ones, as
-   * in the light theme.
-   */
-  --page-background-color: var(--calm-s0);
-  --background-color: var(--calm-s0);
-  --surface-color: var(--calm-s1);
-  --on-background-color: var(--calm-text);
-  --on-surface-color: var(--calm-text);
+  /* Over Duskit's own dark ring, the calm one, as in the light theme. */
   --focus-ring-color: color-mix(in srgb, var(--chain-blue) 35%, transparent);
 }
 
@@ -258,7 +129,11 @@
  */
 @media (max-width: 47.99rem), (pointer: coarse) {
   .dusk-button,
-  .dusk-anchor-button,
+  .dusk-anchor-button {
+    --interactive-control-compact-min-block-size: 44px;
+    --interactive-control-standard-min-block-size: 44px;
+  }
+
   .dusk-select,
   .network-pill__button,
   .tx-detail__copy,

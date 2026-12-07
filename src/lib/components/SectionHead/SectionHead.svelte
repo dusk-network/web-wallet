@@ -1,7 +1,7 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { makeClassName } from "$lib/dusk/string";
+  import { makeClassName } from "@duskit/string";
 
   /**
    * A section's head, as `[ ACTIVITY ]`: its words in the ledger's type,

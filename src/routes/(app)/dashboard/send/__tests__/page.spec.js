@@ -98,8 +98,8 @@ vi.mock("$lib/dusk-domains", async (importOriginal) => ({
   resolveDuskName,
 }));
 
-vi.mock("$lib/dusk/string", async (importOriginal) => {
-  /** @type {typeof import("$lib/dusk/string")} */
+vi.mock("@duskit/string", async (importOriginal) => {
+  /** @type {typeof import("@duskit/string")} */
   const original = await importOriginal();
 
   return {
@@ -175,7 +175,7 @@ describe("Send page", () => {
     vi.doUnmock("$app/state");
     vi.doUnmock("$lib/activity");
     vi.doUnmock("$lib/dusk-domains");
-    vi.doUnmock("$lib/dusk/string");
+    vi.doUnmock("@duskit/string");
     vi.doUnmock("$lib/stores");
   });
 

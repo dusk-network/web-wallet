@@ -25,8 +25,9 @@
     formatTotal,
   } from "$lib/dusk/currency";
   import { getDecimalSeparator } from "$lib/dusk/number";
-  import { randomUUID } from "$lib/dusk/string";
-  import { Button, Icon, Textbox } from "$lib/dusk/components";
+  import { randomUUID } from "@duskit/string";
+  import { Button, Icon, Textbox } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import { settingsStore } from "$lib/stores";
   import { formDraft, gasToKeep, keptGas, reviewStep } from "$lib/navigation";
 
@@ -435,7 +436,7 @@
       {#if isReviewing}
         <Button
           className="stake-flow__send"
-          confirm
+          confirmDelay={CONFIRM_DELAY}
           disabled={!canStake}
           on:click={stake}
           text={canStake

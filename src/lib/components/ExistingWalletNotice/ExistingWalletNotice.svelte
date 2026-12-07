@@ -1,5 +1,5 @@
 <script>
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { AppAnchorButton } from "$lib/components";
   import { WarningCard } from "$lib/containers/Cards";
   import vault from "$lib/vault";
@@ -51,7 +51,7 @@
       <Button
         className="actions__action"
         text={flow === "create" ? "Remove and create" : "Remove and restore"}
-        variant="tertiary"
+        variant="secondary"
         on:click={() => {
           notice = true;
         }}

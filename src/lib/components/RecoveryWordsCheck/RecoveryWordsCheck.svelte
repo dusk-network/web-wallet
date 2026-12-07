@@ -32,8 +32,8 @@
     recoveryWordsMatch,
   } from "@dusk-network/app-core/recovery-words";
 
-  import { Button, Textbox } from "$lib/dusk/components";
-  import { randomUUID } from "$lib/dusk/string";
+  import { Button, Textbox } from "@duskit/components";
+  import { randomUUID } from "@duskit/string";
   import onPageHidden from "$lib/security/onPageHidden";
   import { touchOnly } from "$lib/security/touchOnly";
 
@@ -103,7 +103,7 @@
    */
   let result = null;
 
-  /** @type {Textbox[]} */
+  /** @type {Textbox<"text">[]} */
   const boxes = [];
 
   /** @param {number[]} places */

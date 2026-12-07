@@ -1,6 +1,7 @@
 <script>
   import { getContext } from "svelte";
-  import { Button, Stepper } from "$lib/dusk/components";
+  import { Button, Stepper } from "@duskit/components";
+  import { CONFIRM_DELAY } from "$lib/dusk/motion";
   import { mdiArrowLeft, mdiArrowRight } from "@mdi/js";
 
   import { AppAnchorButton } from "$lib/components";
@@ -104,14 +105,13 @@
       buttonProps?.icon ?? {
         path: defaultIconPath,
         position: isNextButton ? "after" : "before",
-        size: "default",
       }
     );
   }
 
   /**
    * Returns the common props for the wizard buttons: Next primary, as a
-   * flow's way on is in the wallet, and Back tertiary.
+   * flow's way on is in the wallet, and Back secondary.
    * @param {WizardButtonProps | Undefined} wizardButtonProps
    * @param {String} defaultLabel
    * @param {String} defaultIconPath
@@ -131,7 +131,7 @@
       icon: getButtonIcon(wizardButtonProps, defaultIconPath, isNextButton),
       text: wizardButtonProps?.label ?? defaultLabel,
       variant:
-        wizardButtonProps?.variant ?? (isNextButton ? "primary" : "tertiary"),
+        wizardButtonProps?.variant ?? (isNextButton ? "primary" : "secondary"),
     };
   }
 </script>
@@ -139,7 +139,7 @@
 {#if step === currentStep}
   <slot name="heading" />
   {#if showStepper}
-    <Stepper steps={stepsCount} activeStep={currentStep} variant="secondary" />
+    <Stepper steps={stepsCount} activeStep={currentStep} />
   {/if}
   <slot />
 
@@ -170,7 +170,7 @@
         {:else}
           <Button
             {...getButtonProps(nextButton, "Next", mdiArrowRight, true)}
-            confirm={nextButton?.confirm ?? false}
+            confirmDelay={nextButton?.confirm ? CONFIRM_DELAY : 0}
             on:click={handleNext}
           />
         {/if}

@@ -1,7 +1,7 @@
 <script>
   import { mdiCheck } from "@mdi/js";
 
-  import { Icon } from "$lib/dusk/components";
+  import { Icon } from "@duskit/components";
 
   /** @type {readonly string[]} */
   export let steps;

@@ -4,7 +4,8 @@
   import { get, readable } from "svelte/store";
 
   import { isHistoryEnabled } from "$lib/activity";
-  import { Button, Suspense, Throbber } from "$lib/dusk/components";
+  import { Button, Suspense, Throbber } from "@duskit/components";
+  import { ErrorAlert } from "$lib/dusk/components";
   import { settingsStore } from "$lib/stores";
   import networkReach from "$lib/stores/networkReach";
   import {
@@ -141,11 +142,11 @@
    * the chain says. Anything else it ran into is said as a failure.
    *
    * @param {Promise<string | void>} sent
-   * @returns {Promise<{ hash: string | void, unconfirmed: boolean }>}
+   * @returns {Promise<{ hash: string | undefined, unconfirmed: boolean }>}
    */
   const outcomeOf = (sent) =>
     sent.then(
-      (hash) => ({ hash, unconfirmed: false }),
+      (hash) => ({ hash: hash ?? undefined, unconfirmed: false }),
       (error) => {
         const hash = unconfirmedHash(error);
 
@@ -197,8 +198,6 @@
   its own message under Details. -->
 <Suspense
   className="transaction-result"
-  describeError={describe}
-  {errorMessage}
   gap="large"
   pendingMessage="Sending"
   waitFor={shown}
@@ -290,7 +289,7 @@
         href={leaveHref}
         on:click={handleGoHomeClick}
         text={leaveText}
-        variant="tertiary"
+        variant="secondary"
       />
     {/if}
   </svelte:fragment>
@@ -323,12 +322,20 @@
       href={leaveHref}
       on:click={handleGoHomeClick}
       text={leaveText}
-      variant="tertiary"
+      variant="secondary"
     />
   </svelte:fragment>
-  <svelte:fragment slot="error-extra-content" let:error>
+  <svelte:fragment slot="error-content" let:error>
+    {@const described = describe(error)}
+    <ErrorAlert
+      className="dusk-suspense__error"
+      description={described.sentence}
+      {error}
+      icon={described.icon}
+      summary={described.heading ?? errorMessage}
+    />
     <!-- Whether it went out is for History to say. -->
-    {#if hasHistory && describe(error).outcomeUnknown}
+    {#if hasHistory && described.outcomeUnknown}
       <AppAnchorButton
         className="transaction-result__button"
         href="/dashboard/transactions"
@@ -337,7 +344,7 @@
         variant="secondary"
       />
     {:else}
-      {#if onRetry && describe(error).canRetry}
+      {#if onRetry && described.canRetry}
         <Button
           className="transaction-result__button"
           on:click={onRetry}
@@ -350,7 +357,7 @@
         href={leaveHref}
         on:click={handleGoHomeClick}
         text={leaveText}
-        variant="tertiary"
+        variant="secondary"
       />
     {/if}
   </svelte:fragment>

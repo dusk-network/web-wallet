@@ -3,9 +3,9 @@
 <script>
   import { mdiCubeOutline } from "@mdi/js";
 
-  import { Textbox } from "$lib/dusk/components";
+  import { Textbox } from "@duskit/components";
   import { createNumberFormatter } from "$lib/dusk/number";
-  import { makeClassName } from "$lib/dusk/string";
+  import { makeClassName } from "@duskit/string";
 
   import { AppAnchor, Banner } from "$lib/components";
   import { DOCUMENTATION_LINKS } from "$lib/constants";
@@ -160,7 +160,7 @@
     }
 
     .block-height-input--invalid {
-      color: var(--error-color);
+      color: var(--calm-danger);
     }
   }
 </style>

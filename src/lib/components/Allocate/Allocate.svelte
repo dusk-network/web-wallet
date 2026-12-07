@@ -18,13 +18,8 @@
   } from "$lib/dusk/currency";
   import { getDecimalSeparator } from "$lib/dusk/number";
   import { shortenAddress } from "$lib/dusk/string";
-  import {
-    Badge,
-    Icon,
-    Textbox,
-    Wizard,
-    WizardStep,
-  } from "$lib/dusk/components";
+  import { Badge, Icon, Textbox } from "@duskit/components";
+  import { Wizard, WizardStep } from "$lib/dusk/components";
   import {
     BalanceValue,
     DuskIcon,
@@ -545,7 +540,7 @@
     &__review-address {
       background-color: var(--surface-soft-color);
       border: 1px solid var(--surface-border-color);
-      border-radius: var(--control-border-radius-size);
+      border-radius: var(--border-radius-lg);
       font-family: var(--mono-font-family);
       font-size: 0.875rem;
       padding: 0.75em 1em;

@@ -4,8 +4,8 @@
    * removing one): named for what it is, with no placeholder, a line under
    * it that says one password unlocks them all, and its error under that.
    */
-  import { Textbox } from "$lib/dusk/components";
-  import { randomUUID } from "$lib/dusk/string";
+  import { Textbox } from "@duskit/components";
+  import { randomUUID } from "@duskit/string";
 
   /** @type {string} */
   export let value = "";
@@ -18,7 +18,7 @@
 
   const id = randomUUID();
 
-  /** @type {Textbox} */
+  /** @type {Textbox<"password">} */
   let field;
 
   export const focus = () => field?.focus();

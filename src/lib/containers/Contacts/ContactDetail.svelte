@@ -9,7 +9,7 @@
     mdiSendOutline,
   } from "@mdi/js";
   import { resolve } from "$app/paths";
-  import { AnchorButton, Button, CopyButton, Icon } from "$lib/dusk/components";
+  import { AnchorButton, Button, CopyButton, Icon } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import { FullAddress, SectionHead } from "$lib/components";
   import {
@@ -306,8 +306,8 @@
         className="contact-detail__copy"
         name="address"
         size="small"
-        text="Copy address"
-        value={contact.address}
+        label="Copy address"
+        rawValue={contact.address}
         variant="secondary"
       />
     </div>

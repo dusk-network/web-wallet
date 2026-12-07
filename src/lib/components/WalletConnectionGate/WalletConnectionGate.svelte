@@ -1,5 +1,5 @@
 <script>
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import {
     connectionBlocked,
     connectionFailed,

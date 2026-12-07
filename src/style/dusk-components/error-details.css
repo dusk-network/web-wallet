@@ -1,6 +1,17 @@
+.dusk-error-details {
+  font-family: inherit;
+  font-size: inherit;
+}
+
 .dusk-error-details__summary {
+  margin-inline-start: 0;
+  padding-inline: 0;
   outline: none;
   cursor: default;
+
+  &:hover {
+    background-color: transparent;
+  }
 
   &::marker {
     font-size: 1.2em;

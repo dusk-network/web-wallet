@@ -37,9 +37,9 @@
   import { createEventDispatcher, onMount, tick } from "svelte";
   import { mdiAlertOutline, mdiContentPaste } from "@mdi/js";
 
-  import { Button } from "$lib/dusk/components";
+  import { Button } from "@duskit/components";
   import { toast } from "$lib/dusk/components/Toast/store";
-  import { randomUUID } from "$lib/dusk/string";
+  import { randomUUID } from "@duskit/string";
   import onPageHidden from "$lib/security/onPageHidden";
   import { touchOnly } from "$lib/security/touchOnly";
 
@@ -475,7 +475,7 @@
         icon={{ path: mdiContentPaste }}
         on:click={pasteCopied}
         text="Paste"
-        variant="tertiary"
+        variant="secondary"
       />
     {/if}
   </div>

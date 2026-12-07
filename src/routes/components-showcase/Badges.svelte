@@ -1,5 +1,5 @@
 <script>
-  import Badge from "$lib/dusk/components/Badge/Badge.svelte";
+  import { Badge } from "@duskit/components";
 </script>
 
 <section>

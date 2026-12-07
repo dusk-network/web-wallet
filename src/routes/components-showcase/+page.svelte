@@ -2,7 +2,7 @@
 
 <script>
   import { fade } from "svelte/transition";
-  import { Select } from "$lib/dusk/components";
+  import { Select } from "@duskit/components";
   import Banners from "./Banners.svelte";
   import Badges from "./Badges.svelte";
   import Balances from "./Balances.svelte";

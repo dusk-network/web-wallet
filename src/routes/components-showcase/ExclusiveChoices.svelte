@@ -1,7 +1,7 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { ExclusiveChoice } from "$lib/dusk/components";
+  import { ExclusiveChoice } from "@duskit/components";
 
   const options = [
     { disabled: false, label: "Apple", value: "apple" },
