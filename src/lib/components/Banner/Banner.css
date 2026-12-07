@@ -14,11 +14,11 @@
 
 /* Colour marks what the message is, on the icon and the title only. */
 .banner--warning .banner__title {
-  color: var(--banner-warning-color);
+  color: var(--calm-pending);
 }
 
 .banner--error .banner__title {
-  color: var(--banner-error-color);
+  color: var(--calm-danger);
 }
 
 .banner__title {
@@ -28,7 +28,7 @@
 }
 
 .banner__icon {
-  margin-right: var(--default-gap);
+  margin-right: 1em;
   flex-shrink: 0;
 }
 
@@ -42,13 +42,13 @@
 }
 
 .banner__icon--info {
-  fill: var(--banner-info-color);
+  fill: var(--calm-muted);
 }
 
 .banner__icon--warning {
-  fill: var(--banner-warning-color);
+  fill: var(--calm-pending);
 }
 
 .banner__icon--error {
-  fill: var(--banner-error-color);
+  fill: var(--calm-danger);
 }

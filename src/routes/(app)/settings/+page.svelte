@@ -10,12 +10,12 @@
   import {
     Anchor,
     Button,
+    ErrorDetails,
     Icon,
     Select,
     Switch,
     Textbox,
   } from "@duskit/components";
-  import { ErrorDetails } from "$lib/dusk/components";
   import { toast } from "$lib/dusk/components/Toast/store";
   import {
     AppAnchorButton,
@@ -733,12 +733,12 @@
       &__content {
         display: flex;
         flex-direction: column;
-        gap: var(--default-gap);
+        gap: 1em;
       }
 
       &__content {
         overflow-y: auto;
-        scrollbar-color: var(--surface-border-color) transparent;
+        scrollbar-color: var(--calm-line2) transparent;
 
         /* Room for the opening bracket a head hangs left of its edge. */
         @media (max-width: 47.99rem) {
@@ -758,7 +758,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--small-gap);
+      gap: 0.5em;
       width: 100%;
       margin-bottom: 0.5em;
 
@@ -804,7 +804,7 @@
       &__multi-control-content {
         display: flex;
         flex-direction: column;
-        gap: var(--default-gap);
+        gap: 1em;
         width: 100%;
       }
 
@@ -823,16 +823,16 @@
       }
 
       &__note {
-        color: var(--muted-color);
+        color: var(--calm-muted);
         font-size: 0.875em;
         line-height: 1.4;
 
         &--error {
-          color: var(--badge-error-color);
+          color: var(--calm-danger);
         }
 
         &--warning {
-          color: var(--banner-warning-color);
+          color: var(--calm-pending);
         }
       }
 
@@ -851,7 +851,7 @@
       display: flex;
       flex-direction: row;
       justify-content: space-between;
-      gap: var(--default-gap);
+      gap: 1em;
       box-sizing: border-box;
       width: min(100%, 44rem);
       margin: 0 auto;
@@ -863,9 +863,9 @@
     }
 
     .dusk-button.settings-group__button--state--danger {
-      background-color: var(--status-error-bg-color);
-      border-color: var(--badge-error-color);
-      color: var(--badge-error-color);
+      background-color: var(--calm-s1);
+      border-color: var(--calm-danger);
+      color: var(--calm-danger);
     }
   }
 </style>

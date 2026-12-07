@@ -5,8 +5,7 @@
 
   import { page } from "$app/state";
 
-  import { AnchorButton, Icon } from "@duskit/components";
-  import { ErrorDetails } from "$lib/dusk/components";
+  import { AnchorButton, ErrorDetails, Icon } from "@duskit/components";
   import { AppAnchor } from "$lib/components";
   import { MESSAGES } from "$lib/constants";
   import { duskExplorerTx } from "$lib/url";
@@ -60,7 +59,7 @@
     background: var(--surface-color);
     display: flex;
     flex-direction: column;
-    gap: var(--default-gap);
+    gap: 1em;
     padding: 1.25em;
 
     &__header {

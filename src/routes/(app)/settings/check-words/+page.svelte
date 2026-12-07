@@ -158,7 +158,7 @@
   .check-words {
     display: flex;
     flex-direction: column;
-    gap: var(--default-gap);
+    gap: 1em;
     width: min(100%, 44rem);
     margin: 0 auto;
     /* Its title as high as every page's: as Staking's, at each width. */
@@ -173,7 +173,7 @@
     &__form {
       display: flex;
       flex-direction: column;
-      gap: var(--default-gap);
+      gap: 1em;
     }
 
     &__error {

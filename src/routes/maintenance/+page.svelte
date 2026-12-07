@@ -32,10 +32,10 @@
   }
 
   .maintenance {
-    gap: var(--large-gap);
+    gap: 2em;
   }
 
   .maintenance-footer {
-    gap: var(--default-gap);
+    gap: 1em;
   }
 </style>

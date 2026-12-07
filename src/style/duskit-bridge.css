@@ -58,46 +58,8 @@
   --motion-ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
   --motion-shift: 4px;
 
-  /*
-   * Compatibility bridge for app-local styles that still use the
-   * pre-Duskit token names, mapped onto the calm look.
-   */
-  --background-color-alt: var(--calm-s1);
-  --secondary-color: var(--calm-text);
-  --info-color: var(--calm-text);
-  --success-color: var(--calm-online);
-  --warning-color: var(--calm-pending);
-  --muted-color: var(--calm-muted);
-  --badge-error-color: var(--calm-danger);
-  --badge-success-color: var(--calm-online);
-  --surface-border-color: var(--calm-line2);
-  --surface-border-color-subtle: var(--calm-line);
-  --surface-soft-color: var(--calm-s2);
+  /* The calm focus ring over Duskit's own. */
   --focus-ring-color: color-mix(in srgb, var(--chain-blue) 35%, transparent);
-  --status-error-bg-color: var(--calm-s1);
-
-  --main-font-family: var(--sans-font-family);
-  --main-font-size: 16px;
-
-  --small-gap: 0.5em;
-  --default-gap: 1em;
-  --medium-gap: 1.25em;
-  --large-gap: 2em;
-
-  --mobile-grid-template-columns: 1fr;
-  --tablet-grid-template-columns: 1fr 1fr;
-  --desktop-grid-template-columns: 1fr 1fr 1fr;
-
-  --fieldset-background-color: var(--background-color-alt);
-  --fieldset-border-radius: var(--border-radius-lg);
-
-  --divider-color-primary: var(--surface-border-color);
-  --divider-background-color: var(--background-color);
-  --divider-border-color: var(--surface-border-color);
-
-  --banner-info-color: var(--calm-muted);
-  --banner-warning-color: var(--calm-pending);
-  --banner-error-color: var(--calm-danger);
 }
 
 :root.dark {

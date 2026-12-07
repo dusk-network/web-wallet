@@ -106,13 +106,13 @@
     align-items: stretch;
 
     &__label {
-      color: var(--muted-color);
+      color: var(--calm-muted);
       font-size: 0.875rem;
       line-height: 140%;
     }
 
     &__message {
-      color: var(--badge-error-color);
+      color: var(--calm-danger);
       font-size: 0.875em;
       line-height: 1.4;
     }

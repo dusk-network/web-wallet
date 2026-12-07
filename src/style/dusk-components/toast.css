@@ -14,7 +14,7 @@
   column-gap: 0.625em;
   padding: 0.625em;
   border-radius: 1em;
-  background-color: var(--background-color-alt);
+  background-color: var(--calm-s1);
   min-width: 200px;
   max-width: 250px;
 }
@@ -30,7 +30,7 @@
 }
 
 .dusk-toast__item-icon-wrapper--info {
-  background-color: var(--info-color);
+  background-color: var(--calm-text);
 }
 
 /* Neutral: the icon as a pill's text, on the text's colour. */
@@ -39,11 +39,11 @@
 }
 
 .dusk-toast__item-icon-wrapper--success {
-  background-color: var(--success-color);
+  background-color: var(--calm-online);
 }
 
 .dusk-toast__item-icon-wrapper--warning {
-  background-color: var(--warning-color);
+  background-color: var(--calm-pending);
 }
 
 .dusk-toast__item-icon-wrapper--error {

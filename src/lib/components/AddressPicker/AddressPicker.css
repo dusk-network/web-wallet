@@ -1,7 +1,7 @@
 .address-picker {
   position: relative;
   background-color: var(--surface-color);
-  border: 1px solid var(--surface-border-color);
+  border: 1px solid var(--calm-line2);
   padding: 0.75rem 1rem;
   border-radius: var(--border-radius-lg);
   user-select: none;
@@ -46,7 +46,7 @@
 }
 
 .address-picker__account {
-  color: var(--muted-color);
+  color: var(--calm-muted);
   font-family: var(--mono-font-family);
   font-size: 0.75rem;
   font-weight: 400;
@@ -57,7 +57,7 @@
 }
 
 .address-picker__address--selected {
-  color: var(--secondary-color);
+  color: var(--calm-text);
 }
 
 .address-picker__address:hover {
@@ -74,11 +74,11 @@
 }
 
 .address-picker__trigger:hover {
-  color: var(--secondary-color);
+  color: var(--calm-text);
 }
 
 .address-picker__trigger:focus-visible {
-  outline: 2px solid var(--secondary-color);
+  outline: 2px solid var(--calm-text);
   outline-offset: 2px;
 }
 
@@ -99,7 +99,7 @@
   right: 0;
   z-index: 2;
   background-color: var(--surface-color);
-  border: 1px solid var(--surface-border-color);
+  border: 1px solid var(--calm-line2);
   padding: 0.75em;
   border-bottom-left-radius: var(--border-radius-lg);
   border-bottom-right-radius: var(--border-radius-lg);
@@ -133,7 +133,7 @@
   display: flex;
   align-items: center;
   gap: 0.5em;
-  border-top: 1px solid var(--surface-border-color-subtle);
+  border-top: 1px solid var(--calm-line);
   padding: 0.625em 0;
 }
 
@@ -157,11 +157,11 @@
 }
 
 .address-picker__profile-button:hover {
-  background-color: var(--surface-soft-color);
+  background-color: var(--calm-s2);
 }
 
 .address-picker__profile-button:focus-visible {
-  outline: 2px solid var(--secondary-color);
+  outline: 2px solid var(--calm-text);
   outline-offset: 2px;
 }
 
@@ -183,7 +183,7 @@
 
 .address-picker__address-value {
   font-family: var(--mono-font-family);
-  color: var(--muted-color);
+  color: var(--calm-muted);
   font-size: 0.75em;
 }
 
@@ -206,16 +206,16 @@
   cursor: pointer;
   border-radius: var(--border-radius-lg);
   transition: background-color 0.2s ease;
-  color: var(--muted-color);
+  color: var(--calm-muted);
 }
 
 .address-picker__copy-buttons > .address-picker__copy-button:hover {
-  background-color: var(--surface-soft-color);
+  background-color: var(--calm-s2);
   color: var(--on-surface-color);
 }
 
 .address-picker__copy-buttons > .address-picker__copy-button:focus-visible {
-  outline: 2px solid var(--secondary-color);
+  outline: 2px solid var(--calm-text);
   outline-offset: 2px;
 }
 
@@ -230,7 +230,7 @@
 
 .address-picker__max-addresses-message {
   text-align: center;
-  color: var(--muted-color);
+  color: var(--calm-muted);
   font-size: 0.875rem;
   margin: 0;
   padding: 0.5rem;
@@ -334,7 +334,7 @@
 .address-picker__wallet + .address-picker__wallet {
   margin-top: 0.375em;
   padding-top: 0.5em;
-  border-top: 1px solid var(--surface-border-color-subtle);
+  border-top: 1px solid var(--calm-line);
 }
 
 .address-picker__wallet-title {
@@ -357,7 +357,7 @@
   list-style: none;
   margin: 0.375em 0 0;
   padding: 0.375em 0 0;
-  border-top: 1px solid var(--surface-border-color-subtle);
+  border-top: 1px solid var(--calm-line);
 }
 
 .address-picker__add-wallet-button {
@@ -383,11 +383,11 @@
 }
 
 .address-picker__add-wallet-button:hover {
-  background-color: var(--surface-soft-color);
+  background-color: var(--calm-s2);
 }
 
 .address-picker__add-wallet-button:focus-visible {
-  outline: 2px solid var(--secondary-color);
+  outline: 2px solid var(--calm-text);
   outline-offset: 2px;
 }
 

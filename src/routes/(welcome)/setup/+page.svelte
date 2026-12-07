@@ -98,14 +98,14 @@
       &-group {
         display: flex;
         flex-direction: column;
-        gap: var(--default-gap);
+        gap: 1em;
       }
     }
 
     &__others {
       display: flex;
       flex-direction: column;
-      gap: var(--default-gap);
+      gap: 1em;
 
       /* Beside each other, under Unlock: a second way, not a third button. */
       &--small {
@@ -121,7 +121,7 @@
   }
 
   .setup-footer {
-    color: var(--muted-color);
+    color: var(--calm-muted);
     font-variant-numeric: tabular-nums;
     font-size: 0.75em;
     letter-spacing: 0.08em;

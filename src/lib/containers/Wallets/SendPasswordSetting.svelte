@@ -229,7 +229,7 @@
   }
 
   .send-password-setting {
-    gap: var(--default-gap);
+    gap: 1em;
   }
 
   .send-password-setting__field label {

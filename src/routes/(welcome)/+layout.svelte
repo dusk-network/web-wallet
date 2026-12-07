@@ -1,8 +1,7 @@
 <script>
   import { onDestroy } from "svelte";
 
-  import { Button, Throbber } from "@duskit/components";
-  import { ErrorDetails } from "$lib/dusk/components";
+  import { Button, ErrorDetails, Throbber } from "@duskit/components";
   import { Banner } from "$lib/components";
   import { WelcomeShell } from "$lib/containers/Shell";
   import { networkStore } from "$lib/stores";
@@ -158,7 +157,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--medium-gap);
+    gap: 1.25em;
     width: 100%;
   }
   :global {
@@ -167,12 +166,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: var(--medium-gap);
+      gap: 1.25em;
       text-align: center;
     }
 
     .welcome-layout__error > .banner__content {
-      gap: var(--medium-gap);
+      gap: 1.25em;
     }
 
     .welcome-layout__retry-button {

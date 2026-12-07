@@ -1,7 +1,8 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { ErrorAlert, Wizard, WizardStep } from "$lib/dusk/components";
+  import { ErrorAlert } from "@duskit/components";
+  import { Wizard, WizardStep } from "$lib/dusk/components";
 
   import { ExistingWalletNotice, RecoveryWordsCheck } from "$lib/components";
   import { goto, takePlace } from "$lib/navigation";

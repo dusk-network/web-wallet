@@ -172,7 +172,7 @@
   .passkey-setting {
     display: flex;
     flex-direction: column;
-    gap: var(--default-gap);
+    gap: 1em;
   }
 
   .passkey-setting__error {

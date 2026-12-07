@@ -1,7 +1,7 @@
 .dusk-mnemonic__validate-actions-wrapper {
   display: grid;
-  gap: var(--default-gap);
-  grid-template-columns: var(--mobile-grid-template-columns);
+  gap: 1em;
+  grid-template-columns: 1fr;
   margin-top: 1em;
 }
 
@@ -13,7 +13,7 @@
 
 .dusk-mnemonic__actions-wrapper {
   margin-bottom: 1em;
-  gap: var(--default-gap);
+  gap: 1em;
 }
 
 .dusk-mnemonic__actions-wrapper button {
@@ -22,19 +22,19 @@
 
 .dusk-mnemonic__authenticate-actions-wrapper {
   margin-top: 1em;
-  gap: var(--default-gap);
+  gap: 1em;
 }
 
 .dusk-mnemonic__suggestions-wrapper {
   display: grid;
   grid-auto-flow: row;
   grid-auto-columns: 1fr;
-  gap: var(--default-gap);
+  gap: 1em;
 }
 
 @media (min-width: 600px) {
   .dusk-mnemonic__validate-actions-wrapper {
-    grid-template-columns: var(--tablet-grid-template-columns);
+    grid-template-columns: 1fr 1fr;
   }
 
   .dusk-mnemonic__suggestions-wrapper {
@@ -48,7 +48,7 @@
 
 @media (min-width: 800px) {
   .dusk-mnemonic__validate-actions-wrapper {
-    grid-template-columns: var(--desktop-grid-template-columns);
+    grid-template-columns: 1fr 1fr 1fr;
   }
 
   .dusk-mnemonic__suggestions-wrapper {

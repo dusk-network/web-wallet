@@ -118,7 +118,7 @@
   /* The gas limit times its price, to copy, and what it is. */
   .gas-settings__exact {
     margin: 0;
-    color: var(--muted-color);
+    color: var(--calm-muted);
     font-size: 0.875rem;
     line-height: 1.45;
   }
@@ -126,7 +126,7 @@
   .gas-settings__busy,
   .gas-settings__high {
     margin: 0;
-    color: var(--banner-warning-color);
+    color: var(--calm-pending);
     font-size: 0.875rem;
     line-height: 1.45;
   }
