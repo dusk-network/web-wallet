@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 
 import { vi } from "vitest";
 
-import { bytesToBase64 } from "$lib/dusk/base64";
+import { bytesToBase64 } from "@duskit/encoding";
 
 /** @param {Uint8Array} bytes */
 const toBase64Url = (bytes) =>

@@ -120,11 +120,7 @@ export default defineConfig(({ mode }) => {
       ],
       coverage: {
         all: true,
-        exclude: [
-          "src/routes/components-showcase/**",
-          "src/lib/vendor/**",
-          ...coverageConfigDefaults.exclude,
-        ],
+        exclude: ["src/lib/vendor/**", ...coverageConfigDefaults.exclude],
         include: ["src/**/*.{js,ts,svelte}"],
         provider: "v8",
       },

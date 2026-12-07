@@ -44,7 +44,8 @@
  * is open (`check`, and every change here) never takes this in its place.
  */
 
-import { base64ToBytes, bytesToBase64 } from "$lib/dusk/base64";
+import { base64ToBytes, bytesToBase64 } from "@duskit/encoding";
+
 import InvalidPasswordError from "$lib/errors/invalid-password-error";
 import PasskeyGoneError from "$lib/errors/passkey-gone-error";
 import getDerivedKey from "$lib/wallet/getDerivedKey";
