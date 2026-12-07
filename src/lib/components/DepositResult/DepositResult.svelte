@@ -1,7 +1,6 @@
 <script>
   import { AppAnchorButton } from "$lib/components";
-  import { Button, Suspense } from "@duskit/components";
-  import { ErrorAlert } from "$lib/dusk/components";
+  import { Button, ErrorAlert, Suspense } from "@duskit/components";
   import { isHistoryEnabled } from "$lib/activity";
   import {
     CHECK_BALANCE_FIRST,

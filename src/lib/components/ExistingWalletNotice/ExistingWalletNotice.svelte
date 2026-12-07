@@ -64,8 +64,8 @@
   .actions {
     display: flex;
     justify-content: space-between;
-    margin-top: var(--default-gap);
-    gap: var(--default-gap);
+    margin-top: 1em;
+    gap: 1em;
   }
 
   :global(.actions__action) {

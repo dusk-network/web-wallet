@@ -71,10 +71,10 @@
 
 <style lang="postcss">
   .mnemonic-card__notice {
-    margin-bottom: var(--small-gap);
+    margin-bottom: 0.5em;
   }
 
   :global(.mnemonic-card__show) {
-    margin-top: var(--small-gap);
+    margin-top: 0.5em;
   }
 </style>

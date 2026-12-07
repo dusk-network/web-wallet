@@ -1328,7 +1328,7 @@
     font-size: 0.875rem;
 
     & dt {
-      color: var(--muted-color);
+      color: var(--calm-muted);
     }
 
     /* On a line of its own where it doesn't fit beside, still at the end. */

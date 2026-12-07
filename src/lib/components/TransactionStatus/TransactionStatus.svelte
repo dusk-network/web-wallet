@@ -13,8 +13,7 @@
   import { SENT_AFTER_DONT_SEND, timeLabel } from "$lib/activity/present";
   import { handOverSend, tellSendEnd } from "$lib/bridge/sendArrival";
   import { formatDuskExact, formatFee } from "$lib/dusk/currency";
-  import { AnchorButton, Button, Icon } from "@duskit/components";
-  import { ErrorDetails } from "$lib/dusk/components";
+  import { AnchorButton, Button, ErrorDetails, Icon } from "@duskit/components";
   import { settingsStore, walletStore } from "$lib/stores";
   import networkReach from "$lib/stores/networkReach";
   import { followTransaction, unsentSends } from "$lib/transactions";
@@ -493,14 +492,14 @@
   .transaction-status {
     display: flex;
     flex-direction: column;
-    gap: var(--medium-gap);
+    gap: 1.25em;
     width: 100%;
 
     &__summary {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: var(--small-gap);
+      gap: 0.5em;
       text-align: center;
 
       & p {
@@ -520,16 +519,16 @@
     }
 
     &--completed :global(.transaction-status__icon) {
-      color: var(--badge-success-color);
+      color: var(--calm-online);
     }
 
     &--failed :global(.transaction-status__icon) {
-      color: var(--badge-error-color);
+      color: var(--calm-danger);
     }
 
     /* Sent after the person chose not to send it: never a plain Sent. */
     &--declined :global(.transaction-status__icon) {
-      color: var(--banner-warning-color);
+      color: var(--calm-pending);
     }
 
     &__details {
@@ -539,12 +538,12 @@
       gap: 0.75rem 1rem;
       margin: 0;
       padding: 1em;
-      border: 1px solid var(--surface-border-color);
+      border: 1px solid var(--calm-line2);
       border-radius: var(--border-radius-lg);
-      background-color: var(--surface-soft-color);
+      background-color: var(--calm-s2);
 
       & dt {
-        color: var(--muted-color);
+        color: var(--calm-muted);
       }
 
       & dd {
@@ -568,7 +567,7 @@
     &__choices {
       display: flex;
       flex-direction: column;
-      gap: var(--small-gap);
+      gap: 0.5em;
     }
   }
 

@@ -91,7 +91,7 @@
     "hold-to-show",
     className,
   ])}
-  style:bottom={foot ? `calc(${foot}px + var(--small-gap))` : undefined}
+  style:bottom={foot ? `calc(${foot}px + 0.5em)` : undefined}
   type="button"
   use:holdToShow={hold}
 >
@@ -105,7 +105,7 @@
        can't scroll, and a second touch ends the hold. Above what else is
        stuck there, as it's measured. */
     position: sticky;
-    bottom: var(--small-gap);
+    bottom: 0.5em;
     z-index: 1;
     touch-action: none;
     user-select: none;

@@ -460,13 +460,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: var(--default-gap);
+    gap: 1em;
     z-index: 3;
 
     &__address-qr-figure {
       display: flex;
       flex-direction: column;
-      gap: var(--default-gap);
+      gap: 1em;
       align-items: center;
       width: 100%;
     }
@@ -476,14 +476,14 @@
       border-radius: var(--border-radius-lg);
       max-width: 100%;
       padding: 0.625em;
-      background-color: var(--surface-soft-color);
-      border: 1px solid var(--surface-border-color);
+      background-color: var(--calm-s2);
+      border: 1px solid var(--calm-line2);
     }
 
     &__fields {
       display: flex;
       flex-direction: column;
-      gap: var(--small-gap);
+      gap: 0.5em;
       width: 100%;
     }
 
@@ -497,8 +497,8 @@
       gap: 0.25em;
       min-width: 0;
       padding: 0.25em 0.25em 0.25em 1em;
-      background-color: var(--surface-soft-color);
-      border: 1px solid var(--surface-border-color);
+      background-color: var(--calm-s2);
+      border: 1px solid var(--calm-line2);
       border-radius: var(--border-radius-lg);
     }
 
@@ -512,7 +512,7 @@
 
     &__name {
       color: var(--on-surface-color);
-      font-family: var(--main-font-family);
+      font-family: var(--sans-font-family);
       font-size: 1rem;
       font-weight: 500;
     }
@@ -528,7 +528,7 @@
       width: 2em;
       height: 2em;
       border-radius: var(--border-radius-lg);
-      color: var(--muted-color);
+      color: var(--calm-muted);
       cursor: pointer;
       transition:
         background-color 0.2s ease,
@@ -541,7 +541,7 @@
       }
 
       &:focus-visible {
-        outline: 2px solid var(--secondary-color);
+        outline: 2px solid var(--calm-text);
       }
     }
 
@@ -566,7 +566,7 @@
     }
 
     &__note {
-      color: var(--muted-color);
+      color: var(--calm-muted);
       font-size: 0.8125rem;
       overflow-wrap: anywhere;
     }
@@ -578,7 +578,7 @@
     &__buttons {
       display: flex;
       flex-direction: row;
-      gap: var(--default-gap);
+      gap: 1em;
       width: 100%;
     }
   }

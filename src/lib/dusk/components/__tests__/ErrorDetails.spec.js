@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 
-import { ErrorDetails } from "..";
+import { ErrorDetails } from "@duskit/components";
 
 describe("ErrorDetails", () => {
   afterEach(cleanup);

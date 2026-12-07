@@ -1,5 +1,3 @@
-export { default as ErrorAlert } from "./ErrorAlert/ErrorAlert.svelte";
-export { default as ErrorDetails } from "./ErrorDetails/ErrorDetails.svelte";
 export { default as Mnemonic } from "./Mnemonic/Mnemonic.svelte";
 export { default as Toast } from "./Toast/Toast.svelte";
 export { default as Wizard } from "./Wizard/Wizard.svelte";

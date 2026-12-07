@@ -4,7 +4,7 @@
 
 .dusk-card__header {
   display: flex;
-  gap: var(--small-gap);
+  gap: 0.5em;
   align-items: center;
   width: 100%;
 }
@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--small-gap);
+  gap: 0.5em;
   width: 100%;
 }
 
@@ -23,7 +23,7 @@
 
 .dusk-card__heading-icons {
   display: flex;
-  gap: var(--small-gap);
+  gap: 0.5em;
   color: var(--calm-muted);
 }
 
@@ -42,6 +42,6 @@
 
 .dusk-card__header-controls-wrapper {
   display: flex;
-  gap: var(--small-gap);
+  gap: 0.5em;
   align-items: center;
 }

@@ -1,8 +1,6 @@
 @import "@duskit/css/main.css";
 @import url("./duskit-components.css");
 @import url("./duskit-bridge.css");
-@import url("./dusk-components/error-alert.css");
-@import url("./dusk-components/error-details.css");
 @import url("./dusk-components/mnemonic.css");
 @import url("./dusk-components/toast.css");
 @import url("./dusk-components/wizard.css");
@@ -32,8 +30,8 @@ body {
 html {
   background-color: var(--page-background-color);
   color: var(--on-background-color);
-  font-family: var(--main-font-family);
-  font-size: var(--main-font-size);
+  font-family: var(--sans-font-family);
+  font-size: 16px;
   letter-spacing: 0;
 }
 

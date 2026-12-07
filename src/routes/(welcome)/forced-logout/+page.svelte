@@ -30,10 +30,10 @@
   .forced-logout {
     display: flex;
     flex-direction: column;
-    gap: var(--large-gap);
+    gap: 2em;
   }
 
   p + p {
-    margin-top: var(--default-gap);
+    margin-top: 1em;
   }
 </style>

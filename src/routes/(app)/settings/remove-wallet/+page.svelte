@@ -150,7 +150,7 @@
   .remove-wallet {
     display: flex;
     flex-direction: column;
-    gap: var(--default-gap);
+    gap: 1em;
     width: min(100%, 44rem);
     margin: 0 auto;
     /* Its title as high as every page's: as Staking's, at each width. */
@@ -182,7 +182,7 @@
     &__form {
       display: flex;
       flex-direction: column;
-      gap: var(--default-gap);
+      gap: 1em;
     }
 
     &__error {
@@ -193,9 +193,9 @@
 
     /* Red once it can remove: until then, as any button that can't. */
     & :global(.remove-wallet__button:not(:disabled)) {
-      background-color: var(--status-error-bg-color);
-      border-color: var(--badge-error-color);
-      color: var(--badge-error-color);
+      background-color: var(--calm-s1);
+      border-color: var(--calm-danger);
+      color: var(--calm-danger);
     }
   }
 

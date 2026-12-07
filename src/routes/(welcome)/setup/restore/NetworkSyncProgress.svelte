@@ -3,8 +3,7 @@
 <script>
   import { mdiCubeOutline } from "@mdi/js";
 
-  import { Button } from "@duskit/components";
-  import { ErrorAlert } from "$lib/dusk/components";
+  import { Button, ErrorAlert } from "@duskit/components";
   import { logout } from "$lib/navigation";
 
   import { SyncBar } from "$lib/components";

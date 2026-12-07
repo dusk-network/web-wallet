@@ -4,8 +4,7 @@
   import { mdiCheckDecagramOutline } from "@mdi/js";
 
   import { makeClassName } from "@duskit/string";
-  import { Icon, Suspense } from "@duskit/components";
-  import { ErrorAlert } from "$lib/dusk/components";
+  import { ErrorAlert, Icon, Suspense } from "@duskit/components";
 
   import { AppAnchorButton } from "..";
 

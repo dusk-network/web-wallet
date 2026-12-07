@@ -148,7 +148,7 @@
     &-content {
       display: flex;
       flex-direction: column;
-      gap: var(--small-gap);
+      gap: 0.5em;
     }
   }
 

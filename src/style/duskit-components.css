@@ -321,7 +321,7 @@
 .dusk-stepper__step {
   font-family: inherit;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
 
   /* The rail's tint on the page's colour: solid, so the rail stays behind. */
   background:
@@ -402,11 +402,52 @@
 }
 
 .dusk-suspense--gap--medium {
-  gap: var(--default-gap);
+  gap: 1em;
 }
 
 .dusk-suspense--gap--large {
-  gap: var(--large-gap);
+  gap: 2em;
+}
+
+/*
+ * Errors: in the text's own size, a large icon over the alert, and Details
+ * flush with the text, with no fill on hover.
+ */
+
+.dusk-error-alert__icon {
+  width: var(--display-icon-prominent-size);
+  height: var(--display-icon-prominent-size);
+}
+
+.dusk-error-alert__text {
+  gap: 0.5em;
+}
+
+.dusk-error-alert__text,
+.dusk-error-alert__summary,
+.dusk-error-details {
+  font-size: inherit;
+}
+
+.dusk-error-details {
+  --_error-details-summary-hover-bg-color: transparent;
+
+  font-family: inherit;
+}
+
+.dusk-error-details__summary {
+  margin-inline-start: 0;
+  padding-inline: 0;
+}
+
+.dusk-error-details__summary::marker {
+  font-size: 1.2em;
+}
+
+/* A hash too long for the line breaks anywhere, and narrows the box. */
+.dusk-error-details__error {
+  font-size: 0.875em;
+  word-break: break-word;
 }
 
 /*
@@ -416,7 +457,7 @@
  */
 @media (max-height: 30rem) {
   .dusk-suspense--gap--large {
-    gap: var(--small-gap);
+    gap: 0.5em;
   }
 }
 

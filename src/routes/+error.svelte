@@ -28,11 +28,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--small-gap);
+    gap: 0.5em;
     width: 100%;
   }
 
   :global(.error-message__home) {
-    margin-top: var(--small-gap);
+    margin-top: 0.5em;
   }
 </style>

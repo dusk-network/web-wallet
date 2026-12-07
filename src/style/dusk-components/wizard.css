@@ -17,7 +17,7 @@
 .dusk-wizard__step-navigation {
   display: flex;
   flex-direction: row;
-  gap: var(--default-gap);
+  gap: 1em;
 }
 
 .dusk-wizard__step-navigation button,

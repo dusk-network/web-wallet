@@ -23,7 +23,7 @@
     display: inline-flex;
     justify-content: flex-start;
     align-items: center;
-    gap: var(--small-gap);
+    gap: 0.5em;
     flex-wrap: wrap;
 
     &__amount {

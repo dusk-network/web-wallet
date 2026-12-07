@@ -7,8 +7,8 @@
   font-family: var(--mono-font-family);
   font-size: 1.125rem;
   padding: var(--words-container-padding);
-  background-color: var(--surface-soft-color);
-  border: 1px solid var(--surface-border-color);
+  background-color: var(--calm-s2);
+  border: 1px solid var(--calm-line2);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.625rem;
@@ -30,7 +30,7 @@
 
 .dusk-words__word::before {
   content: counter(list-counter);
-  border: 1px solid var(--surface-border-color);
+  border: 1px solid var(--calm-line2);
   border-radius: var(--border-radius-lg);
   background-color: var(--surface-color);
   color: var(--on-background-color);
@@ -44,6 +44,6 @@
 
 @media (min-width: 800px) {
   .dusk-words {
-    grid-template-columns: var(--desktop-grid-template-columns);
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }

@@ -245,7 +245,7 @@
     display: none;
     flex-direction: column;
     max-height: 100%;
-    gap: var(--default-gap);
+    gap: 1em;
     align-items: center;
     justify-content: center;
 
@@ -254,7 +254,7 @@
       position: absolute;
       left: 0px;
       top: 0px;
-      background-color: var(--background-color-alt);
+      background-color: var(--calm-s1);
       border-radius: 1em;
       padding: 1em;
       width: 100%;
@@ -290,7 +290,7 @@
     &__actions {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--small-gap);
+      gap: 0.5em;
       justify-content: center;
     }
 

@@ -4,8 +4,7 @@
   import { get, readable } from "svelte/store";
 
   import { isHistoryEnabled } from "$lib/activity";
-  import { Button, Suspense, Throbber } from "@duskit/components";
-  import { ErrorAlert } from "$lib/dusk/components";
+  import { Button, ErrorAlert, Suspense, Throbber } from "@duskit/components";
   import { settingsStore } from "$lib/stores";
   import networkReach from "$lib/stores/networkReach";
   import {

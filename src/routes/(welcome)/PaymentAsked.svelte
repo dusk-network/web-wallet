@@ -321,9 +321,9 @@
     flex-direction: column;
     gap: 0.75rem;
     padding: 1rem;
-    border: 1px solid var(--surface-border-color);
+    border: 1px solid var(--calm-line2);
     border-radius: var(--border-radius-lg);
-    background-color: var(--surface-soft-color);
+    background-color: var(--calm-s2);
   }
 
   .payment-asked__title {

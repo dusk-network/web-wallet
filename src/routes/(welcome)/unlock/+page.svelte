@@ -341,15 +341,15 @@
   }
 
   .login {
-    gap: var(--large-gap);
+    gap: 2em;
 
     &__form {
-      gap: var(--default-gap);
+      gap: 1em;
     }
   }
 
   .login-footer {
-    gap: var(--default-gap);
+    gap: 1em;
   }
 
   .login__locked {

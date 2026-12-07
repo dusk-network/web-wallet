@@ -54,7 +54,7 @@
   .address-actions {
     display: flex;
     flex-direction: column;
-    gap: var(--small-gap);
+    gap: 0.5em;
     width: 100%;
 
     & :global(.address-actions__copy) {
@@ -66,7 +66,7 @@
   .address-actions__row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--small-gap);
+    gap: 0.5em;
     width: 100%;
 
     & :global(.dusk-button) {

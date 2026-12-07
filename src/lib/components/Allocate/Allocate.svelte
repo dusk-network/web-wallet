@@ -518,11 +518,11 @@
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      gap: var(--medium-gap);
+      gap: 1.25em;
       align-self: stretch;
 
-      border-radius: var(--fieldset-border-radius);
-      background: var(--fieldset-background-color);
+      border-radius: var(--border-radius-lg);
+      background: var(--calm-s1);
     }
 
     &__address-wrapper,
@@ -538,8 +538,8 @@
     }
 
     &__review-address {
-      background-color: var(--surface-soft-color);
-      border: 1px solid var(--surface-border-color);
+      background-color: var(--calm-s2);
+      border: 1px solid var(--calm-line2);
       border-radius: var(--border-radius-lg);
       font-family: var(--mono-font-family);
       font-size: 0.875rem;
@@ -565,7 +565,7 @@
     }
 
     &__input-wrapper {
-      column-gap: var(--default-gap);
+      column-gap: 1em;
     }
 
     :global(&__input-field) {
@@ -580,11 +580,11 @@
   .review-transaction__label {
     display: inline-flex;
     align-items: center;
-    gap: var(--small-gap);
+    gap: 0.5em;
   }
 
   .glyph {
-    margin: var(--default-gap) 0;
+    margin: 1em 0;
     height: 1px;
   }
 
@@ -593,10 +593,10 @@
     display: inline-block;
     position: relative;
     top: -1.2em;
-    color: var(--divider-border-color);
-    border: 1px solid var(--divider-border-color);
+    color: var(--calm-line2);
+    border: 1px solid var(--calm-line2);
     border-radius: 2em;
     padding: 0.5em 1.25em;
-    background-color: var(--divider-background-color);
+    background-color: var(--calm-s0);
   }
 </style>
