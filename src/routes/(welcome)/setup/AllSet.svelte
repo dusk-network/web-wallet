@@ -1,7 +1,7 @@
 <script>
-  import { settingsStore } from "$lib/stores";
-  import { AppImage } from "$lib/components";
-  import { IconHeadingCard } from "$lib/containers/Cards";
+  import { settingsStore } from "#lib/stores/index.js";
+  import { AppImage } from "#lib/components/index.js";
+  import { IconHeadingCard } from "#lib/containers/Cards/index.js";
 
   const { darkMode } = $settingsStore;
 

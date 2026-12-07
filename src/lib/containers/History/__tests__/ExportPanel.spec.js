@@ -11,7 +11,7 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { networks } from "@dusk-network/networks";
 import { tick } from "svelte";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import ExportPanel from "../ExportPanel.svelte";
 
@@ -21,15 +21,15 @@ const files = vi.hoisted(() => ({
   make: vi.fn(),
 }));
 
-vi.mock("$lib/activity/accountantExport", async (importOriginal) => ({
-  .../** @type {typeof import("$lib/activity/accountantExport")} */ (
+vi.mock("#lib/activity/accountantExport.js", async (importOriginal) => ({
+  .../** @type {typeof import("#lib/activity/accountantExport.js")} */ (
     await importOriginal()
   ),
   makeExport: files.make,
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
 
   return {
@@ -89,8 +89,8 @@ describe("Export's network fees of migrations", () => {
 
   afterAll(() => {
     setNodeNetwork(null);
-    vi.doUnmock("$lib/activity/accountantExport");
-    vi.doUnmock("$lib/stores");
+    vi.doUnmock("#lib/activity/accountantExport.js");
+    vi.doUnmock("#lib/stores/index.js");
   });
 
   it("names exactly the EVM addresses the file has the fees of, as made for the period chosen", async () => {

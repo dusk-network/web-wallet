@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { PasskeyNoPrfError } from "$lib/errors";
+import { PasskeyNoPrfError } from "#lib/errors/index.js";
 import {
   fakeAuthenticator,
   removeFakeAuthenticator,
-} from "$lib/test-helpers/fakeAuthenticator";
+} from "#lib/test-helpers/fakeAuthenticator.js";
 
 import {
   askPasskey,

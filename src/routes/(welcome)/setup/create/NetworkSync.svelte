@@ -1,11 +1,11 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { AppAnchor, CopyField } from "$lib/components";
-  import { DOCUMENTATION_LINKS } from "$lib/constants";
-  import { IconHeadingCard } from "$lib/containers/Cards";
-  import { createNumberFormatter } from "$lib/dusk/number";
-  import { settingsStore } from "$lib/stores";
+  import { AppAnchor, CopyField } from "#lib/components/index.js";
+  import { DOCUMENTATION_LINKS } from "#lib/constants/index.js";
+  import { IconHeadingCard } from "#lib/containers/Cards/index.js";
+  import { createNumberFormatter } from "#lib/dusk/number/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
   import { mdiCubeOutline } from "@mdi/js";
 
   /** @type {bigint} */

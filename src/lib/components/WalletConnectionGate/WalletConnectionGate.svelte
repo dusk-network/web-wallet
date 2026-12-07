@@ -5,7 +5,7 @@
     connectionFailed,
     startWalletConnection,
     wasConnectedBefore,
-  } from "$lib/web3/walletConnection";
+  } from "#lib/web3/walletConnection.js";
 
   /**
    * The page inside, the Bridge or Migrate page, with the EVM wallet

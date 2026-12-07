@@ -2,13 +2,13 @@
  * Fingerprint or face unlock, as far as the browser goes: WebAuthn on this
  * origin, with its PRF extension, which gives the same 32 bytes for one
  * credential and one salt, only once the authenticator has verified the person.
- * What those bytes open is the vault's ($lib/vault). A browser or authenticator
+ * What those bytes open is the vault's (#lib/vault). A browser or authenticator
  * without PRF isn't offered it: nothing here stands in for that.
  */
 
 import { base64ToBytes, bytesToBase64 } from "@duskit/encoding";
 
-import PasskeyNoPrfError from "$lib/errors/passkey-no-prf-error";
+import PasskeyNoPrfError from "#lib/errors/passkey-no-prf-error.js";
 
 const NO_PRF = `${CONFIG.LOCAL_STORAGE_APP_KEY}-passkey-no-prf`;
 
@@ -113,7 +113,7 @@ export async function canOfferPasskey() {
  * holds nothing of the wallet. Throws PasskeyNoPrfError for an authenticator
  * without PRF, and what the browser throws for one refused or cancelled.
  *
- * @returns {Promise<import("$lib/vault").Passkey>}
+ * @returns {Promise<import("#lib/vault/index.js").Passkey>}
  */
 export async function createPasskey() {
   const credential = /** @type {PublicKeyCredential | null} */ (
@@ -177,7 +177,7 @@ export async function createPasskey() {
  * again, and what the browser throws for one refused, cancelled or not found,
  * which it doesn't tell apart.
  *
- * @param {import("$lib/vault").Passkey} passkey
+ * @param {import("#lib/vault/index.js").Passkey} passkey
  * @param {{ signal?: AbortSignal }} [options]
  * @returns {Promise<Uint8Array<ArrayBuffer>>} For its caller to wipe
  */
@@ -241,7 +241,7 @@ export async function askPasskey(
  * Tells the browser a passkey opens nothing any more, for its password manager
  * to take it off, where it can: left there, it opens nothing all the same.
  *
- * @param {Pick<import("$lib/vault").Passkey, "credentialId"> | null} passkey
+ * @param {Pick<import("#lib/vault/index.js").Passkey, "credentialId"> | null} passkey
  */
 export function signalPasskeyGone(passkey) {
   if (!passkey) {

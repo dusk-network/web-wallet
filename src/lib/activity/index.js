@@ -1,8 +1,8 @@
 import { derived, writable } from "svelte/store";
 
-import { sozuPools } from "$lib/sozu/config";
-import nodeNetwork from "$lib/stores/nodeNetwork";
-import { tellOtherTabs } from "$lib/wallets/tabs";
+import { sozuPools } from "#lib/sozu/config.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
+import { tellOtherTabs } from "#lib/wallets/tabs.js";
 
 import { ACTIVITY_PAGE, ActivitySession } from "./activitySession";
 import {
@@ -183,7 +183,7 @@ export const currentActivity = () => current;
  * too from then on, for whichever profile sent it, until the archive has it.
  *
  * @param {string} hash
- * @param {import("$lib/transactions/followTransaction").FinalTransaction} outcome
+ * @param {import("#lib/transactions/followTransaction.js").FinalTransaction} outcome
  */
 export async function noteSentOutcome(
   hash,

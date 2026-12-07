@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { updateOperation } from "..";
 import { get } from "svelte/store";
-import { operationsStore } from "$lib/stores";
+import { operationsStore } from "#lib/stores/index.js";
 
 describe("updateOperation", () => {
   it("should set the current operation in the operationStore", () => {

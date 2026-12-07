@@ -2,12 +2,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import { activityFor, activityState, stopActivity } from "$lib/activity";
-import fixture from "$lib/activity/__tests__/fixtures/activity-testnet.json";
-import { fakeArchive } from "$lib/activity/__tests__/fixtures/fakeArchive";
-import { SENT_AFTER_DONT_SEND, timeLabel } from "$lib/activity/present";
+import {
+  activityFor,
+  activityState,
+  stopActivity,
+} from "#lib/activity/index.js";
+import fixture from "#lib/activity/__tests__/fixtures/activity-testnet.json";
+import { fakeArchive } from "#lib/activity/__tests__/fixtures/fakeArchive.js";
+import { SENT_AFTER_DONT_SEND, timeLabel } from "#lib/activity/present.js";
 
-import { settingsStore, walletStore } from "$lib/stores";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
 
 import { TransactionStatus } from "..";
 
@@ -68,7 +72,7 @@ const { followTransaction } = vi.hoisted(() => ({
   followTransaction: vi.fn(),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => {
+vi.mock("#lib/transactions/index.js", async (importOriginal) => {
   const { writable } = await import("svelte/store");
 
   return {
@@ -80,7 +84,7 @@ vi.mock("$lib/transactions", async (importOriginal) => {
 });
 
 // The wallet's own following of a send handed over, as a test says.
-vi.mock("$lib/transactions/handedOverSends", async (importOriginal) => {
+vi.mock("#lib/transactions/handedOverSends.js", async (importOriginal) => {
   const { writable } = await import("svelte/store");
 
   return {
@@ -382,8 +386,8 @@ describe("TransactionStatus", () => {
   // this said Not sent yet still, as History said it was sent.
   it("should say a send the person chose not to send went out after all, once the wallet finds it in a block after this stopped following it", async () => {
     const following = followNext();
-    const transactions = await import("$lib/transactions");
-    const handedOver = await import("$lib/transactions/handedOverSends");
+    const transactions = await import("#lib/transactions/index.js");
+    const handedOver = await import("#lib/transactions/handedOverSends.js");
     const kept = /** @type {import("svelte/store").Writable<any[]>} */ (
       /** @type {unknown} */ (transactions.unsentSends)
     );

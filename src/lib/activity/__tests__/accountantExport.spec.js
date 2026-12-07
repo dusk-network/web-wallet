@@ -234,7 +234,7 @@ async function chain(url, { body }) {
 
 // The migrations this browser sent: Profile 1's, from the address connected
 // here, its approval kept with it.
-vi.mock("$lib/bridge/migrationActivity", async () => {
+vi.mock("#lib/bridge/migrationActivity.js", async () => {
   const { readable } = await import("svelte/store");
 
   return {

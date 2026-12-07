@@ -14,12 +14,15 @@ import { formatTime } from "@dusk-network/networks/format";
 import {
   listLocalTransactions,
   putLocalTransaction,
-} from "$lib/activity/activityStore";
-import { NOT_CONFIRMED_YET, SENT_AFTER_DONT_SEND } from "$lib/activity/present";
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import { CHECKING_TEXT } from "$lib/transactions/sentMeanwhile";
-import { keptSendsDatabase } from "$lib/transactions/unsentSends";
-import { startIncarnation } from "$lib/wallets/dataNames";
+} from "#lib/activity/activityStore.js";
+import {
+  NOT_CONFIRMED_YET,
+  SENT_AFTER_DONT_SEND,
+} from "#lib/activity/present.js";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import { CHECKING_TEXT } from "#lib/transactions/sentMeanwhile.js";
+import { keptSendsDatabase } from "#lib/transactions/unsentSends.js";
+import { startIncarnation } from "#lib/wallets/dataNames.js";
 
 /**
  * Text that names each of `values`, in any order, whatever its words: a
@@ -62,12 +65,12 @@ vi.mock("$app/navigation", async (importOriginal) => ({
 }));
 
 // The wallet open on testnet, whichever page shows it.
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
   const { networks } = await import("@dusk-network/networks");
-  const { default: wallet } = await import("$lib/mocks/mockedWalletStore");
+  const { default: wallet } = await import("#lib/mocks/mockedWalletStore.js");
 
   return {
     ...original,
@@ -91,8 +94,8 @@ vi.mock("$lib/stores", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/sozu", async (importOriginal) => {
-  /** @type {typeof import("$lib/sozu")} */
+vi.mock("#lib/sozu/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/sozu/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
 
@@ -146,14 +149,14 @@ describe("A send that never went out", () => {
   async function openPage() {
     vi.resetModules();
 
-    const { useWalletData } = await import("$lib/wallets/walletData");
+    const { useWalletData } = await import("#lib/wallets/walletData.js");
     const testing = await import("@testing-library/svelte");
 
     useWalletData("");
     cleanups.push(testing.cleanup);
 
     // Each page has a store of toasts of its own: they go with it.
-    const toasts = await import("$lib/dusk/components/Toast/store");
+    const toasts = await import("#lib/dusk/components/Toast/store.js");
 
     cleanups.push(toasts.dismissToasts);
 
@@ -161,24 +164,24 @@ describe("A send that never went out", () => {
       Home: (await import("../+page.svelte")).default,
       // The wallet's pages' own frame, whichever page shows in it.
       Layout: (await import("../../+layout.svelte")).default,
-      SendingNetwork: (await import("$lib/transactions/SendingNetwork"))
+      SendingNetwork: (await import("#lib/transactions/SendingNetwork.js"))
         .default,
       TransactionResult: (
-        await import("$lib/components/TransactionResult/TransactionResult.svelte")
+        await import("#lib/components/TransactionResult/TransactionResult.svelte")
       ).default,
       // Send's form, which says the sends not sent yet in its flow.
-      Send: (await import("$lib/components/Send/Send.svelte")).default,
-      errors: await import("$lib/errors"),
+      Send: (await import("#lib/components/Send/Send.svelte")).default,
+      errors: await import("#lib/errors/index.js"),
       fireEvent: testing.fireEvent,
       /**
        * @param {any} Component
        * @param {Record<string, unknown>} [given] Its props, Home's by default
        */
       render: (Component, given = props) => testing.render(Component, given),
-      toasts: await import("$lib/dusk/components/Toast/store"),
-      settingsStore: (await import("$lib/stores")).settingsStore,
-      transactions: await import("$lib/transactions"),
-      unsent: await import("$lib/transactions/unsentSends"),
+      toasts: await import("#lib/dusk/components/Toast/store.js"),
+      settingsStore: (await import("#lib/stores/index.js")).settingsStore,
+      transactions: await import("#lib/transactions/index.js"),
+      unsent: await import("#lib/transactions/unsentSends.js"),
       within: testing.within,
     };
   }
@@ -224,7 +227,7 @@ describe("A send that never went out", () => {
    * @param {Awaited<ReturnType<typeof openPage>>} page
    * @param {string} memo
    * @param {Promise<unknown>} gone
-   * @param {{ gate?: import("$lib/transactions/sendGate").SendGate, operation?: Promise<unknown>, seen?: bigint }} [sending]
+   * @param {{ gate?: import("#lib/transactions/sendGate.js").SendGate, operation?: Promise<unknown>, seen?: bigint }} [sending]
    *   `seen` the account's nonce as the wallet knew it as it was sent
    */
   async function sendWaiting(
@@ -458,8 +461,8 @@ describe("A send that never went out", () => {
     localStorage.clear();
     await keptSendsDatabase.table("sends").clear();
     vi.doUnmock("$app/navigation");
-    vi.doUnmock("$lib/stores");
-    vi.doUnmock("$lib/sozu");
+    vi.doUnmock("#lib/stores/index.js");
+    vi.doUnmock("#lib/sozu/index.js");
   });
 
   it("is said once the wallet opens again after its page reloaded as it waited for the network: what, to whom, its memo and when, to send now or not, never sent by itself, and still once Send takes it, until it's sent", async () => {
@@ -1417,7 +1420,8 @@ describe("A send that never went out", () => {
       nonce: () => 106n,
       queued: () => false,
     });
-    const { lookAgainNow } = await import("$lib/transactions/handedOverSends");
+    const { lookAgainNow } =
+      await import("#lib/transactions/handedOverSends.js");
 
     try {
       await untilSaid(container, notice("not wanted", NOT_SENT_YET));
@@ -1462,7 +1466,7 @@ describe("A send that never went out", () => {
 
       const { get } = await import("svelte/store");
       const { sentAfterDontSend } =
-        await import("$lib/transactions/sentAfterDontSend");
+        await import("#lib/transactions/sentAfterDontSend.js");
 
       expect(Object.keys(get(sentAfterDontSend))).toStrictEqual([
         sentTx.hash.toLowerCase(),
@@ -1564,7 +1568,7 @@ describe("A send that never went out", () => {
     try {
       const { get } = await import("svelte/store");
       const { sentAfterDontSend } =
-        await import("$lib/transactions/sentAfterDontSend");
+        await import("#lib/transactions/sentAfterDontSend.js");
 
       await vi.waitFor(
         () =>
@@ -1652,7 +1656,7 @@ describe("A send that never went out", () => {
 
       // Another tab, showing it as not sent yet too.
       const other = await openPage();
-      const otherSends = await import("$lib/transactions/handedOverSends");
+      const otherSends = await import("#lib/transactions/handedOverSends.js");
       const { container } = other.render(other.Home);
       const otherTab = other.within(container);
 
@@ -1712,7 +1716,8 @@ describe("A send that never went out", () => {
         return false;
       },
     });
-    const { outcomeUnknown } = await import("$lib/transactions/outcomeUnknown");
+    const { outcomeUnknown } =
+      await import("#lib/transactions/outcomeUnknown.js");
 
     try {
       await untilSaid(container, notice("lost again", NOT_SENT_YET));
@@ -1973,11 +1978,11 @@ describe("A send that never went out", () => {
       };
 
       const { lookAgainNow } =
-        await import("$lib/transactions/handedOverSends");
+        await import("#lib/transactions/handedOverSends.js");
 
       lookAgainNow();
 
-      const { timeLabel } = await import("$lib/activity/present");
+      const { timeLabel } = await import("#lib/activity/present.js");
 
       await vi.waitFor(
         () =>
@@ -2318,7 +2323,7 @@ describe("A send that never went out", () => {
         return false;
       },
     });
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
 
     try {
       await untilSaid(container, notice("back online", MAY_HAVE_GONE_OUT));

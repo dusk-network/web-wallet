@@ -12,26 +12,26 @@
   import { onMount, tick } from "svelte";
   import { mdiArrowRight, mdiWalletOutline } from "@mdi/js";
 
-  import { activityState, wholeActivity } from "$lib/activity";
-  import bridgeTimes from "$lib/bridge/bridgeTimes";
+  import { activityState, wholeActivity } from "#lib/activity/index.js";
+  import bridgeTimes from "#lib/bridge/bridgeTimes.js";
   import {
     depositActivityStore,
     followHistoryDeposits,
     rememberedDeposits,
     resumeDepositTracking,
-  } from "$lib/bridge/depositActivity";
-  import { DEPOSIT, WITHDRAWAL, routeTime } from "$lib/bridge/routeTimes";
+  } from "#lib/bridge/depositActivity.js";
+  import { DEPOSIT, WITHDRAWAL, routeTime } from "#lib/bridge/routeTimes.js";
   import { Button, Icon, Textbox } from "@duskit/components";
-  import { errorMessage } from "$lib/dusk/error";
-  import { section } from "$lib/dusk/motion";
-  import { settingsStore, walletStore } from "$lib/stores";
+  import { errorMessage } from "#lib/dusk/error/index.js";
+  import { section } from "#lib/dusk/motion/index.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
   import {
     finalizeWithdrawal,
     getWithdrawalFinalizationConfig,
     isWithdrawalTxHash,
     loadWithdrawalStatus,
     proveWithdrawal,
-  } from "$lib/bridge/withdrawals";
+  } from "#lib/bridge/withdrawals.js";
   import {
     historyWithdrawals,
     loadWithdrawalActivity,
@@ -44,20 +44,20 @@
     resumeWithdrawalTracking,
     trackWithdrawalTransaction,
     withdrawalActivityStore,
-  } from "$lib/bridge/withdrawalActivity";
-  import { account, modal } from "$lib/web3/walletConnection";
-  import { walletDataScope } from "$lib/wallets/dataNames";
+  } from "#lib/bridge/withdrawalActivity.js";
+  import { account, modal } from "#lib/web3/walletConnection.js";
+  import { walletDataScope } from "#lib/wallets/dataNames.js";
 
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import { knownEvmAddresses } from "$lib/activity/accountantExport";
-  import { cardRoutes } from "$lib/bridge/cardRoutes";
-  import { keptMigrations } from "$lib/bridge/migrationActivity";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import { knownEvmAddresses } from "#lib/activity/accountantExport.js";
+  import { cardRoutes } from "#lib/bridge/cardRoutes.js";
+  import { keptMigrations } from "#lib/bridge/migrationActivity.js";
   import {
     readMigrationApprovals,
     readMigrationsEvm,
-  } from "$lib/bridge/migrationEvm";
-  import { routeTransfers } from "$lib/bridge/routeHistory";
-  import { followRouteTransfers } from "$lib/bridge/routeFollowing";
+  } from "#lib/bridge/migrationEvm.js";
+  import { routeTransfers } from "#lib/bridge/routeHistory.js";
+  import { followRouteTransfers } from "#lib/bridge/routeFollowing.js";
 
   import AddDusk from "../Bridge/AddDusk.svelte";
   import ArrivalNotice from "../Bridge/ArrivalNotice.svelte";
@@ -612,7 +612,7 @@
   /**
    * Says when a transfer on the list finishes, not those that came finished.
    *
-   * @param {import("$lib/bridge/migrationActivity").RouteTransfer[]} list
+   * @param {import("#lib/bridge/migrationActivity.js").RouteTransfer[]} list
    */
   function announceFinished(list) {
     for (const transfer of list) {

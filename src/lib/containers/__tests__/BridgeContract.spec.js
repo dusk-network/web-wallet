@@ -3,11 +3,11 @@ import { cleanup, render } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { getBalance, switchChain, watchBlocks } from "@wagmi/core";
 
-import { account } from "$lib/web3/walletConnection";
+import { account } from "#lib/web3/walletConnection.js";
 
 import { BridgeContract } from "..";
 import { networks } from "@dusk-network/networks";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 const { CONNECTED, DISCONNECTED, evm, SEPOLIA } = vi.hoisted(() => {
   /** The chains the stand-in config knows: DuskEVM and Sepolia. */
@@ -125,7 +125,7 @@ vi.mock("@wagmi/core", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/bridge/bridgeTimes", async () => {
+vi.mock("#lib/bridge/bridgeTimes.js", async () => {
   const { writable } = await import("svelte/store");
   const times = writable({});
 
@@ -134,7 +134,7 @@ vi.mock("$lib/bridge/bridgeTimes", async () => {
   };
 });
 
-vi.mock("$lib/web3/walletConnection", async () => {
+vi.mock("#lib/web3/walletConnection.js", async () => {
   const { writable } = await import("svelte/store");
 
   return {

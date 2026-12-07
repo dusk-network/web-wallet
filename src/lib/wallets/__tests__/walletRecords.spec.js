@@ -48,7 +48,7 @@ async function loadTab() {
   vi.resetModules();
 
   const names = await import("../dataNames");
-  const migrations = await import("$lib/bridge/migrationActivity");
+  const migrations = await import("#lib/bridge/migrationActivity.js");
 
   const unlock = async () => {
     await names.keepIncarnation(KEY);

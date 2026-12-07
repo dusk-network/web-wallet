@@ -1,5 +1,5 @@
-import { redirect } from "$lib/navigation";
-import vault from "$lib/vault";
+import { redirect } from "#lib/navigation/index.js";
+import vault from "#lib/vault/index.js";
 
 /**
  * With fingerprint or face unlock on, straight to it, past the chooser: which

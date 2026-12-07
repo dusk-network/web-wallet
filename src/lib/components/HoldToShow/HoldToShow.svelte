@@ -11,7 +11,7 @@
   import { onMount } from "svelte";
 
   import { makeClassName } from "@duskit/string";
-  import holdToShow, { HOLD_TO_SHOW_TEXT } from "$lib/security/holdToShow";
+  import holdToShow, { HOLD_TO_SHOW_TEXT } from "#lib/security/holdToShow.js";
 
   /** Whether it's held now. */
   export let held = false;

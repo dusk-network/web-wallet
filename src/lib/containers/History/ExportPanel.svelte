@@ -22,26 +22,26 @@
     periodOf,
     savedWords,
     stampedName,
-  } from "$lib/activity/accountantExport";
+  } from "#lib/activity/accountantExport.js";
   import {
     addExportAddress,
     exportAddresses,
     removeExportAddress,
-  } from "$lib/activity/exportAddresses";
-  import { activityState } from "$lib/activity";
-  import { RewardsByYear } from "$lib/components";
-  import { hasPrice } from "$lib/prices";
-  import { contactNamesOf, contactsStore } from "$lib/contacts";
+  } from "#lib/activity/exportAddresses.js";
+  import { activityState } from "#lib/activity/index.js";
+  import { RewardsByYear } from "#lib/components/index.js";
+  import { hasPrice } from "#lib/prices/index.js";
+  import { contactNamesOf, contactsStore } from "#lib/contacts/index.js";
   import { Button, Select, Textbox } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
   import { randomUUID } from "@duskit/string";
-  import { isValidEvmAddress, shortenAddress } from "$lib/dusk/string";
-  import { WalletChangedError } from "$lib/errors";
-  import { sozuStore } from "$lib/sozu";
-  import { settingsStore, walletStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import walletAccountNames from "$lib/wallets/accountNames";
-  import { account as evmAccount } from "$lib/web3/walletConnection";
+  import { isValidEvmAddress, shortenAddress } from "#lib/dusk/string/index.js";
+  import { WalletChangedError } from "#lib/errors/index.js";
+  import { sozuStore } from "#lib/sozu/index.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import walletAccountNames from "#lib/wallets/accountNames.js";
+  import { account as evmAccount } from "#lib/web3/walletConnection.js";
 
   /**
    * The account the file is of, how the wallet names it, and how the file
@@ -80,7 +80,7 @@
    * Staking rewards by calendar year, once asked for, and the account they're
    * of.
    *
-   * @type {(Awaited<ReturnType<typeof import("$lib/activity/accountantExport").readRewardsByYear>> & { of: string }) | null}
+   * @type {(Awaited<ReturnType<typeof import("#lib/activity/accountantExport.js").readRewardsByYear>> & { of: string }) | null}
    */
   let rewards = null;
 
@@ -133,7 +133,7 @@
    * The profile's file, as it's made now with `choices`, of the history read
    * whole.
    *
-   * @param {import("$lib/activity/accountantExport").ExportChoices} choices
+   * @param {import("#lib/activity/accountantExport.js").ExportChoices} choices
    */
   function makeFile(choices) {
     const own = [account?.address ?? "", shieldedAddress];

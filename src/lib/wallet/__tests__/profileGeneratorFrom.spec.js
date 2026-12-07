@@ -1,7 +1,7 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { ProfileGenerator } from "@dusk/w3sper";
 
-import getSeedFromMnemonic from "$lib/wallet/getSeedFromMnemonic";
+import getSeedFromMnemonic from "#lib/wallet/getSeedFromMnemonic.js";
 
 import { profileGeneratorFrom } from "..";
 
@@ -21,7 +21,7 @@ describe("profileGeneratorFrom", () => {
   });
 
   afterAll(() => {
-    vi.doUnmock("$lib/vendor/w3sper.js/src/mod");
+    vi.doUnmock("@dusk/w3sper");
   });
 
   it("should create a `ProfileGenerator` instance from a seed", async () => {

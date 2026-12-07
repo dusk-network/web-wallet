@@ -11,8 +11,8 @@ import { basePath } from "./addBasePath";
 import { onDestroy } from "svelte";
 import { get } from "svelte/store";
 
-import { networkStore, walletStore } from "$lib/stores";
-import validateMnemonic from "$lib/wallet/validateMnemonic";
+import { networkStore, walletStore } from "#lib/stores/index.js";
+import validateMnemonic from "#lib/wallet/validateMnemonic.js";
 
 const PLACE = `${CONFIG.LOCAL_STORAGE_APP_KEY}-place`;
 const PROFILE = `${CONFIG.LOCAL_STORAGE_APP_KEY}-place-profile`;

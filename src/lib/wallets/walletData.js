@@ -4,42 +4,42 @@
  * its history, its names, the payments it asked for, the EVM addresses
  * its exports were given, its sends that never went out and those that
  * went out after Don't send. Each wallet's is its own, by the ending of
- * its names ($lib/wallets/dataNames) or by its accounts, so that one
+ * its names (#lib/wallets/dataNames) or by its accounts, so that one
  * wallet's never shows in another, and a wallet removed takes its own
  * alone.
  */
 
-import { forgetWalletActivity } from "$lib/activity/activityStore";
+import { forgetWalletActivity } from "#lib/activity/activityStore.js";
 import {
   forgetWalletExportAddresses,
   hydrateExportAddresses,
-} from "$lib/activity/exportAddresses";
-import { forgetWalletBridgeRecords } from "$lib/bridge/bridgeRecordKeys";
-import { hydrateDepositActivity } from "$lib/bridge/depositActivityStorage";
+} from "#lib/activity/exportAddresses.js";
+import { forgetWalletBridgeRecords } from "#lib/bridge/bridgeRecordKeys.js";
+import { hydrateDepositActivity } from "#lib/bridge/depositActivityStorage.js";
 import {
   forgetWalletRouteTransfers,
   hydrateMigrations,
-} from "$lib/bridge/migrationActivity";
-import { hydrateWithdrawalActivity } from "$lib/bridge/withdrawalActivityStorage";
+} from "#lib/bridge/migrationActivity.js";
+import { hydrateWithdrawalActivity } from "#lib/bridge/withdrawalActivityStorage.js";
 import {
   forgetWalletSentAfterDontSend,
   hydrateSentAfterDontSend,
-} from "$lib/transactions/sentAfterDontSend";
+} from "#lib/transactions/sentAfterDontSend.js";
 import {
   forgetWalletUnsentSends,
   hydrateUnsentSends,
-} from "$lib/transactions/unsentSends";
-import { forgetContactsOf } from "$lib/contacts";
-import { forgetVerifiedNamesOf } from "$lib/dusk-domains/verifiedNames";
+} from "#lib/transactions/unsentSends.js";
+import { forgetContactsOf } from "#lib/contacts/index.js";
+import { forgetVerifiedNamesOf } from "#lib/dusk-domains/verifiedNames.js";
 import {
   forgetWalletRequests,
   hydrateRequests,
-} from "$lib/payment-requests/requests";
+} from "#lib/payment-requests/requests.js";
 import {
   forgetOtherWalletCaches,
   forgetWalletCache,
   walletCacheFor,
-} from "$lib/wallet-cache";
+} from "#lib/wallet-cache/index.js";
 
 import {
   endEveryIncarnation,
@@ -59,7 +59,7 @@ const suffixFor = (key) => suffixOf(key, readDirectory().legacy);
 /**
  * Makes the names the wallet `key`'s, as it opens, and shows what it keeps
  * of the bridge's transfers and migrations: from then on, while it's open,
- * storage's with this tab's changes over them ($lib/wallets/walletRecords).
+ * storage's with this tab's changes over them (#lib/wallets/walletRecords).
  *
  * @param {string} key Its vault ID: "" for a wallet without a password
  */

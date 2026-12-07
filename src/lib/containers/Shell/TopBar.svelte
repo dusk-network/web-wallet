@@ -2,16 +2,20 @@
   import { createEventDispatcher } from "svelte";
   import { mdiAlertOutline, mdiCogOutline, mdiMagnify } from "@mdi/js";
   import { resolve } from "$app/paths";
-  import { routePath } from "$lib/navigation/addBasePath";
+  import { routePath } from "#lib/navigation/addBasePath.js";
   import { Icon } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { AddressPicker } from "$lib/components";
-  import { getPrimaryName, getVerifiedName } from "$lib/dusk-domains";
-  import { goto } from "$lib/navigation";
-  import { networkStore, walletStore } from "$lib/stores";
-  import { nodeBaseUrl } from "$lib/url";
-  import vault from "$lib/vault";
-  import { switchToWallet, walletDirectory, walletLabel } from "$lib/wallets";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import { AddressPicker } from "#lib/components/index.js";
+  import { getPrimaryName, getVerifiedName } from "#lib/dusk-domains/index.js";
+  import { goto } from "#lib/navigation/index.js";
+  import { networkStore, walletStore } from "#lib/stores/index.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
+  import vault from "#lib/vault/index.js";
+  import {
+    switchToWallet,
+    walletDirectory,
+    walletLabel,
+  } from "#lib/wallets/index.js";
 
   import DuskGlyph from "./DuskGlyph.svelte";
   import DuskWordmark from "./DuskWordmark.svelte";

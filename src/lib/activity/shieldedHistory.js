@@ -8,7 +8,7 @@
 import { Bookkeeper, Bookmark } from "@dusk/w3sper";
 import { shieldedHistory } from "@dusk-network/app-core/shielded";
 
-import { currentWalletCache } from "$lib/wallet-cache";
+import { currentWalletCache } from "#lib/wallet-cache/index.js";
 
 import {
   StaleActivityError,

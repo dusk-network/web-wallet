@@ -10,16 +10,19 @@ import {
 import { get } from "svelte/store";
 import { Bookkeeper, Gas, Network } from "@dusk/w3sper";
 
-import * as navigation from "$lib/navigation";
-import { putLocalTransaction } from "$lib/activity/activityStore";
-import { keptMigrations } from "$lib/bridge/migrationActivity";
-import { contactsNamespace } from "$lib/contacts/contactsVault";
-import { InvalidPasswordError, WalletChangedError } from "$lib/errors";
-import { networkStore, settingsStore, walletStore } from "$lib/stores";
-import vault, { DUPLICATE_PHRASE, ONLY_WALLET } from "$lib/vault";
-import fixtures from "$lib/vault/__tests__/fixtures/login-v1.json";
-import { getSeedFromMnemonic, profileGeneratorFrom } from "$lib/wallet";
-import WalletTreasury from "$lib/wallet-treasury";
+import * as navigation from "#lib/navigation/index.js";
+import { putLocalTransaction } from "#lib/activity/activityStore.js";
+import { keptMigrations } from "#lib/bridge/migrationActivity.js";
+import { contactsNamespace } from "#lib/contacts/contactsVault.js";
+import { InvalidPasswordError, WalletChangedError } from "#lib/errors/index.js";
+import { networkStore, settingsStore, walletStore } from "#lib/stores/index.js";
+import vault, { DUPLICATE_PHRASE, ONLY_WALLET } from "#lib/vault/index.js";
+import fixtures from "#lib/vault/__tests__/fixtures/login-v1.json";
+import {
+  getSeedFromMnemonic,
+  profileGeneratorFrom,
+} from "#lib/wallet/index.js";
+import WalletTreasury from "#lib/wallet-treasury/index.js";
 
 import { walletDataSuffix } from "../dataNames";
 import { noteActiveWallet, readDirectory, setLegacyWallet } from "../directory";
@@ -38,9 +41,10 @@ import {
 } from "..";
 
 // Each wallet's profiles their own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 const APP = CONFIG.LOCAL_STORAGE_APP_KEY;
@@ -507,7 +511,7 @@ describe("The wallets on this device", () => {
       expect(lastEvent()).toMatchObject({ type: "wallets" });
 
       const { listLocalTransactions } =
-        await import("$lib/activity/activityStore");
+        await import("#lib/activity/activityStore.js");
 
       expect(await listLocalTransactions(`testnet::${own[second.id]}`)).toEqual(
         [],
@@ -658,9 +662,10 @@ describe("The wallets on this device", () => {
     it("reads its history again as another tab sends, for what that tab sent to show here", async () => {
       await twoWallets();
 
-      const session = /** @type {import("$lib/activity").ActivitySession} */ (
-        walletStore.startHistory()
-      );
+      const session =
+        /** @type {import("#lib/activity/index.js").ActivitySession} */ (
+          walletStore.startHistory()
+        );
 
       await session.start();
 
@@ -677,9 +682,10 @@ describe("The wallets on this device", () => {
     it("locks this tab when another locks, while a read of the history another send asked for is still going", async () => {
       await twoWallets();
 
-      const session = /** @type {import("$lib/activity").ActivitySession} */ (
-        walletStore.startHistory()
-      );
+      const session =
+        /** @type {import("#lib/activity/index.js").ActivitySession} */ (
+          walletStore.startHistory()
+        );
 
       await session.start();
       vi.spyOn(session, "refresh").mockReturnValue(new Promise(() => {}));

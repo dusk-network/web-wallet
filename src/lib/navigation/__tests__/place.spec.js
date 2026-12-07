@@ -18,13 +18,16 @@ import {
   NativeStake,
   Send,
   Unstake,
-} from "$lib/components";
+} from "#lib/components/index.js";
 import { getAsHTMLElement } from "@duskit/test-helpers";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
-import { networkStore, settingsStore, walletStore } from "$lib/stores";
-import { openTestContacts, stubWalletNetwork } from "$lib/test-helpers";
-import { outcomeUnknown } from "$lib/transactions";
-import { generateMnemonic, getSeedFromMnemonic } from "$lib/wallet";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
+import { networkStore, settingsStore, walletStore } from "#lib/stores/index.js";
+import {
+  openTestContacts,
+  stubWalletNetwork,
+} from "#lib/test-helpers/index.js";
+import { outcomeUnknown } from "#lib/transactions/index.js";
+import { generateMnemonic, getSeedFromMnemonic } from "#lib/wallet/index.js";
 
 // The accounts here are made up, so none is a key.
 vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
@@ -33,9 +36,10 @@ vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
 }));
 
 // Each profile its own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 // The transaction sent stays pending.
@@ -43,7 +47,7 @@ const { followTransaction } = vi.hoisted(() => ({
   followTransaction: vi.fn(() => new Promise(() => {})),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   followTransaction,
 }));

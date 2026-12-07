@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import { outcomeUnknown } from "$lib/transactions";
+import { outcomeUnknown } from "#lib/transactions/index.js";
 
 import { DepositResult } from "..";
 
@@ -10,13 +10,13 @@ const { followTransaction } = vi.hoisted(() => ({
   followTransaction: vi.fn(),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   ...(await importOriginal()),
   followTransaction,
 }));
 
 // A deposit's progress, as it's tracked: none read yet.
-vi.mock("$lib/bridge/depositActivity", async () => {
+vi.mock("#lib/bridge/depositActivity.js", async () => {
   const { readable } = await import("svelte/store");
 
   return {

@@ -10,8 +10,8 @@ import { readSozuStatus as readStatus } from "@dusk-network/networks/sozu";
 import { createMulticallFetch } from "@hdauven/dusk-multicall";
 import { get } from "svelte/store";
 
-import { addBasePath } from "$lib/navigation";
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import { addBasePath } from "#lib/navigation/index.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 import { noteSozuPool } from "./config";
 

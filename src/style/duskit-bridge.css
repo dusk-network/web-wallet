@@ -50,7 +50,7 @@
   /*
    * Motion, as in every Dusk app: fast for feedback and every exit, base
    * for anything that arrives or opens, and never farther than the shift.
-   * $lib/dusk/motion has the same numbers for Svelte's transitions.
+   * #lib/dusk/motion has the same numbers for Svelte's transitions.
    */
   --motion-fast: 120ms;
   --motion-base: 200ms;

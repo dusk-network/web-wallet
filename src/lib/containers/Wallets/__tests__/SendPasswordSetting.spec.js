@@ -4,8 +4,8 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import {
   sendPasswordLimit,
   setSendPasswordLimit,
-} from "$lib/security/sendPassword";
-import vault from "$lib/vault";
+} from "#lib/security/sendPassword.js";
+import vault from "#lib/vault/index.js";
 
 import { SendPasswordSetting } from "..";
 

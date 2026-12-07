@@ -19,7 +19,7 @@ type ActivityStatus = import("@dusk-network/app-core/activity").SendStatus;
  * registration registered (null when it didn't read as one).
  */
 type ActivityNameFacts = {
-  nameCommit?: import("$lib/activity/knownContracts").NameCommit | null;
+  nameCommit?: import("#lib/activity/knownContracts.js").NameCommit | null;
   registeredName?: string | null;
 };
 

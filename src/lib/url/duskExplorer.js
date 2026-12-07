@@ -1,6 +1,6 @@
 import { get } from "svelte/store";
 
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 /**
  * A page of the Dusk explorer of the node's network, as its file in

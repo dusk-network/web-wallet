@@ -1,4 +1,4 @@
-import { networkStore } from "$lib/stores";
+import { networkStore } from "#lib/stores/index.js";
 
 /** How often the node is asked about the transaction, in milliseconds. */
 export const FOLLOW_INTERVAL = 4_000;

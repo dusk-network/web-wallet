@@ -2,16 +2,19 @@
 
 <script>
   import { ErrorAlert } from "@duskit/components";
-  import { Wizard, WizardStep } from "$lib/dusk/components";
+  import { Wizard, WizardStep } from "#lib/dusk/components/index.js";
 
-  import { ExistingWalletNotice, RecoveryWordsCheck } from "$lib/components";
-  import { goto, takePlace } from "$lib/navigation";
-  import { settingsStore } from "$lib/stores";
-  import vault from "$lib/vault";
+  import {
+    ExistingWalletNotice,
+    RecoveryWordsCheck,
+  } from "#lib/components/index.js";
+  import { goto, takePlace } from "#lib/navigation/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import vault from "#lib/vault/index.js";
   import {
     initializeWallet,
     refreshLocalStoragePasswordInfo,
-  } from "$lib/wallet";
+  } from "#lib/wallet/index.js";
 
   import AllSet from "../AllSet.svelte";
   import PasswordSetup from "../PasswordSetup.svelte";

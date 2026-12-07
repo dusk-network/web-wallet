@@ -9,7 +9,7 @@ import {
   formatDusk,
   formatDuskExact,
   formatFee,
-} from "$lib/dusk/currency/formatDusk";
+} from "#lib/dusk/currency/formatDusk.js";
 
 import { sendersMemo } from "@dusk-network/app-core/activity";
 import { displayText } from "@dusk-network/app-core/text";
@@ -17,10 +17,10 @@ import { labelFor, routeForAccount } from "@dusk-network/networks";
 import { claimText } from "@dusk-network/networks/duskevm";
 import { formatTime } from "@dusk-network/networks/format";
 
-import { shortenAddress } from "$lib/dusk/string";
+import { shortenAddress } from "#lib/dusk/string/index.js";
 
-import { claimDay } from "$lib/bridge/claimDate";
-import { BALANCE_MASK } from "$lib/constants";
+import { claimDay } from "#lib/bridge/claimDate.js";
+import { BALANCE_MASK } from "#lib/constants/index.js";
 
 import { TX_KIND } from "./constants";
 
@@ -31,7 +31,7 @@ import { TX_KIND } from "./constants";
  * @typedef {"failed" | "pending" | "unknown" | null} ActivityShownStatus
  *
  * @typedef {{
- *   claims?: Map<string, import("$lib/bridge/withdrawals").WithdrawalClaim>,
+ *   claims?: Map<string, import("#lib/bridge/withdrawals.js").WithdrawalClaim>,
  *   contactNames?: Map<string, string>,
  *   declined?: Readonly<Record<string, number>>,
  *   hidden?: boolean,
@@ -41,14 +41,14 @@ import { TX_KIND } from "./constants";
  * }} PresentContext
  *
  * `declined` the sends that went out after the person chose Don't send,
- * not opened since, by hash ($lib/transactions/sentAfterDontSend): each
+ * not opened since, by hash (#lib/transactions/sentAfterDontSend): each
  * send's own row says so in place of Sent (`declinedLanding`).
  *
  * `claims` says when the proved withdrawals can be claimed, by their
- * hashes, as the chain says (withdrawalClaims in $lib/bridge), `net` is
+ * hashes, as the chain says (withdrawalClaims in #lib/bridge), `net` is
  * the network's file, for what it calls its routes' accounts, and
  * `walletNames` what the wallets here call their profiles' accounts and
- * addresses ($lib/wallets). `hidden` says balances are hidden: what a
+ * addresses (#lib/wallets). `hidden` says balances are hidden: what a
  * failed transaction paid is then hidden in its line, as its details hide
  * it.
  *

@@ -15,32 +15,44 @@
     sozuYear,
   } from "@dusk-network/app-core/sozu";
 
-  import { currentActivity } from "$lib/activity";
-  import { contractLabel } from "$lib/activity/knownContracts";
-  import { areValidGasSettings, followDefaultGas } from "$lib/contracts";
+  import { currentActivity } from "#lib/activity/index.js";
+  import { contractLabel } from "#lib/activity/knownContracts.js";
+  import {
+    areValidGasSettings,
+    followDefaultGas,
+  } from "#lib/contracts/index.js";
   import {
     formatDusk,
     formatDuskExact,
     formatDuskPlain,
     formatFee,
     formatTotal,
-  } from "$lib/dusk/currency";
-  import { englishWords, getDecimalSeparator } from "$lib/dusk/number";
+  } from "#lib/dusk/currency/index.js";
+  import { englishWords, getDecimalSeparator } from "#lib/dusk/number/index.js";
   import { randomUUID } from "@duskit/string";
-  import { shortenAddress } from "$lib/dusk/string";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
   import { Button, CopyButton, Icon, Textbox } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
-  import { formDraft, gasToKeep, keptGas, reviewStep } from "$lib/navigation";
-  import { SOZU_URL } from "$lib/sozu/config";
-  import { stDuskLines } from "$lib/sozu/facts";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+  import {
+    formDraft,
+    gasToKeep,
+    keptGas,
+    reviewStep,
+  } from "#lib/navigation/index.js";
+  import { SOZU_URL } from "#lib/sozu/config.js";
+  import { stDuskLines } from "#lib/sozu/facts.js";
   import {
     feePercent,
     leastSozuStake,
     sozuFee,
     sozuStake,
   } from "@dusk-network/networks/sozu";
-  import { ratePercent } from "$lib/staking/rewardRate";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
+  import { ratePercent } from "#lib/staking/rewardRate.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
 
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";
   import AppAnchor from "../AppAnchor/AppAnchor.svelte";
@@ -180,7 +192,7 @@
    * the hash its screen followed, which a send whose answer got lost went
    * out with too.
    *
-   * @param {import("$lib/transactions/followTransaction").FinalTransaction} outcome
+   * @param {import("#lib/transactions/followTransaction.js").FinalTransaction} outcome
    * @param {string} hash
    */
   async function readSentStDusk(outcome, hash) {

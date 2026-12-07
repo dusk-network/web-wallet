@@ -138,7 +138,7 @@ describe("A send that can be called off", () => {
   // Chen's, on slow Wi-Fi: Home said "Not sent yet … Cancel" for 30 s while
   // the node was checking it and took it.
   it("goes out from the moment the node is asked to check it, though its answer is slow, and not once it waits for the network again", async () => {
-    const { Transactions } = await import("$lib/mocks/Transactions");
+    const { Transactions } = await import("#lib/mocks/Transactions.js");
     const checked = Promise.withResolvers();
     // The node's check, under what the wallet wraps of it: the network
     // drops at the first, and the second is slow to answer.

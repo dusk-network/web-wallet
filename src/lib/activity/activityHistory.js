@@ -9,8 +9,8 @@ import { createArchive, createHistory } from "@dusk-network/app-core/history";
 import { nameCall } from "@duskdomains/sdk/call-facts";
 import { get } from "svelte/store";
 
-import { bridgeNetwork } from "$lib/bridge/bridgeCalls";
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import { bridgeNetwork } from "#lib/bridge/bridgeCalls.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 import * as store from "./activityStore";
 

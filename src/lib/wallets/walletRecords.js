@@ -1,5 +1,5 @@
 /**
- * A wallet's records of one kind, kept under its names ($lib/wallets/
+ * A wallet's records of one kind, kept under its names (#lib/wallets/
  * dataNames), and shown in a store while it's open. The open wallet's are
  * what storage keeps, with this tab's changes storage hasn't kept laid
  * over them, record by record (`dirty`). A write keeps them all; once

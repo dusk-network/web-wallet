@@ -3,7 +3,7 @@
 <script>
   import { resolve } from "$app/paths";
   import { Icon } from "@duskit/components";
-  import { routePath } from "$lib/navigation/addBasePath";
+  import { routePath } from "#lib/navigation/addBasePath.js";
 
   /** @type {import("./navigation").ShellTab[]} */
   export let tabs;

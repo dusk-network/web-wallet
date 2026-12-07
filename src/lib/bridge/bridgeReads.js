@@ -9,7 +9,7 @@ import { dataDrivers } from "@dusk/w3sper";
 import { createMulticallFetch } from "@hdauven/dusk-multicall";
 import { get } from "svelte/store";
 
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 /**
  * What the bridge's reads find that can't change any more, kept for the

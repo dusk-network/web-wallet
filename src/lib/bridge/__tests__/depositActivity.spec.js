@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ chainId: 5678 }));
 
-vi.mock("$lib/web3/walletConnection", () => ({
+vi.mock("#lib/web3/walletConnection.js", () => ({
   duskEvm: { id: mocks.chainId },
 }));
 
@@ -12,7 +12,7 @@ import {
   pendingDepositAmountLux,
   rememberDepositTransaction,
   updateDepositTransaction,
-} from "$lib/bridge/depositActivityStorage";
+} from "#lib/bridge/depositActivityStorage.js";
 import {
   depositStageBadge,
   depositStageLabel,
@@ -20,7 +20,7 @@ import {
   depositStageProgress,
   isDepositDelayed,
   isDepositStalled,
-} from "$lib/bridge/depositLifecycle";
+} from "#lib/bridge/depositLifecycle.js";
 
 const account = "0x2222222222222222222222222222222222222222";
 const otherAccount = "0x3333333333333333333333333333333333333333";

@@ -19,7 +19,7 @@ import {
   createMulticallFetch,
 } from "@hdauven/dusk-multicall";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 import { get } from "svelte/store";
 
 import { noteSozuPool, readSozuStatus, sozuContractsFor, sozuPools } from "..";

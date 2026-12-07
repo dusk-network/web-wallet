@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import { settingsStore } from "$lib/stores";
+import { settingsStore } from "#lib/stores/index.js";
 
 import { Balance } from "..";
 

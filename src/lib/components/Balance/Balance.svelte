@@ -2,7 +2,10 @@
 
 <script>
   import { makeClassName } from "@duskit/string";
-  import { createCurrencyFormatter, luxToDusk } from "$lib/dusk/currency";
+  import {
+    createCurrencyFormatter,
+    luxToDusk,
+  } from "#lib/dusk/currency/index.js";
   import { Icon } from "@duskit/components";
   import {
     mdiEyeOffOutline,
@@ -10,9 +13,9 @@
     mdiShieldLock,
     mdiShieldLockOpenOutline,
   } from "@mdi/js";
-  import { createNumberFormatter } from "$lib/dusk/number";
-  import { BalanceValue, DuskIcon } from "$lib/components";
-  import { settingsStore } from "$lib/stores";
+  import { createNumberFormatter } from "#lib/dusk/number/index.js";
+  import { BalanceValue, DuskIcon } from "#lib/components/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   import "./Balance.css";
 

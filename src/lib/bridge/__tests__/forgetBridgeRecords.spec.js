@@ -11,7 +11,7 @@ import {
   withdrawalActivityStore,
 } from "../withdrawalActivityStorage";
 
-vi.mock("$lib/web3/walletConnection", () => ({ duskEvm: { id: 310 } }));
+vi.mock("#lib/web3/walletConnection.js", () => ({ duskEvm: { id: 310 } }));
 
 describe("forgetBridgeRecords", () => {
   const TIMES = `${CONFIG.LOCAL_STORAGE_APP_KEY}-bridge-times-testnet-${"14".repeat(32)}`;

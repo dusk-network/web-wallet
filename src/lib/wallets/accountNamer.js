@@ -1,7 +1,7 @@
 import { derived } from "svelte/store";
 
-import { contactNameText, contactsStore } from "$lib/contacts";
-import { shortenAddress } from "$lib/dusk/string";
+import { contactNameText, contactsStore } from "#lib/contacts/index.js";
+import { shortenAddress } from "#lib/dusk/string/index.js";
 
 import walletAccountNames from "./accountNames";
 

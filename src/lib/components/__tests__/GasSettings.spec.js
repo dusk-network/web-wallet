@@ -3,8 +3,12 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
 import { GasSettings } from "..";
 import { get } from "svelte/store";
-import { gasPriceStore, networkStore, settingsStore } from "$lib/stores";
-import { createCurrencyFormatter } from "$lib/dusk/currency";
+import {
+  gasPriceStore,
+  networkStore,
+  settingsStore,
+} from "#lib/stores/index.js";
+import { createCurrencyFormatter } from "#lib/dusk/currency/index.js";
 
 vi.mock("@duskit/string", async (importOriginal) => {
   /** @type {typeof import("@duskit/string")} */

@@ -4,16 +4,16 @@ import { get } from "svelte/store";
 import { tick } from "svelte";
 import { ProfileGenerator } from "@dusk/w3sper";
 
-import * as navigation from "$lib/navigation";
+import * as navigation from "#lib/navigation/index.js";
 import {
   mnemonicPhraseResetStore,
   networkStore,
   settingsStore,
   walletStore,
-} from "$lib/stores";
-import * as walletLib from "$lib/wallet";
-import vault from "$lib/vault";
-import fixtures from "$lib/vault/__tests__/fixtures/login-v1.json";
+} from "#lib/stores/index.js";
+import * as walletLib from "#lib/wallet/index.js";
+import vault from "#lib/vault/index.js";
+import fixtures from "#lib/vault/__tests__/fixtures/login-v1.json";
 
 import Restore from "../+page.svelte";
 

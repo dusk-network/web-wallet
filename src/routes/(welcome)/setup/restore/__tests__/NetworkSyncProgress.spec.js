@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import { walletStore } from "$lib/stores";
-import * as navigation from "$lib/navigation";
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
+import { walletStore } from "#lib/stores/index.js";
+import * as navigation from "#lib/navigation/index.js";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
 import NetworkSyncProgress from "../NetworkSyncProgress.svelte";
 
 const initial = mockedWalletStore.getMockedStoreValue();

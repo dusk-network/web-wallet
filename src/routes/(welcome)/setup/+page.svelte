@@ -2,8 +2,8 @@
 
 <script>
   import { version } from "$app/env";
-  import { AppAnchor, AppAnchorButton } from "$lib/components";
-  import { settingsStore } from "$lib/stores";
+  import { AppAnchor, AppAnchorButton } from "#lib/components/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
   import { mdiKeyOutline, mdiRestore, mdiWalletOutline } from "@mdi/js";
 
   import PaymentAsked from "../PaymentAsked.svelte";

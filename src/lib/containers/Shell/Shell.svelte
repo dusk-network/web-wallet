@@ -2,10 +2,10 @@
   import { toStore } from "svelte/store";
   import { pushState } from "$app/navigation";
   import { page } from "$app/state";
-  import { isHistoryEnabled } from "$lib/activity";
-  import { contractDescriptors } from "$lib/contracts";
-  import { pageHasTitle } from "$lib/navigation";
-  import { networkStore, walletStore } from "$lib/stores";
+  import { isHistoryEnabled } from "#lib/activity/index.js";
+  import { contractDescriptors } from "#lib/contracts/index.js";
+  import { pageHasTitle } from "#lib/navigation/index.js";
+  import { networkStore, walletStore } from "#lib/stores/index.js";
 
   import CommandBar from "./CommandBar.svelte";
   import TabBar from "./TabBar.svelte";

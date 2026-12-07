@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
 
 import CommandBar from "../CommandBar.svelte";
 
@@ -10,8 +10,8 @@ const mocks = vi.hoisted(() => ({
   resolveDuskName: vi.fn(),
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { readable } = await import("svelte/store");
 
@@ -25,13 +25,17 @@ vi.mock("$lib/stores", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/dusk-domains", async (importOriginal) => ({
-  .../** @type {typeof import("$lib/dusk-domains")} */ (await importOriginal()),
+vi.mock("#lib/dusk-domains/index.js", async (importOriginal) => ({
+  .../** @type {typeof import("#lib/dusk-domains/index.js")} */ (
+    await importOriginal()
+  ),
   resolveDuskName: mocks.resolveDuskName,
 }));
 
-vi.mock("$lib/navigation", async (importOriginal) => ({
-  .../** @type {typeof import("$lib/navigation")} */ (await importOriginal()),
+vi.mock("#lib/navigation/index.js", async (importOriginal) => ({
+  .../** @type {typeof import("#lib/navigation/index.js")} */ (
+    await importOriginal()
+  ),
   goto: mocks.goto,
 }));
 

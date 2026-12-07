@@ -13,11 +13,11 @@ import { get } from "svelte/store";
 import * as SvelteKit from "@sveltejs/kit";
 import { ProfileGenerator } from "@dusk/w3sper";
 
-import { networkStore, settingsStore, walletStore } from "$lib/stores";
-import { onAPhone } from "$lib/test-helpers";
-import * as walletLib from "$lib/wallet";
-import * as navigation from "$lib/navigation";
-import vault from "$lib/vault";
+import { networkStore, settingsStore, walletStore } from "#lib/stores/index.js";
+import { onAPhone } from "#lib/test-helpers/index.js";
+import * as walletLib from "#lib/wallet/index.js";
+import * as navigation from "#lib/navigation/index.js";
+import vault from "#lib/vault/index.js";
 
 import Create from "../+page.svelte";
 import { load } from "../+page.js";

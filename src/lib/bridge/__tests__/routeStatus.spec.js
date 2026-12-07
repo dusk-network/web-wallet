@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { get } from "svelte/store";
 import { networks } from "@dusk-network/networks";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { openRouteStatus, routeStatuses, statusLine } from "../routeStatus";
 

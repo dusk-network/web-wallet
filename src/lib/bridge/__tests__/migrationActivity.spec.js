@@ -3,7 +3,7 @@ import { get } from "svelte/store";
 import { TRANSFER_TOPIC } from "@dusk-network/app-core/bridge";
 import { networks } from "@dusk-network/networks";
 
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
 
 import { cardRoutes } from "../cardRoutes";
 import { fakeChain, topicOf, wordOf } from "./fixtures/chain";
@@ -15,7 +15,7 @@ const archive = vi.hoisted(() => ({
   transactions: {},
 }));
 
-vi.mock("$lib/activity/activityHistory", () => ({
+vi.mock("#lib/activity/activityHistory.js", () => ({
   archiveAt: () => ({
     /** @param {string} query */
     query: async (query) => {
@@ -160,7 +160,7 @@ beforeEach(async () => {
   vi.resetModules();
   activity = await import("../migrationActivity");
   tracking = await import("../routeTracking");
-  (await import("$lib/stores/nodeNetwork")).setNodeNetwork(networks.mainnet);
+  (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(networks.mainnet);
   archive.transactions = {};
   bridge.payouts = null;
 });
@@ -337,7 +337,7 @@ describe("where storage is full", () => {
 
   /** A wallet open, set up first. */
   async function openWallet() {
-    const names = await import("$lib/wallets/dataNames");
+    const names = await import("#lib/wallets/dataNames.js");
 
     names.startIncarnation("k");
     names.useWalletDataSuffix("", "k");

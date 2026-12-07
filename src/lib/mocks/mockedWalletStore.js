@@ -1,7 +1,7 @@
 import { ProfileGenerator } from "@dusk/w3sper";
 import { writable } from "svelte/store";
 
-import { stakeInfo } from "$lib/mock-data";
+import { stakeInfo } from "#lib/mock-data/index.js";
 
 import { mockReadableStore } from "@duskit/test-helpers";
 

@@ -5,7 +5,7 @@
  * device.
  */
 
-import { basePath } from "$lib/navigation/addBasePath";
+import { basePath } from "#lib/navigation/addBasePath.js";
 import {
   LINK_DISAGREES,
   LINK_SEVERAL,
@@ -22,8 +22,8 @@ import {
 import { networkFor } from "@dusk-network/networks";
 import { isDuskName } from "@duskdomains/sdk/names";
 
-import { isValidEvmAddress } from "$lib/dusk/string";
-import getAddressInfo from "$lib/wallet/getAddressInfo";
+import { isValidEvmAddress } from "#lib/dusk/string/index.js";
+import getAddressInfo from "#lib/wallet/getAddressInfo.js";
 
 export { matchRequests } from "@dusk-network/app-core/requests";
 export {

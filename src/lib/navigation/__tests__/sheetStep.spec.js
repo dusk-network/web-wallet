@@ -36,7 +36,7 @@ vi.mock("$app/state", async () => {
 
 const mocks = vi.hoisted(() => ({ goto: vi.fn() }));
 
-vi.mock("$lib/navigation/goto", () => ({ default: mocks.goto }));
+vi.mock("#lib/navigation/goto.js", () => ({ default: mocks.goto }));
 
 describe("sheetStep", () => {
   /** @type {import("vitest").MockInstance} */

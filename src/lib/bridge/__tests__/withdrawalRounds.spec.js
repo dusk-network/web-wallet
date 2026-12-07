@@ -52,7 +52,7 @@ vi.mock(
   }),
 );
 
-vi.mock("$lib/stores", async (importOriginal) => ({
+vi.mock("#lib/stores/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   networkStore: {
     connect: vi.fn(),
@@ -120,10 +120,10 @@ const provedUntil = (tx, readyAt) => (/** @type {number} */ at) =>
   });
 
 describe("Bridge › Activity's checks of the withdrawals it follows", () => {
-  /** @type {typeof import("$lib/bridge/withdrawalTracking")} */
+  /** @type {typeof import("#lib/bridge/withdrawalTracking.js")} */
   let tracking;
 
-  /** @type {typeof import("$lib/bridge/withdrawalActivityStorage")} */
+  /** @type {typeof import("#lib/bridge/withdrawalActivityStorage.js")} */
   let storage;
 
   beforeEach(async () => {
@@ -132,11 +132,11 @@ describe("Bridge › Activity's checks of the withdrawals it follows", () => {
     localStorage.clear();
     vi.resetModules();
 
-    const { setNodeNetwork } = await import("$lib/stores/nodeNetwork");
+    const { setNodeNetwork } = await import("#lib/stores/nodeNetwork.js");
 
     setNodeNetwork(networks.testnet);
-    tracking = await import("$lib/bridge/withdrawalTracking");
-    storage = await import("$lib/bridge/withdrawalActivityStorage");
+    tracking = await import("#lib/bridge/withdrawalTracking.js");
+    storage = await import("#lib/bridge/withdrawalActivityStorage.js");
     pkg.answers.clear();
     pkg.checks.length = 0;
     pkg.latency.clear();

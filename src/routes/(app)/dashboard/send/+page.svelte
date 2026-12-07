@@ -3,29 +3,33 @@
 <script>
   import { onMount } from "svelte";
   import { toStore } from "svelte/store";
-  import { feeToKeep } from "$lib/wallet-reserve";
+  import { feeToKeep } from "#lib/wallet-reserve/index.js";
   import { page } from "$app/state";
-  import { wholeActivity } from "$lib/activity";
-  import { Send } from "$lib/components";
-  import { executeSend, getGasLimits, getGasSettings } from "$lib/contracts";
-  import { resolveDuskName } from "$lib/dusk-domains";
+  import { wholeActivity } from "#lib/activity/index.js";
+  import { Send } from "#lib/components/index.js";
+  import {
+    executeSend,
+    getGasLimits,
+    getGasSettings,
+  } from "#lib/contracts/index.js";
+  import { resolveDuskName } from "#lib/dusk-domains/index.js";
   import {
     REQUEST_FIELDS,
     ownWalletUrl,
     readPaymentLink,
-  } from "$lib/payment-requests";
+  } from "#lib/payment-requests/index.js";
   import {
     gasPriceStore,
     gasStore,
     networkStore,
     settingsStore,
     walletStore,
-  } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import { waitingSends } from "$lib/transactions";
-  import { nodeBaseUrl } from "$lib/url";
-  import { profileLabel } from "$lib/wallet";
-  import { openProfileNames } from "$lib/wallets";
+  } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import { waitingSends } from "#lib/transactions/index.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
+  import { profileLabel } from "#lib/wallet/index.js";
+  import { openProfileNames } from "#lib/wallets/index.js";
 
   /** @type {"shielded" | "unshielded"} */
   let spendableSource = "unshielded";

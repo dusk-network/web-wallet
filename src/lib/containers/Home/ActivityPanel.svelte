@@ -1,19 +1,25 @@
 <script>
   import { resolve } from "$app/paths";
-  import { alikeContacts, contactNamesOf, contactsStore } from "$lib/contacts";
-  import withdrawalClaims from "$lib/bridge/withdrawalClaims";
+  import {
+    alikeContacts,
+    contactNamesOf,
+    contactsStore,
+  } from "#lib/contacts/index.js";
+  import withdrawalClaims from "#lib/bridge/withdrawalClaims.js";
   import { mdiChevronRight } from "@mdi/js";
   import { Button, Icon } from "@duskit/components";
-  import { SectionHead } from "$lib/components";
-  import { describeRow, groupByDay, isOfKind } from "$lib/activity/present";
-  import { settingsStore, walletStore } from "$lib/stores";
-  import { sentAfterDontSend } from "$lib/transactions/sentAfterDontSend";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import walletAccountNames, { profilesHere } from "$lib/wallets/accountNames";
+  import { SectionHead } from "#lib/components/index.js";
+  import { describeRow, groupByDay, isOfKind } from "#lib/activity/present.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
+  import { sentAfterDontSend } from "#lib/transactions/sentAfterDontSend.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import walletAccountNames, {
+    profilesHere,
+  } from "#lib/wallets/accountNames.js";
 
   import ActivityRowItem from "./ActivityRowItem.svelte";
 
-  /** @type {import("$lib/activity/activitySession").ActivityState} */
+  /** @type {import("#lib/activity/activitySession.js").ActivityState} */
   export let state;
 
   /** @type {string} */
@@ -32,7 +38,7 @@
    * The only rows the panel shows, of one kind and without the filters; or
    * null for all, with them.
    *
-   * @type {import("$lib/activity/present").ActivityKindFilter | null}
+   * @type {import("#lib/activity/present.js").ActivityKindFilter | null}
    */
   export let only = null;
 
@@ -43,11 +49,11 @@
    * All of the history, which the rows of one kind are found in, not only
    * the page History has shown so far: null to find them there.
    *
-   * @type {import("$lib/activity").WholeActivity | null}
+   * @type {import("#lib/activity/index.js").WholeActivity | null}
    */
   export let whole = null;
 
-  /** @type {{ id: import("$lib/activity/present").ActivityKindFilter, label: string }[]} */
+  /** @type {{ id: import("#lib/activity/present.js").ActivityKindFilter, label: string }[]} */
   const FILTERS = [
     { id: "all", label: "All" },
     { id: "sent", label: "Sent" },
@@ -55,7 +61,7 @@
     { id: "staking", label: "Staking" },
   ];
 
-  /** @type {import("$lib/activity/present").ActivityKindFilter} */
+  /** @type {import("#lib/activity/present.js").ActivityKindFilter} */
   let kind = "all";
 
   // When the proved withdrawals can be claimed, as the chain says.

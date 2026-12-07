@@ -1,6 +1,6 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { redirect as svelteKitRedirect } from "@sveltejs/kit";
-import { basePath } from "$lib/navigation/addBasePath";
+import { basePath } from "#lib/navigation/addBasePath.js";
 
 import { redirect } from "..";
 

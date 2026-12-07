@@ -14,7 +14,7 @@ vi.mock("@duskdomains/sdk/lens-reader", async (importOriginal) => ({
   createLensReader: mocks.createLensReader,
 }));
 
-vi.mock("$lib/dusk-domains/getLensReader", () => ({
+vi.mock("#lib/dusk-domains/getLensReader.js", () => ({
   default: mocks.getLensReader,
 }));
 

@@ -15,11 +15,11 @@
 import { TRANSFER_CONTRACT } from "@dusk-network/app-core/history";
 import { writable } from "svelte/store";
 
-import { currentActivity } from "$lib/activity";
-import { BALANCE_MASK } from "$lib/constants";
-import { formatDuskExact } from "$lib/dusk/currency";
-import networkStore from "$lib/stores/networkStore";
-import { timeLabel } from "$lib/activity/present";
+import { currentActivity } from "#lib/activity/index.js";
+import { BALANCE_MASK } from "#lib/constants/index.js";
+import { formatDuskExact } from "#lib/dusk/currency/index.js";
+import networkStore from "#lib/stores/networkStore.js";
+import { timeLabel } from "#lib/activity/present.js";
 
 /**
  * What a send held so is asked about: the public account it's sent from,

@@ -10,24 +10,29 @@ import {
   listLocalTransactions,
   putLocalTransaction,
   putShieldedHistoryRecord,
-} from "$lib/activity/activityStore";
-import { contactsWritten, listContacts, saveContact } from "$lib/contacts";
-import { toastList } from "$lib/dusk/components/Toast/store";
-import AddressSyncer from "$lib/mocks/AddressSyncer";
-import { walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
-import { walletCacheFor } from "$lib/wallet-cache";
-import { addWallet, unlockWallets } from "$lib/wallets";
-import { suffixOf } from "$lib/wallets/dataNames";
-import { readDirectory } from "$lib/wallets/directory";
+} from "#lib/activity/activityStore.js";
+import {
+  contactsWritten,
+  listContacts,
+  saveContact,
+} from "#lib/contacts/index.js";
+import { toastList } from "#lib/dusk/components/Toast/store.js";
+import AddressSyncer from "#lib/mocks/AddressSyncer.js";
+import { walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
+import { walletCacheFor } from "#lib/wallet-cache/index.js";
+import { addWallet, unlockWallets } from "#lib/wallets/index.js";
+import { suffixOf } from "#lib/wallets/dataNames.js";
+import { readDirectory } from "#lib/wallets/directory.js";
 
 import Settings from "../+page.svelte";
 
 // Each wallet's profiles their own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 const PASSWORD = "password123";

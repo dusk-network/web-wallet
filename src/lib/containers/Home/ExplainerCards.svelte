@@ -7,9 +7,9 @@
   } from "@mdi/js";
   import { resolve } from "$app/paths";
   import { Button, Icon } from "@duskit/components";
-  import { BalanceValue } from "$lib/components";
-  import { lastReadText } from "$lib/activity/present";
-  import { formatDusk, formatDuskExact } from "$lib/dusk/currency";
+  import { BalanceValue } from "#lib/components/index.js";
+  import { lastReadText } from "#lib/activity/present.js";
+  import { formatDusk, formatDuskExact } from "#lib/dusk/currency/index.js";
 
   /** @type {bigint} */
   export let shielded;

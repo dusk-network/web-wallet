@@ -3,7 +3,7 @@
  * each once one did. What came in for them is `@dusk-network/app-core/requests`'
  * to say (`matchRequests`), for both wallets.
  *
- * Each wallet's are kept under its own name ($lib/wallets/dataNames): at most
+ * Each wallet's are kept under its own name (#lib/wallets/dataNames): at most
  * MAX_REQUESTS, the oldest settled going first, then the oldest.
  *
  * `${APP_KEY}-payment-requests`: [{ at, id, lux, memo, network, paid?, to }],
@@ -12,12 +12,12 @@
 
 import { get, writable } from "svelte/store";
 
-import { walletDataScope } from "$lib/wallets/dataNames";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 import {
   changeRecords,
   openRecords,
   walletRecords,
-} from "$lib/wallets/walletRecords";
+} from "#lib/wallets/walletRecords.js";
 
 const KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-payment-requests`;
 

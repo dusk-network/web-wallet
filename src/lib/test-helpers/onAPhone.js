@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-import { MediaQueryList } from "$lib/dusk/mocks";
+import { MediaQueryList } from "#lib/dusk/mocks/index.js";
 
 /**
  * The device as a phone's for a test: touch alone, a coarse pointer and

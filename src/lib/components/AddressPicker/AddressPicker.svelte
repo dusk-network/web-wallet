@@ -6,11 +6,14 @@
   import { createEventDispatcher, onMount } from "svelte";
   import { toStore } from "svelte/store";
   import { makeClassName, randomUUID } from "@duskit/string";
-  import { shortenAddress } from "$lib/dusk/string";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
   import { mdiChevronDown, mdiPlus } from "@mdi/js";
   import { CopyButton, Icon } from "@duskit/components";
-  import { handlePageClick } from "$lib/dusk/ui-helpers/handlePageClick";
-  import { normalizeWalletName, profileNameAt } from "$lib/wallets/directory";
+  import { handlePageClick } from "#lib/dusk/ui-helpers/handlePageClick.js";
+  import {
+    normalizeWalletName,
+    profileNameAt,
+  } from "#lib/wallets/directory.js";
 
   import Overlay from "./Overlay.svelte";
 

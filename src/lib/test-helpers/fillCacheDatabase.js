@@ -8,7 +8,7 @@ import {
   cacheStakeInfo,
   cacheSyncInfo,
   cacheUnspentNotes,
-} from "$lib/mock-data";
+} from "#lib/mock-data/index.js";
 
 /**
  * In IndexedDB if we write a Uint8Array, we get

@@ -1,26 +1,26 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
-import bridgeTimes from "$lib/bridge/bridgeTimes";
-import { resumeWithdrawalTracking } from "$lib/bridge/withdrawalActivity";
-import { createCurrencyFormatter } from "$lib/dusk/currency";
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
+import bridgeTimes from "#lib/bridge/bridgeTimes.js";
+import { resumeWithdrawalTracking } from "#lib/bridge/withdrawalActivity.js";
+import { createCurrencyFormatter } from "#lib/dusk/currency/index.js";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
 import {
   cancelSendPassword,
   sendPasswordAsk,
   setSendPasswordLimit,
-} from "$lib/security/sendPassword";
-import vault from "$lib/vault";
+} from "#lib/security/sendPassword.js";
+import vault from "#lib/vault/index.js";
 
-import { account } from "$lib/web3/walletConnection";
+import { account } from "#lib/web3/walletConnection.js";
 
 import { Bridge } from "..";
 import { decodeFunctionData, parseAbi } from "viem";
 import { networks } from "@dusk-network/networks";
 import { duskRecipientOf } from "@dusk-network/networks/duskevm";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { PAID } from "$lib/bridge/__tests__/fixtures/withdrawal-recipient";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { PAID } from "#lib/bridge/__tests__/fixtures/withdrawal-recipient.js";
 
 const mocks = vi.hoisted(() => ({
   // DuskEVM testnet's GasPriceOracle: an L1 data fee of 379 wei at most, and
@@ -56,7 +56,7 @@ const mocks = vi.hoisted(() => ({
   switchChain: vi.fn(),
 }));
 
-vi.mock("$lib/bridge/bridgeTimes", async () => {
+vi.mock("#lib/bridge/bridgeTimes.js", async () => {
   const { writable } = await import("svelte/store");
   const times = writable({});
 
@@ -66,7 +66,7 @@ vi.mock("$lib/bridge/bridgeTimes", async () => {
 });
 
 // The connected EVM account: another can be picked in the wallet meanwhile.
-vi.mock("$lib/web3/walletConnection", async () => {
+vi.mock("#lib/web3/walletConnection.js", async () => {
   const { writable } = await import("svelte/store");
 
   return {
@@ -96,7 +96,7 @@ vi.mock("@wagmi/core", async (importOriginal) => ({
   switchChain: mocks.switchChain,
 }));
 
-vi.mock("$lib/bridge/withdrawalActivity", () => ({
+vi.mock("#lib/bridge/withdrawalActivity.js", () => ({
   rememberWithdrawalTransaction: vi.fn((transactionHash) => ({
     transactionHash,
   })),

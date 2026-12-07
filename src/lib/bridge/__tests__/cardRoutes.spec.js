@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { networks } from "@dusk-network/networks";
 
-import routesStopped from "$lib/test-helpers/routesStopped";
+import routesStopped from "#lib/test-helpers/routesStopped.js";
 
 import {
   cardRoutes,

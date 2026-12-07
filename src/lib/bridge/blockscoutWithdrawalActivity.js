@@ -9,14 +9,14 @@ import {
   withdrawalsByNonce,
 } from "@dusk-network/app-core/duskevm-withdrawals";
 
-import { duskEvm } from "$lib/web3/walletConnection";
-import { withdrawalNetwork } from "$lib/bridge/withdrawals";
+import { duskEvm } from "#lib/web3/walletConnection.js";
+import { withdrawalNetwork } from "#lib/bridge/withdrawals.js";
 
 import {
   MAX_ACTIVITY_ITEMS,
   normalizedAddress,
   normalizedTxHash,
-} from "$lib/bridge/withdrawalActivityValues";
+} from "#lib/bridge/withdrawalActivityValues.js";
 
 /** @typedef {import("./withdrawalActivityValues").WithdrawalActivityItem} WithdrawalActivityItem */
 

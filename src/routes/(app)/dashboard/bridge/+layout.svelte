@@ -1,6 +1,6 @@
 <script>
-  import { WalletConnectionGate } from "$lib/components";
-  import { recordsKeptHere } from "$lib/wallets/dataNames";
+  import { WalletConnectionGate } from "#lib/components/index.js";
+  import { recordsKeptHere } from "#lib/wallets/dataNames.js";
 </script>
 
 {#if !$recordsKeptHere}

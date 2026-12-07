@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { networks } from "@dusk-network/networks";
 
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { cardRoutes } from "../cardRoutes";
 import * as migrations from "../migrationActivity";
@@ -44,7 +44,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("$lib/activity", () => ({
+vi.mock("#lib/activity/index.js", () => ({
   activityState: { subscribe: mocks.activity.subscribe },
   currentActivity: () => null,
   // All of the history: the page shown, then what's further back.
@@ -79,7 +79,7 @@ vi.mock("$lib/activity", () => ({
   },
 }));
 
-vi.mock("$lib/stores", () => ({
+vi.mock("#lib/stores/index.js", () => ({
   walletStore: { subscribe: mocks.wallet.subscribe },
 }));
 

@@ -1,8 +1,8 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { BALANCE_MASK } from "$lib/constants";
-  import { settingsStore } from "$lib/stores";
+  import { BALANCE_MASK } from "#lib/constants/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   /**
    * Some of what the user holds, formatted. While balances are hidden,

@@ -1,5 +1,5 @@
 import { readable } from "svelte/store";
-import { LOWEST_GAS_LIMIT_MINIMUM } from "$lib/contracts/gasDefaults";
+import { LOWEST_GAS_LIMIT_MINIMUM } from "#lib/contracts/gasDefaults.js";
 
 /**
  * Global gas bounds. The lower gas limit bound is the lowest operation

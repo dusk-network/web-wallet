@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render } from "@testing-library/svelte";
 
-import { settingsStore } from "$lib/stores";
+import { settingsStore } from "#lib/stores/index.js";
 
 import DepositLifecycle from "../EvmTransactions/DepositLifecycle.svelte";
 
-vi.mock("$lib/web3/walletConnection", () => ({
+vi.mock("#lib/web3/walletConnection.js", () => ({
   duskEvm: {
     blockExplorers: {
       default: { name: "Blockscout", url: "https://explorer.example.test" },
@@ -19,7 +19,7 @@ const history = vi.hoisted(() => ({
   state: null,
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => {
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
   const { derived, writable } = await import("svelte/store");
 
   history.state = writable({ rows: [] });
@@ -36,7 +36,7 @@ vi.mock("$lib/activity", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/bridge/bridgeTimes", () => ({
+vi.mock("#lib/bridge/bridgeTimes.js", () => ({
   default: {
     load: () => Promise.resolve(),
     /** @param {(value: any) => void} run */

@@ -2,20 +2,25 @@ import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import { logout } from "$lib/navigation";
-import { walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
-import { addWallet, switchToWallet, unlockWallets } from "$lib/wallets";
-import { readDirectory } from "$lib/wallets/directory";
+import { logout } from "#lib/navigation/index.js";
+import { walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
+import {
+  addWallet,
+  switchToWallet,
+  unlockWallets,
+} from "#lib/wallets/index.js";
+import { readDirectory } from "#lib/wallets/directory.js";
 
 import AddWalletInLayout from "./AddWalletInLayout.svelte";
 import SendInLayout from "./SendInLayout.svelte";
 
 // Each wallet's profiles their own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 const DIRECTORY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-wallets`;

@@ -1,12 +1,12 @@
 <script>
-  import { AppAnchorButton } from "$lib/components";
+  import { AppAnchorButton } from "#lib/components/index.js";
   import { Button, ErrorAlert, Suspense } from "@duskit/components";
-  import { isHistoryEnabled } from "$lib/activity";
+  import { isHistoryEnabled } from "#lib/activity/index.js";
   import {
     CHECK_BALANCE_FIRST,
     describeFailure,
     unconfirmedHash,
-  } from "$lib/transactions";
+  } from "#lib/transactions/index.js";
 
   import DepositProgress from "../EvmTransactions/DepositProgress.svelte";
   import TransactionStatus from "../TransactionStatus/TransactionStatus.svelte";

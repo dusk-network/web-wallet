@@ -14,12 +14,12 @@
 import { routeForAccount } from "@dusk-network/networks";
 import { writable } from "svelte/store";
 
-import { walletDataScope } from "$lib/wallets/dataNames";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 import {
   changeRecords,
   openRecords,
   walletRecords,
-} from "$lib/wallets/walletRecords";
+} from "#lib/wallets/walletRecords.js";
 
 import { cardRoutes } from "./cardRoutes";
 
@@ -83,7 +83,7 @@ const FAILURES = {
  */
 
 /**
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  * @returns {KeptMigration[]}
  */
 function readKept(scope = walletDataScope()) {
@@ -108,7 +108,7 @@ const kept = writable(/** @type {KeptMigration[]} */ ([]));
 /** The migrations this browser sent, newest first. */
 export const keptMigrations = { subscribe: kept.subscribe };
 
-/** A wallet's migrations, by hash ($lib/wallets/walletRecords). */
+/** A wallet's migrations, by hash (#lib/wallets/walletRecords). */
 const migrations = walletRecords({
   keyOf: (/** @type {KeptMigration} */ item) => item.hash,
   name: KEY,
@@ -127,10 +127,10 @@ export function hydrateMigrations() {
 
 /**
  * Changes the migrations a wallet keeps, its own, whichever wallet is open
- * ($lib/wallets/walletRecords).
+ * (#lib/wallets/walletRecords).
  *
  * @param {(items: KeptMigration[]) => KeptMigration[]} change
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  */
 const changeKept = (change, scope) =>
   changeRecords(migrations, scope, (items) => change(items).slice(0, MAX_KEPT));
@@ -140,7 +140,7 @@ const changeKept = (change, scope) =>
  * the wallet it was sent for (`scope`, taken as it was sent).
  *
  * @param {Omit<KeptMigration, "confirmed" | "failed">} migration
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  */
 export function rememberMigration(migration, scope = walletDataScope()) {
   const hash = migration.hash.toLowerCase();
@@ -159,7 +159,7 @@ export function rememberMigration(migration, scope = walletDataScope()) {
  *
  * @param {string} hash
  * @param {{ confirmed: true } | { failed: true }} receipt
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  */
 const markMigration = (hash, receipt, scope) =>
   changeKept(
@@ -175,7 +175,7 @@ const markMigration = (hash, receipt, scope) =>
  * paid out next.
  *
  * @param {string} hash
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  */
 export const markMigrationConfirmed = (hash, scope = walletDataScope()) =>
   markMigration(hash, { confirmed: true }, scope);
@@ -184,7 +184,7 @@ export const markMigrationConfirmed = (hash, scope = walletDataScope()) =>
  * Marks a migration whose transaction reverted on its chain.
  *
  * @param {string} hash
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  */
 export const markMigrationFailed = (hash, scope = walletDataScope()) =>
   markMigration(hash, { failed: true }, scope);
@@ -287,7 +287,7 @@ export async function migrationTransfers(rows, sent, net, account) {
 const ARRIVALS_KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-transfer-arrivals`;
 
 /**
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  * @returns {Record<string, ArrivalSearch>}
  */
 function readArrivals(scope = walletDataScope()) {
@@ -307,7 +307,7 @@ const arrivals = writable(/** @type {Record<string, ArrivalSearch>} */ ({}));
 /** What's known of each transfer out's arrival. */
 export const transferArrivals = { subscribe: arrivals.subscribe };
 
-/** A wallet's arrivals, by hash ($lib/wallets/walletRecords). */
+/** A wallet's arrivals, by hash (#lib/wallets/walletRecords). */
 const arrivalRecords = walletRecords({
   name: ARRIVALS_KEY,
   read: readArrivals,
@@ -317,11 +317,11 @@ const arrivalRecords = walletRecords({
 /**
  * Keeps what's known of a transfer out's arrival, for the wallet whose
  * search found it (`scope`, taken as the search began): its own, whichever
- * wallet is open ($lib/wallets/walletRecords).
+ * wallet is open (#lib/wallets/walletRecords).
  *
  * @param {string} hash Its Dusk transaction
  * @param {ArrivalSearch} found
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  */
 export function keepArrival(hash, found, scope = walletDataScope()) {
   changeRecords(arrivalRecords, scope, (known) => ({
@@ -351,7 +351,7 @@ export function forgetRouteTransfers() {
 
 /**
  * Forgets the migrations and transfers out one wallet follows, as it's
- * removed, by the ending of its names ($lib/wallets/dataNames).
+ * removed, by the ending of its names (#lib/wallets/dataNames).
  *
  * @param {string} suffix
  */

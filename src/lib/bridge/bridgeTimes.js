@@ -6,9 +6,9 @@
 
 import { get, writable } from "svelte/store";
 
-import { networkStore } from "$lib/stores";
-import nodeNetwork from "$lib/stores/nodeNetwork";
-import { duskEvm, duskEvmNetwork } from "$lib/web3/duskEvm";
+import { networkStore } from "#lib/stores/index.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
+import { duskEvm, duskEvmNetwork } from "#lib/web3/duskEvm.js";
 
 import { createChainTimes, readDepositLag } from "./chainTimes";
 import {

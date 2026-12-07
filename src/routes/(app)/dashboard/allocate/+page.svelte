@@ -2,10 +2,10 @@
 
 <script>
   import { onDestroy, onMount } from "svelte";
-  import { AllocateContract } from "$lib/containers";
-  import { updateOperation } from "$lib/contracts";
-  import { PageCard } from "$lib/containers/Cards";
-  import { gasPriceStore } from "$lib/stores";
+  import { AllocateContract } from "#lib/containers/index.js";
+  import { updateOperation } from "#lib/contracts/index.js";
+  import { PageCard } from "#lib/containers/Cards/index.js";
+  import { gasPriceStore } from "#lib/stores/index.js";
 
   onDestroy(() => {
     updateOperation("");

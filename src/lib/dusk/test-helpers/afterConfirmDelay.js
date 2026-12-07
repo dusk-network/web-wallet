@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
 
 /**
  * Waits out the moment a button that sends, stakes or signs ignores clicks

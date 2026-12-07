@@ -21,7 +21,7 @@
   } from "@mdi/js";
 
   import { Button, Icon } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
   import {
     figureWidth,
     formatDusk,
@@ -29,21 +29,24 @@
     formatDuskPlain,
     formatFee,
     formatTotal,
-  } from "$lib/dusk/currency";
-  import { getDecimalSeparator } from "$lib/dusk/number";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { areValidGasSettings, followDefaultGas } from "$lib/contracts";
-  import { formDraft, gasToKeep, keptGas } from "$lib/navigation";
-  import { settingsStore, walletStore } from "$lib/stores";
+  } from "#lib/dusk/currency/index.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import {
+    areValidGasSettings,
+    followDefaultGas,
+  } from "#lib/contracts/index.js";
+  import { formDraft, gasToKeep, keptGas } from "#lib/navigation/index.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
   import {
     describeFailure,
     nothingWentOut,
     unconfirmedHash,
-  } from "$lib/transactions";
-  import { account, modal } from "$lib/web3/walletConnection";
-  import { notRunning } from "$lib/bridge/cardRoutes";
-  import { sendServiceTransfer } from "$lib/bridge/routeFlows";
-  import { routeTime, routeTimeText } from "$lib/bridge/routeTimes";
+  } from "#lib/transactions/index.js";
+  import { account, modal } from "#lib/web3/walletConnection.js";
+  import { notRunning } from "#lib/bridge/cardRoutes.js";
+  import { sendServiceTransfer } from "#lib/bridge/routeFlows.js";
+  import { routeTime, routeTimeText } from "#lib/bridge/routeTimes.js";
 
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";
   import BalanceValue from "../BalanceValue/BalanceValue.svelte";
@@ -59,13 +62,13 @@
   import SectionHead from "../SectionHead/SectionHead.svelte";
   import { amountProblem, readDuskInput } from "../Stake/stakeAmount";
 
-  /** @type {import("$lib/bridge/cardRoutes").CardRoute & { kind: "service" }} */
+  /** @type {import("#lib/bridge/cardRoutes.js").CardRoute & { kind: "service" }} */
   export let route;
 
-  /** @type {import("$lib/bridge/cardRoutes").CardChoice[]} */
+  /** @type {import("#lib/bridge/cardRoutes.js").CardChoice[]} */
   export let fromChoices;
 
-  /** @type {import("$lib/bridge/cardRoutes").CardChoice[]} */
+  /** @type {import("#lib/bridge/cardRoutes.js").CardChoice[]} */
   export let toChoices;
 
   /** Whether the flip has a way back to go to. */
@@ -83,9 +86,9 @@
 
   /**
    * What the public balance has to keep for what the wallet holds elsewhere,
-   * which Max leaves in it (`$lib/wallet-reserve`).
+   * which Max leaves in it (`#lib/wallet-reserve/index.js`).
    *
-   * @type {import("$lib/wallet-reserve").FeeToKeep}
+   * @type {import("#lib/wallet-reserve/index.js").FeeToKeep}
    */
   export let keepForLater = { lux: 0n, why: "" };
 

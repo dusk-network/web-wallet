@@ -11,7 +11,7 @@ import {
 /**
  * The icon of each kind of row: what it did, never who it was with.
  *
- * @type {Record<import("$lib/activity/present").ActivityIcon, string>}
+ * @type {Record<import("#lib/activity/present.js").ActivityIcon, string>}
  */
 export const ACTIVITY_ICONS = {
   bridge: mdiSwapHorizontal,

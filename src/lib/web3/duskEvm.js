@@ -12,7 +12,7 @@
 
 import { get } from "svelte/store";
 
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 /** @param {unknown} value */
 const setting = (value) => {

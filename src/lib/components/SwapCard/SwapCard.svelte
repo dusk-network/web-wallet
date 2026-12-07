@@ -5,7 +5,7 @@
 
   import { resolve } from "$app/paths";
   import { Icon } from "@duskit/components";
-  import { routePath } from "$lib/navigation/addBasePath";
+  import { routePath } from "#lib/navigation/addBasePath.js";
 
   /**
    * The card the Bridge and Migrate pages move DUSK with: From and To

@@ -9,8 +9,8 @@ import { STATUS_MAX_AGE_MS, bridgeStatus } from "@dusk-network/app-core/bridge";
 import { durationWords } from "@dusk-network/networks/format";
 import { writable } from "svelte/store";
 
-import { formatDusk } from "$lib/dusk/currency";
-import { nodeBaseUrl } from "$lib/url";
+import { formatDusk } from "#lib/dusk/currency/index.js";
+import { nodeBaseUrl } from "#lib/url/index.js";
 
 import { bridgeNetwork } from "./bridgeCalls";
 

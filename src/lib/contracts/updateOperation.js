@@ -1,4 +1,4 @@
-import { operationsStore } from "$lib/stores";
+import { operationsStore } from "#lib/stores/index.js";
 
 /** @param {string} id */
 function updateOperation(id) {

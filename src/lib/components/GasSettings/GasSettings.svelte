@@ -1,15 +1,15 @@
 <script>
   import { GAS_PRICE_BUSY } from "@dusk-network/app-core/gas";
   import { Button } from "@duskit/components";
-  import { GasControls, GasFee } from "$lib/components";
+  import { GasControls, GasFee } from "#lib/components/index.js";
   import {
     areValidGasSettings,
     highFeeText,
     networkPriceOf,
-  } from "$lib/contracts";
-  import { formatDuskExact } from "$lib/dusk/currency";
-  import { section } from "$lib/dusk/motion";
-  import { gasPriceStore, settingsStore } from "$lib/stores";
+  } from "#lib/contracts/index.js";
+  import { formatDuskExact } from "#lib/dusk/currency/index.js";
+  import { section } from "#lib/dusk/motion/index.js";
+  import { gasPriceStore, settingsStore } from "#lib/stores/index.js";
   import { onMount } from "svelte";
 
   /** @type {bigint} */

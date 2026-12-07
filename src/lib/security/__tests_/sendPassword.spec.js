@@ -13,18 +13,18 @@ import { get } from "svelte/store";
 import { Gas, Network, ProfileGenerator } from "@dusk/w3sper";
 import { networks } from "@dusk-network/networks";
 
-import { TransactionResult } from "$lib/components";
-import { SendPasswordDialog } from "$lib/containers/Wallets";
+import { TransactionResult } from "#lib/components/index.js";
+import { SendPasswordDialog } from "#lib/containers/Wallets/index.js";
 import {
   InvalidPasswordError,
   SendPasswordDeclinedError,
   WalletChangedError,
-} from "$lib/errors";
-import { walletStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import { generateMnemonic, getSeedFromMnemonic } from "$lib/wallet";
-import vault from "$lib/vault";
+} from "#lib/errors/index.js";
+import { walletStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import { generateMnemonic, getSeedFromMnemonic } from "#lib/wallet/index.js";
+import vault from "#lib/vault/index.js";
 
 import {
   cancelSendPassword,
@@ -423,7 +423,7 @@ describe("the password on big sends", () => {
   });
 
   it("isn't fooled by another tab's copy of the settings, which it doesn't live in", async () => {
-    const { settingsStore } = await import("$lib/stores");
+    const { settingsStore } = await import("#lib/stores/index.js");
 
     setSendPasswordLimit(DUSK);
     settingsStore.update((store) => ({ ...store, darkMode: !store.darkMode }));

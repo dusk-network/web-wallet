@@ -154,7 +154,7 @@ async function valueNotes() {
  * The profile's notes in the wallet cache: the unshield's outputs and the
  * shield's note.
  *
- * @param {typeof import("$lib/wallet-cache").default} walletCache
+ * @param {typeof import("#lib/wallet-cache/index.js").default} walletCache
  */
 function cacheNotes(walletCache) {
   vi.spyOn(walletCache, "getUnspentNotes").mockResolvedValue(
@@ -178,10 +178,10 @@ async function anotherTab() {
 
   const tab = await import("../shieldedHistory");
 
-  (await import("$lib/stores/nodeNetwork")).setNodeNetwork(
+  (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(
     (await import("@dusk-network/networks")).networks.testnet,
   );
-  cacheNotes((await import("$lib/wallet-cache")).default);
+  cacheNotes((await import("#lib/wallet-cache/index.js")).default);
 
   const { Bookkeeper } = await import("@dusk/w3sper");
 
@@ -226,7 +226,7 @@ beforeEach(async () => {
   await store.activityDatabase.delete({ disableAutoOpen: false });
   shieldedHistory = await import("../shieldedHistory");
   // On a testnet node: the recordings' network.
-  (await import("$lib/stores/nodeNetwork")).setNodeNetwork(
+  (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(
     (await import("@dusk-network/networks")).networks.testnet,
   );
 
@@ -247,7 +247,7 @@ beforeEach(async () => {
   );
 
   // The modules the history uses, as it imports them.
-  const { default: walletCache } = await import("$lib/wallet-cache");
+  const { default: walletCache } = await import("#lib/wallet-cache/index.js");
   const { Bookkeeper } = await import("@dusk/w3sper");
 
   cacheNotes(walletCache);

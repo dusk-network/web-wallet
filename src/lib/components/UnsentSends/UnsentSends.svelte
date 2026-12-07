@@ -4,17 +4,21 @@
   import { formatTime } from "@dusk-network/networks/format";
   import { mdiCheck } from "@mdi/js";
 
-  import { isHistoryEnabled } from "$lib/activity";
-  import { SENT_AFTER_DONT_SEND } from "$lib/activity/present";
+  import { isHistoryEnabled } from "#lib/activity/index.js";
+  import { SENT_AFTER_DONT_SEND } from "#lib/activity/present.js";
   import { Button } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
   import {
     CHECK_BALANCE_FIRST,
     dropUnsent,
     unsentSends,
     waitingText,
-  } from "$lib/transactions";
+  } from "#lib/transactions/index.js";
   import {
     dontSendHandedOver,
     followHandedOver,
@@ -23,17 +27,17 @@
     lookAgainNow,
     sendHandedOverAgain,
     sentAgainRefusals,
-  } from "$lib/transactions/handedOverSends";
-  import reviewUnsent from "$lib/transactions/reviewUnsent";
+  } from "#lib/transactions/handedOverSends.js";
+  import reviewUnsent from "#lib/transactions/reviewUnsent.js";
   import {
     followSentMeanwhile,
     meanwhileKey,
     sayMeanwhile,
     sentMeanwhileChecking,
     sentMeanwhileTold,
-  } from "$lib/transactions/sentMeanwhile";
-  import { walletAccountNames } from "$lib/wallets";
-  import accountNamer from "$lib/wallets/accountNamer";
+  } from "#lib/transactions/sentMeanwhile.js";
+  import { walletAccountNames } from "#lib/wallets/index.js";
+  import accountNamer from "#lib/wallets/accountNamer.js";
 
   import AppAnchorButton from "../AppAnchorButton/AppAnchorButton.svelte";
   import Banner from "../Banner/Banner.svelte";
@@ -62,7 +66,7 @@
    * nonce still free, again as it is: its very bytes. One whose bytes
    * weren't kept goes to Send's review instead, as one that never went out.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    */
   function sendAgainNow(send) {
     if (send.handedOver?.tx) {
@@ -76,7 +80,7 @@
    * Doesn't send a send handed over, whose transaction the node doesn't
    * have, and says so: it may still arrive, and it's said then.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    */
   async function dontSendNow(send) {
     if (await dontSendHandedOver(send)) {
@@ -93,7 +97,7 @@
   /**
    * What it sends, and from which profile where that isn't the one shown.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    * @param {boolean} hidden
    */
   function whatOf(send, hidden) {
@@ -115,7 +119,7 @@
    * the account's nonce, as last read for the profile shown, moved on since
    * it was sent.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    * @param {bigint} nonce The nonce of the profile shown, as last read
    */
   const isSentElsewhere = (send, nonce) =>
@@ -130,9 +134,9 @@
    * the profile shown as last read, where it's that profile's. Null where
    * that can't be said.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    * @param {bigint} nonce The nonce of the profile shown, as last read
-   * @returns {import("$lib/transactions/sentMeanwhile").Meanwhile | null}
+   * @returns {import("#lib/transactions/sentMeanwhile.js").Meanwhile | null}
    */
   const meanwhileOf = (send, nonce) =>
     send.seen !== undefined &&

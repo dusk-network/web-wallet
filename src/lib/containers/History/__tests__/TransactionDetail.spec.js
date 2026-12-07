@@ -13,22 +13,22 @@ import {
   forgetDepositActivity,
   rememberDepositTransaction,
   updateDepositTransaction,
-} from "$lib/bridge/depositActivityStorage";
-import { settingsStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+} from "#lib/bridge/depositActivityStorage.js";
+import { settingsStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 import { networks, routes } from "@dusk-network/networks";
 
 import {
   rowOf,
   rowsOf,
   withBridge,
-} from "$lib/activity/__tests__/fixtures/rows";
-import { nameFacts } from "$lib/activity/activityHistory";
+} from "#lib/activity/__tests__/fixtures/rows.js";
+import { nameFacts } from "#lib/activity/activityHistory.js";
 import {
   NOT_CONFIRMED_YET,
   describeRow,
   fullDateTime,
-} from "$lib/activity/present";
+} from "#lib/activity/present.js";
 
 import TransactionDetail from "../TransactionDetail.svelte";
 
@@ -38,7 +38,7 @@ const { OWN } = vi.hoisted(() => ({
 }));
 const walletNames = new Map([[OWN, "Wallet 2 · Profile 1"]]);
 
-vi.mock("$lib/wallets/accountNames", async () => {
+vi.mock("#lib/wallets/accountNames.js", async () => {
   const { readable } = await import("svelte/store");
 
   return {
@@ -105,7 +105,7 @@ const row = (fields, input) =>
 
 /**
  * @param {ActivityRow} shown
- * @param {Partial<import("$lib/activity/present").PresentContext>} [extra]
+ * @param {Partial<import("#lib/activity/present.js").PresentContext>} [extra]
  */
 const show = (shown, extra = {}, props = {}) =>
   render(TransactionDetail, {

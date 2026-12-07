@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, within } from "@testing-library/svelte";
 import { tick } from "svelte";
 
-import { onAPhone } from "$lib/test-helpers";
+import { onAPhone } from "#lib/test-helpers/index.js";
 
 import { MnemonicInput } from "..";
 

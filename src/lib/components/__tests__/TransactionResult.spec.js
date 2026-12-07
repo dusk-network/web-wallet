@@ -2,16 +2,19 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import { createCurrencyFormatter } from "$lib/dusk/currency";
-import { SendPasswordDeclinedError, WalletChangedError } from "$lib/errors";
-import { walletStore } from "$lib/stores";
+import { createCurrencyFormatter } from "#lib/dusk/currency/index.js";
+import {
+  SendPasswordDeclinedError,
+  WalletChangedError,
+} from "#lib/errors/index.js";
+import { walletStore } from "#lib/stores/index.js";
 import {
   SendCancelledError,
   SendTakenToReviewError,
   outcomeUnknown,
   sendGate,
-} from "$lib/transactions";
-import { setNetworkReach } from "$lib/stores/networkReach";
+} from "#lib/transactions/index.js";
+import { setNetworkReach } from "#lib/stores/networkReach.js";
 
 import { TransactionResult } from "..";
 
@@ -20,12 +23,12 @@ const { followTransaction, refreshHistory } = vi.hoisted(() => ({
   refreshHistory: vi.fn(),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   ...(await importOriginal()),
   followTransaction,
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => ({
+vi.mock("#lib/activity/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   currentActivity: () => ({ refresh: refreshHistory }),
 }));

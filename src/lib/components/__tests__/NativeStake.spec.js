@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { tick } from "svelte";
 
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
 
-import { settingsStore } from "$lib/stores";
-import { outcomeUnknown } from "$lib/transactions";
+import { settingsStore } from "#lib/stores/index.js";
+import { outcomeUnknown } from "#lib/transactions/index.js";
 
 import { NativeStake } from "..";
 import {
@@ -20,7 +20,7 @@ const { followTransaction } = vi.hoisted(() => ({
   followTransaction: vi.fn(() => new Promise(() => {})),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   ...(await importOriginal()),
   followTransaction,
 }));

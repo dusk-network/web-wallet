@@ -6,24 +6,38 @@
     mdiContentCopy,
     mdiMagnify,
   } from "@mdi/js";
-  import { MemoText } from "$lib/components";
+  import { MemoText } from "#lib/components/index.js";
   import { Icon } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { announce } from "$lib/dusk/announce";
-  import { COPIED_FOR } from "$lib/dusk/motion";
-  import { keptActivity } from "$lib/activity";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import { announce } from "#lib/dusk/announce.js";
+  import { COPIED_FOR } from "#lib/dusk/motion/index.js";
+  import { keptActivity } from "#lib/activity/index.js";
   import { fetchTxDetails } from "@dusk-network/app-core/history";
-  import { archiveAt } from "$lib/activity/activityHistory";
-  import { shortAddress } from "$lib/activity/present";
-  import { getVerifiedName, resolveDuskName } from "$lib/dusk-domains";
-  import { goto } from "$lib/navigation";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import { openProfileNames, profileNameAt } from "$lib/wallets";
-  import walletAccountNames, { profilesHere } from "$lib/wallets/accountNames";
-  import { duskExplorerBlock, duskExplorerTx, nodeBaseUrl } from "$lib/url";
+  import { archiveAt } from "#lib/activity/activityHistory.js";
+  import { shortAddress } from "#lib/activity/present.js";
+  import { getVerifiedName, resolveDuskName } from "#lib/dusk-domains/index.js";
+  import { goto } from "#lib/navigation/index.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import { openProfileNames, profileNameAt } from "#lib/wallets/index.js";
+  import walletAccountNames, {
+    profilesHere,
+  } from "#lib/wallets/accountNames.js";
+  import {
+    duskExplorerBlock,
+    duskExplorerTx,
+    nodeBaseUrl,
+  } from "#lib/url/index.js";
 
-  import { alikeContacts, contactNamesOf, contactsStore } from "$lib/contacts";
+  import {
+    alikeContacts,
+    contactNamesOf,
+    contactsStore,
+  } from "#lib/contacts/index.js";
   import {
     isAmountQuery,
     lookupKind,

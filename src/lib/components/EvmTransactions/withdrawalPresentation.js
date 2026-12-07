@@ -7,11 +7,11 @@ import {
 import { durationWords, formatTime } from "@dusk-network/networks/format";
 import { get } from "svelte/store";
 
-import { claimDay } from "$lib/bridge/claimDate";
-import { withdrawalStageDefaultMessage } from "$lib/bridge/withdrawalLifecycle";
-import { formatDusk } from "$lib/dusk/currency";
-import { shortenAddress } from "$lib/dusk/string";
-import { settingsStore } from "$lib/stores";
+import { claimDay } from "#lib/bridge/claimDate.js";
+import { withdrawalStageDefaultMessage } from "#lib/bridge/withdrawalLifecycle.js";
+import { formatDusk } from "#lib/dusk/currency/index.js";
+import { shortenAddress } from "#lib/dusk/string/index.js";
+import { settingsStore } from "#lib/stores/index.js";
 
 /**
  * An address or a hash shortened, as everywhere in the wallet.

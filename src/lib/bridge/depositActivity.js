@@ -2,13 +2,13 @@ import { observeDepositStatus } from "@dusk/evm-sdk";
 import { get } from "svelte/store";
 import { createPublicClient, http } from "viem";
 
-import { activityState, currentActivity } from "$lib/activity";
-import { archiveAt } from "$lib/activity/activityHistory";
-import { bridgeNetwork } from "$lib/bridge/bridgeCalls";
-import { bridgeFacts } from "$lib/bridge/bridgeReads";
-import { networkStore } from "$lib/stores";
-import { nodeBaseUrl } from "$lib/url";
-import { duskEvm, duskEvmAdapterUrl } from "$lib/web3/duskEvm";
+import { activityState, currentActivity } from "#lib/activity/index.js";
+import { archiveAt } from "#lib/activity/activityHistory.js";
+import { bridgeNetwork } from "#lib/bridge/bridgeCalls.js";
+import { bridgeFacts } from "#lib/bridge/bridgeReads.js";
+import { networkStore } from "#lib/stores/index.js";
+import { nodeBaseUrl } from "#lib/url/index.js";
+import { duskEvm, duskEvmAdapterUrl } from "#lib/web3/duskEvm.js";
 import {
   depositActivityStore,
   getRememberedDepositActivity,
@@ -17,21 +17,21 @@ import {
   rememberDepositTransaction,
   rememberedDeposits,
   updateDepositTransaction,
-} from "$lib/bridge/depositActivityStorage";
-import { isDepositTerminal } from "$lib/bridge/depositLifecycle";
+} from "#lib/bridge/depositActivityStorage.js";
+import { isDepositTerminal } from "#lib/bridge/depositLifecycle.js";
 import {
   normalizedDuskTxHash,
   normalizedTxHash,
-} from "$lib/bridge/withdrawalActivityValues";
-import { errorMessage } from "$lib/dusk/error";
-import { walletDataScope } from "$lib/wallets/dataNames";
+} from "#lib/bridge/withdrawalActivityValues.js";
+import { errorMessage } from "#lib/dusk/error/index.js";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 
 /**
  * Each deposit is followed for the wallet that keeps it, open as the
  * following begins (`scope`): what a read finds is kept for that wallet,
  * and the following ends once another wallet opened.
  *
- * @typedef {import("$lib/wallets/dataNames").WalletDataScope} WalletDataScope
+ * @typedef {import("#lib/wallets/dataNames.js").WalletDataScope} WalletDataScope
  */
 
 const ACTIVE_POLL_INTERVAL_MS = 5_000;

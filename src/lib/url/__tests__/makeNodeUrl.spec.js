@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { networks } from "@dusk-network/networks";
 
-import { activityNetworkKey } from "$lib/activity/activityHistory";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { activityNetworkKey } from "#lib/activity/activityHistory.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { makeNodeUrl, nodeBaseUrl } from "..";
 

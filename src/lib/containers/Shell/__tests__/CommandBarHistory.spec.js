@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { networks } from "@dusk-network/networks";
 
-import { shortAddress } from "$lib/activity/present";
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { shortAddress } from "#lib/activity/present.js";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import CommandBar from "../CommandBar.svelte";
 
@@ -21,8 +21,8 @@ const ids = vi.hoisted(() => ({
     "oUgxBUWEPyFAekXW9T2UdJBcMF7xAuBfstrCX8ATXFk7MusqddFGoq2LN9euCbwVuXpSM5rGLKNUb6NVPFUVM5g4pA6CnXjNfNVBiy91NcH9eBVcdcG1eYUaKWQSYQ9t2um",
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { readable } = await import("svelte/store");
 
@@ -37,9 +37,9 @@ vi.mock("$lib/stores", async (importOriginal) => {
 });
 
 // The history kept has a deposit to DuskEVM.
-vi.mock("$lib/activity", async (importOriginal) => {
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
   const { readable } = await import("svelte/store");
-  const { rowOf } = await import("$lib/activity/__tests__/fixtures/rows");
+  const { rowOf } = await import("#lib/activity/__tests__/fixtures/rows.js");
   const rows = [
     rowOf({
       amount: "100000000",

@@ -8,7 +8,7 @@
  * broadcast one, it's kept as handed over, with its transaction's hash,
  * nonce and signed bytes, and only then broadcast: from then on it may have
  * gone out, and only the chain and the node say whether it did
- * ($lib/transactions/handedOverSends). One whose answer got lost stays kept
+ * (#lib/transactions/handedOverSends). One whose answer got lost stays kept
  * so. It's said as not sent yet while the node doesn't have it and its
  * nonce is still free, to send again as it is, and as not sent once another
  * transaction took its nonce. One the person chose not to send then stays
@@ -26,14 +26,14 @@
  * A send still being sent in another tab isn't said: that tab holds a lock
  * named after it (Web Locks) while it sends it, and writes it only once it
  * holds it. The lock goes with the tab. Each wallet's are kept under its own
- * name ($lib/wallets/dataNames).
+ * name (#lib/wallets/dataNames).
  */
 
 import { Dexie } from "dexie";
 import { derived, get, writable } from "svelte/store";
 
-import validateMnemonic from "$lib/wallet/validateMnemonic";
-import { walletDataScope } from "$lib/wallets/dataNames";
+import validateMnemonic from "#lib/wallet/validateMnemonic.js";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 
 /**
  * Each wallet's name for them, which this browser's storage kept them under
@@ -129,7 +129,7 @@ const isUnsent = (kept) =>
  * incarnation, which a wallet made again since doesn't share.
  *
  * @param {UnsentSend} send
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  */
 const rowOf = (send, scope) => ({
   ...send,
@@ -155,7 +155,7 @@ function sendOf(row) {
  * A wallet's sends as they're kept, the oldest first: what's kept wrong is
  * left out.
  *
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @returns {Promise<UnsentSend[]>}
  */
 async function readKept(scope) {
@@ -177,7 +177,7 @@ async function readKept(scope) {
  * wallet as it was before keeps them still: sends that never went out, as
  * none was handed over then. None where it can't be read.
  *
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @returns {UnsentSend[]}
  */
 function readBefore(scope) {
@@ -200,7 +200,7 @@ function readBefore(scope) {
  * kept here from now on, and gone from there, the others there left as they
  * are. Never while its lock is held. True once it's taken over.
  *
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @param {string} id
  * @returns {Promise<boolean>}
  */
@@ -257,7 +257,7 @@ const unwritten = new Map();
  * Keeps a send for a wallet, as this tab's until storage takes it: rejects
  * where storage refuses it.
  *
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @param {UnsentSend} send
  */
 function putKept(scope, send) {
@@ -281,7 +281,7 @@ function putKept(scope, send) {
  * Forgets a send, as this tab's until storage takes it: rejects where
  * storage refuses it.
  *
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @param {string} id
  */
 function deleteKept(scope, id) {
@@ -305,7 +305,7 @@ function deleteKept(scope, id) {
  * Changes the open wallet's as shown, where the wallet they're of is still
  * the one shown.
  *
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @param {(list: UnsentSend[]) => UnsentSend[]} change
  */
 function show(scope, change) {
@@ -329,7 +329,7 @@ const withSend = (list, send) =>
  * Reads the open wallet's again, as they're kept: shown, where it's still
  * the one shown.
  *
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @returns {Promise<UnsentSend[] | null>} Them, or null where they can't be
  *   read
  */

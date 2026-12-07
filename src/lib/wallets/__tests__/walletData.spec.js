@@ -8,28 +8,28 @@ import {
   listLocalTransactions,
   putLocalTransaction,
   putShieldedHistoryRecord,
-} from "$lib/activity/activityStore";
+} from "#lib/activity/activityStore.js";
 import {
   addExportAddress,
   exportAddresses,
-} from "$lib/activity/exportAddresses";
-import { rememberDepositTransaction } from "$lib/bridge/depositActivityStorage";
+} from "#lib/activity/exportAddresses.js";
+import { rememberDepositTransaction } from "#lib/bridge/depositActivityStorage.js";
 import {
   keptMigrations,
   rememberMigration,
-} from "$lib/bridge/migrationActivity";
+} from "#lib/bridge/migrationActivity.js";
 import {
   closeContacts,
   contactsWritten,
   listContacts,
   openContacts,
   saveContact,
-} from "$lib/contacts";
+} from "#lib/contacts/index.js";
 import {
   getVerifiedName,
   keepVerifiedName,
-} from "$lib/dusk-domains/verifiedNames";
-import { walletCacheFor } from "$lib/wallet-cache";
+} from "#lib/dusk-domains/verifiedNames.js";
+import { walletCacheFor } from "#lib/wallet-cache/index.js";
 
 import { startIncarnation, walletDataName } from "../dataNames";
 import { setLegacyWallet, startDirectory } from "../directory";

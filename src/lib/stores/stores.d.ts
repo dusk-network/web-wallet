@@ -274,7 +274,7 @@ type WalletStoreServices = {
   ) => Promise<TransactionInfo>;
 
   /** The current profile's history, started on first use; none while it is turned off. */
-  startHistory: () => import("$lib/activity").ActivitySession | null;
+  startHistory: () => import("#lib/activity/index.js").ActivitySession | null;
 
   switchWallet: (
     key: string,
@@ -298,7 +298,7 @@ type WalletStoreServices = {
     memo: string,
     gas: Gas,
     options?: {
-      gate?: import("$lib/transactions/sendGate").SendGate;
+      gate?: import("#lib/transactions/sendGate.js").SendGate;
       toName?: string;
     },
   ) => Promise<TransactionInfo>;

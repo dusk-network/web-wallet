@@ -13,32 +13,41 @@
     activityState,
     isHistoryEnabled,
     wholeActivity,
-  } from "$lib/activity";
+  } from "#lib/activity/index.js";
   import { resolve } from "$app/paths";
-  import { timeLabel } from "$lib/activity/present";
-  import { contractDescriptors } from "$lib/contracts";
-  import { Banner, MemoText, SectionHead, UnsentSends } from "$lib/components";
+  import { timeLabel } from "#lib/activity/present.js";
+  import { contractDescriptors } from "#lib/contracts/index.js";
+  import {
+    Banner,
+    MemoText,
+    SectionHead,
+    UnsentSends,
+  } from "#lib/components/index.js";
   import { Button } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
   import {
     ActivityPanel,
     ExplainerCards,
     HomeActions,
     HomeBalance,
-  } from "$lib/containers/Home";
-  import { cardRoutes, migrationRoutes } from "$lib/bridge/cardRoutes";
-  import { sozuContractsFor, sozuStore } from "$lib/sozu";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
-  import networkReach from "$lib/stores/networkReach";
-  import { waitingSends, waitingText } from "$lib/transactions";
-  import reviewUnsent from "$lib/transactions/reviewUnsent";
+  } from "#lib/containers/Home/index.js";
+  import { cardRoutes, migrationRoutes } from "#lib/bridge/cardRoutes.js";
+  import { sozuContractsFor, sozuStore } from "#lib/sozu/index.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
+  import networkReach from "#lib/stores/networkReach.js";
+  import { waitingSends, waitingText } from "#lib/transactions/index.js";
+  import reviewUnsent from "#lib/transactions/reviewUnsent.js";
   import {
     meanwhileKey,
     sayMeanwhile,
     sentMeanwhileChecking,
     sentMeanwhileTold,
-  } from "$lib/transactions/sentMeanwhile";
-  import accountNamer from "$lib/wallets/accountNamer";
+  } from "#lib/transactions/sentMeanwhile.js";
+  import accountNamer from "#lib/wallets/accountNamer.js";
 
   /** @type {import("./$types").PageData} */
   export let data;
@@ -172,7 +181,7 @@
    * What a waiting send sends, its amount as balances are shown now, not as
    * they were when it was sent.
    *
-   * @param {import("$lib/transactions/waitingSends").WaitingSend} send
+   * @param {import("#lib/transactions/waitingSends.js").WaitingSend} send
    * @param {boolean} hidden Whether balances are hidden
    */
   const waitingWhat = (send, hidden) =>
@@ -182,7 +191,7 @@
    * Calls off a send that hasn't gone out, and says so, plainly: one that
    * went out meanwhile is no longer listed, as it's on its way.
    *
-   * @param {import("$lib/transactions/waitingSends").WaitingSend} send
+   * @param {import("#lib/transactions/waitingSends.js").WaitingSend} send
    */
   function cancelSend(send) {
     if (send.cancel(undefined)) {
@@ -199,7 +208,7 @@
    * while it waited, to Send's review, to send it from there: it's called
    * off here, and kept as not sent until it's sent there.
    *
-   * @param {import("$lib/transactions/waitingSends").WaitingSend} send
+   * @param {import("#lib/transactions/waitingSends.js").WaitingSend} send
    */
   function sendTooFromReview(send) {
     const kept = send.review();

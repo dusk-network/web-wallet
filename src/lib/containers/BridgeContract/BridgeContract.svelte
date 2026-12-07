@@ -3,17 +3,17 @@
 <script>
   import { onDestroy } from "svelte";
   import { getBalance, watchBlocks } from "@wagmi/core";
-  import { askToSwitch } from "$lib/bridge/chainSwitch";
-  import { account, duskEvm, wagmiConfig } from "$lib/web3/walletConnection";
-  import { Bridge } from "$lib/components";
+  import { askToSwitch } from "#lib/bridge/chainSwitch.js";
+  import { account, duskEvm, wagmiConfig } from "#lib/web3/walletConnection.js";
+  import { Bridge } from "#lib/components/index.js";
   import {
     gasPriceStore,
     gasStore,
     settingsStore,
     walletStore,
-  } from "$lib/stores";
-  import { getGasLimits, getGasSettings } from "$lib/contracts";
-  import { feeToKeep } from "$lib/wallet-reserve";
+  } from "#lib/stores/index.js";
+  import { getGasLimits, getGasSettings } from "#lib/contracts/index.js";
+  import { feeToKeep } from "#lib/wallet-reserve/index.js";
 
   /** The route a link names (`?route=bsc-to-dusk`), or none. */
   /** @type {string | null} */

@@ -6,7 +6,7 @@
 
 import { sozuGrowth } from "@dusk-network/app-core/sozu";
 
-import { archiveAt } from "$lib/activity/activityHistory";
+import { archiveAt } from "#lib/activity/activityHistory.js";
 
 /** What's read, kept by app-core for an hour, as text. */
 const cache = new Map();

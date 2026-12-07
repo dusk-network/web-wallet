@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import networkReach from "$lib/stores/networkReach";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import networkReach from "#lib/stores/networkReach.js";
 
 import NetworkPill from "../NetworkPill.svelte";
 
@@ -16,8 +16,8 @@ const askNode = vi.hoisted(() =>
   ),
 );
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { readable } = await import("svelte/store");
 

@@ -1,8 +1,8 @@
 <script>
   import { Button } from "@duskit/components";
-  import { AppAnchorButton } from "$lib/components";
-  import { WarningCard } from "$lib/containers/Cards";
-  import vault from "$lib/vault";
+  import { AppAnchorButton } from "#lib/components/index.js";
+  import { WarningCard } from "#lib/containers/Cards/index.js";
+  import vault from "#lib/vault/index.js";
 
   /** @type {boolean} */
   export let notice = false;

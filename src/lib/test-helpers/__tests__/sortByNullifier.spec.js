@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { cacheSpentNotes } from "$lib/mock-data";
+import { cacheSpentNotes } from "#lib/mock-data/index.js";
 
 import { sortByNullifier } from "..";
 

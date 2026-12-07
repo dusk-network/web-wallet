@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 import { Bookkeeper } from "@dusk/w3sper";
 
-import { networkStore } from "$lib/stores";
+import { networkStore } from "#lib/stores/index.js";
 
 /**
  * The node's answers a wallet that opens asks for, so that wallets can be

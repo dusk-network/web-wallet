@@ -18,14 +18,14 @@ import { get } from "svelte/store";
 import { goto } from "$app/navigation";
 
 import { formatTime } from "@dusk-network/networks/format";
-import { shortenAddress } from "$lib/dusk/string";
-import { toastList, toastTimer } from "$lib/dusk/components/Toast/store";
+import { shortenAddress } from "#lib/dusk/string/index.js";
+import { toastList, toastTimer } from "#lib/dusk/components/Toast/store.js";
 
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
 
-import { settingsStore, walletStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { hydrateRequests, requestsStore } from "$lib/payment-requests";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { hydrateRequests, requestsStore } from "#lib/payment-requests/index.js";
 import { parsePaymentLink } from "@dusk-network/app-core/payment-links";
 import { networks } from "@dusk-network/networks";
 
@@ -53,7 +53,7 @@ const history = vi.hoisted(() => ({
   state: null,
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => {
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
   const { derived, writable } = await import("svelte/store");
 
   history.flags = writable({ failed: false, reading: false });
@@ -116,7 +116,7 @@ vi.mock("qrcode", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/dusk-domains", () => ({ getPrimaryName }));
+vi.mock("#lib/dusk-domains/index.js", () => ({ getPrimaryName }));
 
 vi.mock("$app/navigation", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
@@ -133,7 +133,7 @@ vi.mock("@duskit/string", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/stores", async (importOriginal) => {
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
   /** @type {WalletStore} */
   const original = await importOriginal();
 
@@ -219,9 +219,9 @@ describe("Receive", () => {
   });
 
   afterAll(() => {
-    vi.doUnmock("$lib/dusk-domains");
+    vi.doUnmock("#lib/dusk-domains/index.js");
     vi.doUnmock("@duskit/string");
-    vi.doUnmock("$lib/stores");
+    vi.doUnmock("#lib/stores/index.js");
     vi.useRealTimers();
   });
 
@@ -1272,7 +1272,8 @@ describe("Receive", () => {
 
     it("should say it's checking, not that nothing came in, while a payment to it from another profile here is looked for, two minutes at most", async () => {
       const at = Date.now() - 1000;
-      const { awaitArrival, forgetArrivals } = await import("$lib/activity");
+      const { awaitArrival, forgetArrivals } =
+        await import("#lib/activity/index.js");
       /** What its card says of what came in. */
       const said = () =>
         screen.getByRole("listitem").querySelector(".requests__line")

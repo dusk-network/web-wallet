@@ -6,25 +6,25 @@
     keepProfile,
     logout,
     startInactivityTimer,
-  } from "$lib/navigation";
-  import { followArrivals } from "$lib/bridge/arrivalFollowing";
-  import { followRouteHistory } from "$lib/bridge/routeHistory";
-  import { Shell } from "$lib/containers/Shell";
-  import { SendPasswordDialog } from "$lib/containers/Wallets";
+  } from "#lib/navigation/index.js";
+  import { followArrivals } from "#lib/bridge/arrivalFollowing.js";
+  import { followRouteHistory } from "#lib/bridge/routeHistory.js";
+  import { Shell } from "#lib/containers/Shell/index.js";
+  import { SendPasswordDialog } from "#lib/containers/Wallets/index.js";
   import {
     cancelSendPassword,
     sendPasswordAsk,
-  } from "$lib/security/sendPassword";
+  } from "#lib/security/sendPassword.js";
   import {
     gasPriceStore,
     networkStore,
     settingsStore,
     walletStore,
-  } from "$lib/stores";
-  import { unsentSends } from "$lib/transactions";
-  import { followHandedOver } from "$lib/transactions/handedOverSends";
-  import vault from "$lib/vault";
-  import { followOtherTabs, noteOpenWallet } from "$lib/wallets";
+  } from "#lib/stores/index.js";
+  import { unsentSends } from "#lib/transactions/index.js";
+  import { followHandedOver } from "#lib/transactions/handedOverSends.js";
+  import vault from "#lib/vault/index.js";
+  import { followOtherTabs, noteOpenWallet } from "#lib/wallets/index.js";
 
   // A wallet with a password locks after the time set in Settings, or not at
   // all. One without a password always locks after fifteen minutes: opening

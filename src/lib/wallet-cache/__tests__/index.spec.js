@@ -7,14 +7,14 @@ import {
   cacheStakeInfo,
   cacheSyncInfo,
   cacheUnspentNotes,
-} from "$lib/mock-data";
+} from "#lib/mock-data/index.js";
 import {
   fillCacheDatabase,
   getCacheDatabase,
   sortByNullifier,
   sortNullifiers,
-} from "$lib/test-helpers";
-import notesArrayToMap from "$lib/wallet/notesArrayToMap";
+} from "#lib/test-helpers/index.js";
+import notesArrayToMap from "#lib/wallet/notesArrayToMap.js";
 
 import walletCache from "..";
 

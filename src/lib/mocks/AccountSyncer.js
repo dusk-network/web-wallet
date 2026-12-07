@@ -1,7 +1,7 @@
 // we are importing the file directly to avoid importing our own mock
-import { AccountSyncer } from "$lib/../../node_modules/@dusk/w3sper/src/network/syncer/account";
+import { AccountSyncer } from "../../../node_modules/@dusk/w3sper/src/network/syncer/account.js";
 
-import { stakeInfo } from "$lib/mock-data";
+import { stakeInfo } from "#lib/mock-data/index.js";
 
 class AccountSyncerMock extends AccountSyncer {
   /**

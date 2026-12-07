@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { get } from "svelte/store";
 
-import { InvalidPasswordError, PasskeyGoneError } from "$lib/errors";
+import { InvalidPasswordError, PasskeyGoneError } from "#lib/errors/index.js";
 import {
   sendPasswordAsk,
   sendPasswordFor,
   setSendPasswordLimit,
-} from "$lib/security/sendPassword";
-import { walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
+} from "#lib/security/sendPassword.js";
+import { walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
 import {
   fakeAuthenticator,
   removeFakeAuthenticator,
-} from "$lib/test-helpers/fakeAuthenticator";
-import vault from "$lib/vault";
+} from "#lib/test-helpers/fakeAuthenticator.js";
+import vault from "#lib/vault/index.js";
 
 import {
   addWallet,
@@ -25,9 +25,10 @@ import {
   unlockWithPasskey,
 } from "..";
 
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 const PASSWORD = "the password";

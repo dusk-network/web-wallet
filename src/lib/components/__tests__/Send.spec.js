@@ -1,4 +1,4 @@
-import { settingsStore } from "$lib/stores";
+import { settingsStore } from "#lib/stores/index.js";
 import {
   afterAll,
   afterEach,
@@ -16,12 +16,12 @@ import {
   duskToLux,
   formatDuskExact,
   formatDuskPlain,
-} from "$lib/dusk/currency";
-import { paidInSentence, timeLabel } from "$lib/activity/present";
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
-import { shortenAddress } from "$lib/dusk/string";
+} from "#lib/dusk/currency/index.js";
+import { paidInSentence, timeLabel } from "#lib/activity/present.js";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+import { shortenAddress } from "#lib/dusk/string/index.js";
 import { getAsHTMLElement } from "@duskit/test-helpers";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
 import {
   cancelWaitingSends,
   dropUnsent,
@@ -30,8 +30,8 @@ import {
   sendGate,
   sendUnsentAgain,
   unsentSends,
-} from "$lib/transactions";
-import WalletChangedError from "$lib/errors/wallet-changed-error";
+} from "#lib/transactions/index.js";
+import WalletChangedError from "#lib/errors/wallet-changed-error.js";
 import { networks } from "@dusk-network/networks";
 import {
   contactsWritten,
@@ -40,19 +40,22 @@ import {
   listContacts,
   removeContact,
   saveContact,
-} from "$lib/contacts";
-import { networkStore, walletStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { getBlocklistedRecipient } from "$lib/security/addressBlocklist";
+} from "#lib/contacts/index.js";
+import { networkStore, walletStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { getBlocklistedRecipient } from "#lib/security/addressBlocklist.js";
 import {
   LINK_DISAGREES,
   LINK_SEVERAL,
   requestText,
-} from "$lib/payment-requests";
+} from "#lib/payment-requests/index.js";
 import { LINK_UNCLEAR } from "@dusk-network/app-core/payment-links";
-import { openTestContacts, stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
-import { addWallet, unlockWallets } from "$lib/wallets";
+import {
+  openTestContacts,
+  stubWalletNetwork,
+} from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
+import { addWallet, unlockWallets } from "#lib/wallets/index.js";
 
 import { Send } from "..";
 
@@ -63,9 +66,10 @@ vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
   isAccount: vi.fn(() => true),
 }));
 
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 vi.mock("@duskit/string", async (importOriginal) => {
@@ -83,7 +87,7 @@ const { followTransaction } = vi.hoisted(() => ({
   followTransaction: vi.fn(),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   ...(await importOriginal()),
   followTransaction,
 }));
@@ -227,9 +231,9 @@ const historyAt = (/** @type {{ sendReview?: boolean }} */ state) =>
 // Another wallet's addresses here are made up: none of them is two keys.
 const madeUpAddresses = vi.hoisted(() => new Set());
 
-vi.mock("$lib/wallet/isShieldedAddress", async (importOriginal) => {
+vi.mock("#lib/wallet/isShieldedAddress.js", async (importOriginal) => {
   const { default: isShieldedAddress } =
-    /** @type {typeof import("$lib/wallet/isShieldedAddress")} */ (
+    /** @type {typeof import("#lib/wallet/isShieldedAddress.js")} */ (
       await importOriginal()
     );
 
@@ -3139,7 +3143,7 @@ describe("Send", () => {
       // Chen's: Send it too, on the held send's screen, paid at once, with
       // no Review, while Send it now opens Review first.
       it("should take a send held as its account sent something else while it waited back to its review with Send it too, nothing sent from the hold", async () => {
-        /** @type {import("$lib/transactions/sendGate").SendGate | null} */
+        /** @type {import("#lib/transactions/sendGate.js").SendGate | null} */
         let held = null;
 
         baseProps.execute.mockImplementationOnce(

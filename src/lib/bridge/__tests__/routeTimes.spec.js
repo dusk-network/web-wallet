@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { networks, routes } from "@dusk-network/networks";
 
-import { depositStageMessage } from "$lib/bridge/depositLifecycle";
+import { depositStageMessage } from "#lib/bridge/depositLifecycle.js";
 import {
   DEPOSIT,
   WITHDRAWAL,
   migrationRoute,
   routeTime,
   routeTimeText,
-} from "$lib/bridge/routeTimes";
+} from "#lib/bridge/routeTimes.js";
 
 /** What DuskEVM testnet's chains said on 27 Oct 2026. */
 const CHAIN = {

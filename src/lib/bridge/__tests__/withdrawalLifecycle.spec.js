@@ -7,7 +7,7 @@ import {
   withdrawalActionFailure,
   withdrawalStageDefaultMessage,
   withdrawalStageLabel,
-} from "$lib/bridge/withdrawalLifecycle";
+} from "#lib/bridge/withdrawalLifecycle.js";
 
 describe("DuskEVM withdrawal lifecycle", () => {
   it.each([

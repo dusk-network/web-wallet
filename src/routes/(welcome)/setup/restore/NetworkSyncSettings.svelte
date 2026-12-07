@@ -4,14 +4,17 @@
   import { mdiCubeOutline } from "@mdi/js";
 
   import { Textbox } from "@duskit/components";
-  import { createNumberFormatter } from "$lib/dusk/number";
+  import { createNumberFormatter } from "#lib/dusk/number/index.js";
   import { makeClassName } from "@duskit/string";
 
-  import { AppAnchor, Banner } from "$lib/components";
-  import { DOCUMENTATION_LINKS } from "$lib/constants";
-  import { IconHeadingCard, ToggleableCard } from "$lib/containers/Cards";
+  import { AppAnchor, Banner } from "#lib/components/index.js";
+  import { DOCUMENTATION_LINKS } from "#lib/constants/index.js";
+  import {
+    IconHeadingCard,
+    ToggleableCard,
+  } from "#lib/containers/Cards/index.js";
 
-  import { networkStore, settingsStore } from "$lib/stores";
+  import { networkStore, settingsStore } from "#lib/stores/index.js";
 
   /**
    * The block the wallet syncs from: the one typed while the switch is on,

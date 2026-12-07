@@ -1,7 +1,7 @@
 /**
  * What the chain and the node say of a send kept on this device that was
  * handed to the node and whose answer never came, as its page went first or
- * the answer got lost ($lib/transactions/unsentSends): it went out, or
+ * the answer got lost (#lib/transactions/unsentSends): it went out, or
  * failed, only as its own transaction, found by its hash in a block, says;
  * the node has it in its mempool, on its way; or the node doesn't have it,
  * in a block or its mempool, and its nonce is still free on the chain:
@@ -32,11 +32,11 @@ import {
   noteSentAccepted,
   noteSentOutcome,
   noteUnconfirmed,
-} from "$lib/activity";
-import WalletChangedError from "$lib/errors/wallet-changed-error";
-import { networkStore, walletStore } from "$lib/stores";
-import networkReach from "$lib/stores/networkReach";
-import { walletDataScope } from "$lib/wallets/dataNames";
+} from "#lib/activity/index.js";
+import WalletChangedError from "#lib/errors/wallet-changed-error.js";
+import { networkStore, walletStore } from "#lib/stores/index.js";
+import networkReach from "#lib/stores/networkReach.js";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 
 import describeFailure from "./describeFailure";
 import { markSentAfterDontSend } from "./sentAfterDontSend";

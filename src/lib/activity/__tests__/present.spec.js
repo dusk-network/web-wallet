@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { networks, routes } from "@dusk-network/networks";
 
-import { claimDay } from "$lib/bridge/claimDate";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { claimDay } from "#lib/bridge/claimDate.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { nameFacts } from "../activityHistory";
 import {

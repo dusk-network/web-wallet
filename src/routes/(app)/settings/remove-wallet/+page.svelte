@@ -13,13 +13,20 @@
   import { page } from "$app/state";
 
   import { Agreement, Button } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { AppAnchorButton, UnlockPasswordField } from "$lib/components";
-  import { InvalidPasswordError } from "$lib/errors";
-  import { goto, pageTitle } from "$lib/navigation";
-  import { walletStore } from "$lib/stores";
-  import { removeWallet, walletDirectory, walletLabel } from "$lib/wallets";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import {
+    AppAnchorButton,
+    UnlockPasswordField,
+  } from "#lib/components/index.js";
+  import { InvalidPasswordError } from "#lib/errors/index.js";
+  import { goto, pageTitle } from "#lib/navigation/index.js";
+  import { walletStore } from "#lib/stores/index.js";
+  import {
+    removeWallet,
+    walletDirectory,
+    walletLabel,
+  } from "#lib/wallets/index.js";
 
   let password = "";
 

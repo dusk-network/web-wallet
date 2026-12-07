@@ -20,16 +20,16 @@
   } from "@dusk-network/app-core/names";
 
   import { Button, Textbox } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { FieldLimit, SectionHead } from "$lib/components";
-  import { listContacts } from "$lib/contacts";
-  import { nameOwners } from "$lib/dusk-domains";
-  import { WalletChangedError } from "$lib/errors";
-  import { networkStore, walletStore } from "$lib/stores";
-  import { nodeBaseUrl } from "$lib/url";
-  import profileLabel from "$lib/wallet/profileLabel";
-  import { profilesHere } from "$lib/wallets/accountNames";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import { FieldLimit, SectionHead } from "#lib/components/index.js";
+  import { listContacts } from "#lib/contacts/index.js";
+  import { nameOwners } from "#lib/dusk-domains/index.js";
+  import { WalletChangedError } from "#lib/errors/index.js";
+  import { networkStore, walletStore } from "#lib/stores/index.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
+  import profileLabel from "#lib/wallet/profileLabel.js";
+  import { profilesHere } from "#lib/wallets/accountNames.js";
   import {
     NAME_LIMIT,
     normalizeWalletName,
@@ -37,7 +37,7 @@
     openWalletName,
     renameProfile,
     typedWalletName,
-  } from "$lib/wallets";
+  } from "#lib/wallets/index.js";
 
   /**
    * What each field holds, by profile.

@@ -41,7 +41,7 @@ const load = async () => {
   const connection = await import("../walletConnection");
   const { networks } = await import("@dusk-network/networks");
 
-  (await import("$lib/stores/nodeNetwork")).setNodeNetwork(networks.testnet);
+  (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(networks.testnet);
   pages.push(connection);
 
   return connection;

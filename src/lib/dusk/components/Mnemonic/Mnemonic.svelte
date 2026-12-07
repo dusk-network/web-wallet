@@ -3,10 +3,10 @@
   import { wordlist as enDictionary } from "@scure/bip39/wordlists/english.js";
 
   import { Button, Textbox } from "@duskit/components";
-  import { Words } from "$lib/dusk/components";
+  import { Words } from "#lib/dusk/components/index.js";
   import { makeClassName } from "@duskit/string";
-  import { findFirstNMatches } from "$lib/dusk/array";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { findFirstNMatches } from "#lib/dusk/array/index.js";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
 
   /** @type {MnemonicType} */
   export let type;

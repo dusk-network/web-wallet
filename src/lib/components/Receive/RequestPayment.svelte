@@ -16,12 +16,12 @@
   import { displayText, numbersNote } from "@dusk-network/app-core/text";
 
   import { Button, CopyButton, Icon, Textbox } from "@duskit/components";
-  import { formatDusk } from "$lib/dusk/currency";
+  import { formatDusk } from "#lib/dusk/currency/index.js";
   import { randomUUID } from "@duskit/string";
-  import { formDraft } from "$lib/navigation";
-  import { makeRequestLink, requestText } from "$lib/payment-requests";
-  import { settingsStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
+  import { formDraft } from "#lib/navigation/index.js";
+  import { makeRequestLink, requestText } from "#lib/payment-requests/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
   import AmountInCurrency from "../AmountInCurrency/AmountInCurrency.svelte";
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";

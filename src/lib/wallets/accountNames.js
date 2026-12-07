@@ -11,8 +11,8 @@
 
 import { derived } from "svelte/store";
 
-import { getVerifiedName } from "$lib/dusk-domains/verifiedNames";
-import { networkStore, walletStore } from "$lib/stores";
+import { getVerifiedName } from "#lib/dusk-domains/verifiedNames.js";
+import { networkStore, walletStore } from "#lib/stores/index.js";
 
 import { profileNameAt, walletDirectory, walletLabel } from "./directory";
 

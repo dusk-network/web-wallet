@@ -78,7 +78,7 @@ beforeEach(async () => {
   await store.activityDatabase.delete({ disableAutoOpen: false });
   sessions = await import("../activitySession");
   // On a testnet node: the recordings' network.
-  (await import("$lib/stores/nodeNetwork")).setNodeNetwork(
+  (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(
     (await import("@dusk-network/networks")).networks.testnet,
   );
   mocks.lookupCounterpartyNames.mockReset();
@@ -359,7 +359,7 @@ describe("ActivitySession", () => {
     const local = "cd".repeat(32);
     const hash = "c2".repeat(32);
 
-    (await import("$lib/stores/nodeNetwork")).setNodeNetwork(
+    (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(
       (await import("@dusk-network/networks")).networks.devnet,
     );
     vi.stubEnv("VITE_BRIDGE_CONTRACT_ID", local);

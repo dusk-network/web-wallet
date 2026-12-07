@@ -3,8 +3,8 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 import { Profile } from "@dusk/w3sper";
 
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import { shortenAddress } from "$lib/dusk/string";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import { shortenAddress } from "#lib/dusk/string/index.js";
 import { getAsHTMLElement } from "@duskit/test-helpers";
 
 import { AddressPicker } from "..";

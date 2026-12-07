@@ -16,23 +16,27 @@ import {
 } from "@testing-library/svelte";
 import { get } from "svelte/store";
 import { PRICE_CURRENCIES } from "@dusk-network/app-core/amounts";
-import { HIGHEST_DEFAULT_GAS_LIMIT } from "$lib/contracts/gasDefaults";
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import * as navigation from "$lib/navigation";
+import { HIGHEST_DEFAULT_GAS_LIMIT } from "#lib/contracts/gasDefaults.js";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import * as navigation from "#lib/navigation/index.js";
 import {
   gasPriceStore,
   gasStore,
   networkStore,
   settingsStore,
   walletStore,
-} from "$lib/stores";
-import vault from "$lib/vault";
+} from "#lib/stores/index.js";
+import vault from "#lib/vault/index.js";
 import {
   sendPasswordLimit,
   setSendPasswordLimit,
-} from "$lib/security/sendPassword";
-import { contactsWritten, listContacts, saveContact } from "$lib/contacts";
-import { openTestContacts } from "$lib/test-helpers";
+} from "#lib/security/sendPassword.js";
+import {
+  contactsWritten,
+  listContacts,
+  saveContact,
+} from "#lib/contacts/index.js";
+import { openTestContacts } from "#lib/test-helpers/index.js";
 
 import Settings from "../+page.svelte";
 
@@ -79,7 +83,7 @@ const advancedOf = (rendered) =>
     )
   );
 
-vi.mock("$lib/stores", async (importOriginal) => {
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
   /** @type {WalletStore} */
   const original = await importOriginal();
 
@@ -87,7 +91,7 @@ vi.mock("$lib/stores", async (importOriginal) => {
     ...original,
     walletStore: {
       // @ts-ignore
-      ...(await vi.importMock("$lib/stores/walletStore")).default,
+      ...(await vi.importMock("#lib/stores/walletStore.js")).default,
       ...mockedWalletStore,
     },
   };
@@ -114,7 +118,7 @@ describe("Settings", () => {
 
   afterAll(() => {
     logoutSpy.mockRestore();
-    vi.doUnmock("$lib/stores");
+    vi.doUnmock("#lib/stores/index.js");
   });
 
   it("should offer the currencies DUSK has a price in, the Swiss franc's by its code and the Georgian lari too, and no old bolívar", () => {

@@ -1,14 +1,18 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import { getGasSettings } from "$lib/contracts";
-import { formatFee } from "$lib/dusk/currency";
-import { gasPriceStore, settingsStore, walletStore } from "$lib/stores";
-import nodeNetworkStore from "$lib/stores/networkStore";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import { getGasSettings } from "#lib/contracts/index.js";
+import { formatFee } from "#lib/dusk/currency/index.js";
+import {
+  gasPriceStore,
+  settingsStore,
+  walletStore,
+} from "#lib/stores/index.js";
+import nodeNetworkStore from "#lib/stores/networkStore.js";
 
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
 
 import Staking from "../+page.svelte";
 import { networks } from "@dusk-network/networks";
@@ -42,8 +46,8 @@ const network = vi.hoisted(() => ({
   store: null,
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
 
@@ -71,13 +75,13 @@ const { followTransaction } = vi.hoisted(() => ({
   followTransaction: vi.fn(() => new Promise(() => {})),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   followTransaction,
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => {
-  /** @type {typeof import("$lib/activity")} */
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/activity/index.js")} */
   const original = await importOriginal();
   const { derived, writable } = await import("svelte/store");
 
@@ -105,7 +109,7 @@ vi.mock("$lib/activity", async (importOriginal) => {
 });
 
 // What native staking pays a year: not read here.
-vi.mock("$lib/staking/rewardRate", async (importOriginal) => ({
+vi.mock("#lib/staking/rewardRate.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   readNativeRewards: async () => ({ days: null, native: null, rate: null }),
 }));
@@ -134,8 +138,8 @@ const sozu = vi.hoisted(() => ({
   store: null,
 }));
 
-vi.mock("$lib/sozu", async (importOriginal) => {
-  /** @type {typeof import("$lib/sozu")} */
+vi.mock("#lib/sozu/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/sozu/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
 
@@ -236,9 +240,9 @@ describe("Staking", () => {
 
   afterAll(() => {
     vi.doUnmock("$app/state");
-    vi.doUnmock("$lib/stores");
-    vi.doUnmock("$lib/activity");
-    vi.doUnmock("$lib/sozu");
+    vi.doUnmock("#lib/stores/index.js");
+    vi.doUnmock("#lib/activity/index.js");
+    vi.doUnmock("#lib/sozu/index.js");
   });
 
   it("turns its buttons off while a staking transaction is pending, and on once it settles", async () => {

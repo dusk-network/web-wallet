@@ -19,15 +19,15 @@
     awaitedArrivals,
     currentActivity,
     wholeActivity,
-  } from "$lib/activity";
+  } from "#lib/activity/index.js";
   import { resolve } from "$app/paths";
-  import { routePath } from "$lib/navigation/addBasePath";
-  import { LOOK_FOR_MS } from "$lib/activity/arrivals";
-  import { paidInSentence } from "$lib/activity/present";
-  import { claimDay } from "$lib/bridge/claimDate";
+  import { routePath } from "#lib/navigation/addBasePath.js";
+  import { LOOK_FOR_MS } from "#lib/activity/arrivals.js";
+  import { paidInSentence } from "#lib/activity/present.js";
+  import { claimDay } from "#lib/bridge/claimDate.js";
   import { Button, CopyButton } from "@duskit/components";
-  import { formatDusk, formatDuskExact } from "$lib/dusk/currency";
-  import { goto } from "$lib/navigation";
+  import { formatDusk, formatDuskExact } from "#lib/dusk/currency/index.js";
+  import { goto } from "#lib/navigation/index.js";
   import {
     forgetRequest,
     keepRequestMatches,
@@ -35,9 +35,9 @@
     matchRequests,
     requestText,
     requestsStore,
-  } from "$lib/payment-requests";
-  import { settingsStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
+  } from "#lib/payment-requests/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
   import { BalanceValue, MemoText, SectionHead } from "..";
 
@@ -115,7 +115,7 @@
    * Says what's checked for again once the first payment of it stops being
    * looked for.
    *
-   * @param {import("$lib/activity/arrivals").AwaitedArrival[]} awaited
+   * @param {import("#lib/activity/arrivals.js").AwaitedArrival[]} awaited
    */
   function checkUntil(awaited) {
     clearTimeout(checkTimer);
@@ -169,7 +169,7 @@
    * The payments that had all a request asks again, after the one that
    * paid it: it was paid twice, or more.
    *
-   * @param {import("$lib/payment-requests/requests").RequestMatch} match
+   * @param {import("#lib/payment-requests/requests.js").RequestMatch} match
    */
   const paidAgain = ({ more = [], state }) =>
     state === "paid"
@@ -182,7 +182,7 @@
    * those of its amount with another memo, only while it isn't paid, and a
    * few at most, the first that came.
    *
-   * @param {import("$lib/payment-requests/requests").RequestMatch} match
+   * @param {import("#lib/payment-requests/requests.js").RequestMatch} match
    */
   const couldBeIts = ({ more = [], state }) => [
     ...more.filter((payment) => payment.matched === "memo"),
@@ -199,8 +199,8 @@
    * be its: another payment to check. A request paid more than once lists
    * its payments, and what each brought, under this.
    *
-   * @param {import("$lib/payment-requests/requests").PaymentRequest} request
-   * @param {import("$lib/payment-requests/requests").RequestMatch} match
+   * @param {import("#lib/payment-requests/requests.js").PaymentRequest} request
+   * @param {import("#lib/payment-requests/requests.js").RequestMatch} match
    * @param {string} language
    * @param {boolean} isChecking Whether a payment to it from another profile
    *   here went out, which the history doesn't have yet, or it's older than
@@ -312,8 +312,8 @@
    * as one sent between them can only be the older one's. Send back is null
    * where whoever sent it isn't known, as for a shielded payment.
    *
-   * @param {import("$lib/payment-requests/requests").PaymentRequest[]} requests
-   * @param {Map<string, import("$lib/payment-requests/requests").RequestMatch>} matched
+   * @param {import("#lib/payment-requests/requests.js").PaymentRequest[]} requests
+   * @param {Map<string, import("#lib/payment-requests/requests.js").RequestMatch>} matched
    * @param {ActivityRow[]} rows
    * @param {Parameters<typeof makeRequestLink>[1]} net
    * @returns {Map<string, { back: ReturnType<typeof sendBackPath> | null, sent: ActivityRow | null }>}
@@ -410,7 +410,7 @@
    * What a request asked, in words for a screen reader: nothing of it with the
    * balances hidden.
    *
-   * @param {import("$lib/payment-requests/requests").PaymentRequest} request
+   * @param {import("#lib/payment-requests/requests.js").PaymentRequest} request
    */
   const amountOf = ({ lux }) =>
     lux === null
@@ -422,7 +422,7 @@
   /**
    * A request's link, to copy again.
    *
-   * @param {import("$lib/payment-requests/requests").PaymentRequest} request
+   * @param {import("#lib/payment-requests/requests.js").PaymentRequest} request
    * @param {Parameters<typeof makeRequestLink>[1]} net
    */
   const linkOf = ({ lux, memo, to }, net) => {
@@ -436,7 +436,7 @@
    * Copy request gave it, and as Share and Copy request give it here, with
    * whose it is as `said` says now (`saidBy`).
    *
-   * @param {import("$lib/payment-requests/requests").PaymentRequest} request
+   * @param {import("#lib/payment-requests/requests.js").PaymentRequest} request
    * @param {{ language: string, name: string, net: Parameters<typeof makeRequestLink>[1] }} said
    */
   const messageOf = (request, said) =>
@@ -452,7 +452,7 @@
   /**
    * Shares a request again through the phone's share sheet: its message.
    *
-   * @param {import("$lib/payment-requests/requests").PaymentRequest} request
+   * @param {import("#lib/payment-requests/requests.js").PaymentRequest} request
    */
   const share = (request) =>
     shareText({
@@ -516,7 +516,7 @@
   /**
    * Gives a request out all the same, as asked: copied, or shared.
    *
-   * @param {import("$lib/payment-requests/requests").PaymentRequest} request
+   * @param {import("#lib/payment-requests/requests.js").PaymentRequest} request
    */
   function giveAnyway(request) {
     const verb = asking?.verb;

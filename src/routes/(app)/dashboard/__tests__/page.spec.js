@@ -2,16 +2,16 @@ import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
 import {
   NOT_CONFIRMED_YET,
   lastReadText,
   shortAddress,
   timeLabel,
-} from "$lib/activity/present";
-import { removeContact, saveContact } from "$lib/contacts";
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import { settingsStore } from "$lib/stores";
+} from "#lib/activity/present.js";
+import { removeContact, saveContact } from "#lib/contacts/index.js";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import { settingsStore } from "#lib/stores/index.js";
 
 import Dashboard from "../+page.svelte";
 import { networks } from "@dusk-network/networks";
@@ -28,8 +28,8 @@ const network = vi.hoisted(() => ({
   store: null,
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
   const { networks: files } = await import("@dusk-network/networks");
@@ -62,8 +62,8 @@ const history = vi.hoisted(() => ({
   state: null,
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => {
-  /** @type {typeof import("$lib/activity")} */
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/activity/index.js")} */
   const original = await importOriginal();
   const { derived, writable } = await import("svelte/store");
 
@@ -96,8 +96,8 @@ const sozu = vi.hoisted(() => ({
   store: null,
 }));
 
-vi.mock("$lib/sozu", async (importOriginal) => {
-  /** @type {typeof import("$lib/sozu")} */
+vi.mock("#lib/sozu/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/sozu/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
 
@@ -159,7 +159,7 @@ const FIELDS = [
 ];
 const rows = FIELDS.map((fields) => rowOf(fields));
 
-/** @param {Partial<import("$lib/activity/activitySession").ActivityState>} state */
+/** @param {Partial<import("#lib/activity/activitySession.js").ActivityState>} state */
 const setHistory = (state) =>
   act(() => history.state?.update((current) => ({ ...current, ...state })));
 
@@ -320,16 +320,16 @@ describe("Dashboard", () => {
   });
 
   afterAll(() => {
-    vi.doUnmock("$lib/stores");
-    vi.doUnmock("$lib/activity");
-    vi.doUnmock("$lib/sozu");
+    vi.doUnmock("#lib/stores/index.js");
+    vi.doUnmock("#lib/activity/index.js");
+    vi.doUnmock("#lib/sozu/index.js");
   });
 
   it("says a send waits to go out while the network doesn't answer, with Don't send, wherever it was sent from, until it goes out, each with its memo and time to tell them apart", async () => {
     const { keepWaiting, sendGate, waitingSends } =
-      await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
-    const { toastList } = await import("$lib/dusk/components/Toast/store");
+      await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
+    const { toastList } = await import("#lib/dusk/components/Toast/store.js");
 
     toastList.set([]);
     render(Dashboard, props);
@@ -404,8 +404,8 @@ describe("Dashboard", () => {
   // for the network, and nothing once the node took it, as Activity has it.
   it("says a send goes out as it does, and that one that couldn't reach the network goes out once it answers, while the pill still finds it answering", async () => {
     const { keepWaiting, sendGate, waitingSends } =
-      await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+      await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
 
     render(Dashboard, props);
 
@@ -465,8 +465,8 @@ describe("Dashboard", () => {
   // Lena's: no Cancel while the node's check hung, though nothing had left.
   it("says a waiting send is being sent from the moment the node is asked to check it, though the pill finds the network silent, with Don't send until it's handed over", async () => {
     const { keepWaiting, sendGate, waitingSends } =
-      await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+      await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
 
     render(Dashboard, props);
 
@@ -521,8 +521,8 @@ describe("Dashboard", () => {
   // twice: it goes to Send's review, as Send it now does.
   it("says a waiting send whose account sent something else meanwhile is held, with the payment, and takes it to Send's review with Send it too, or doesn't send it, only as the person says", async () => {
     const { keepWaiting, sendGate, takeUnsentRefill, waitingSends } =
-      await import("$lib/transactions");
-    const { toastList } = await import("$lib/dusk/components/Toast/store");
+      await import("#lib/transactions/index.js");
+    const { toastList } = await import("#lib/dusk/components/Toast/store.js");
     const { currentProfile } = mockedWalletStore.getMockedStoreValue();
     const account = String(currentProfile.account);
 
@@ -623,9 +623,9 @@ describe("Dashboard", () => {
   // didn't list it for minutes.
   it("names what the account sent while a held send waited, from the chain, says it looks like the same payment where it is, and has Activity read again", async () => {
     const { keepWaiting, sendGate, waitingSends } =
-      await import("$lib/transactions");
+      await import("#lib/transactions/index.js");
     const { Network } = await import("@dusk/w3sper");
-    const { shortenAddress } = await import("$lib/dusk/string");
+    const { shortenAddress } = await import("#lib/dusk/string/index.js");
     const { currentProfile } = mockedWalletStore.getMockedStoreValue();
     const account = String(currentProfile.account);
     const sentAt = Date.now() - 30_000;
@@ -733,9 +733,10 @@ describe("Dashboard", () => {
   // Chen's and Marek's: "Your account sent something else" for the first
   // eight to ten seconds, Send it too live, of what was the same payment.
   it("says it's checking what the account sent while that's read, its answers off, and after a moment what's known, its answers on", async () => {
-    const { keepWaiting, sendGate } = await import("$lib/transactions");
+    const { keepWaiting, sendGate } =
+      await import("#lib/transactions/index.js");
     const { CHECKING_FOR_MS, CHECKING_TEXT, forgetSentMeanwhile } =
-      await import("$lib/transactions/sentMeanwhile");
+      await import("#lib/transactions/sentMeanwhile.js");
     const { Network } = await import("@dusk/w3sper");
     const { currentProfile } = mockedWalletStore.getMockedStoreValue();
     const account = String(currentProfile.account);
@@ -818,9 +819,10 @@ describe("Dashboard", () => {
   });
 
   it("hides a waiting send's amount once balances are hidden, though they weren't as it was sent, there and as it's called off", async () => {
-    const { keepWaiting, sendGate } = await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
-    const { toastList } = await import("$lib/dusk/components/Toast/store");
+    const { keepWaiting, sendGate } =
+      await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
+    const { toastList } = await import("#lib/dusk/components/Toast/store.js");
     toastList.set([]);
     render(Dashboard, props);
 
@@ -1355,7 +1357,7 @@ describe("Dashboard", () => {
   });
 
   it("says a look-alike contact's address where a row names it, as Activity does", async () => {
-    const { openTestContacts } = await import("$lib/test-helpers");
+    const { openTestContacts } = await import("#lib/test-helpers/index.js");
 
     await openTestContacts();
 

@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import { canOfferPasskey } from "$lib/security/passkey";
-import { walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
+import { canOfferPasskey } from "#lib/security/passkey.js";
+import { walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
 import {
   fakeAuthenticator,
   removeFakeAuthenticator,
-} from "$lib/test-helpers/fakeAuthenticator";
-import vault from "$lib/vault";
-import { unlockWallets } from "$lib/wallets";
+} from "#lib/test-helpers/fakeAuthenticator.js";
+import vault from "#lib/vault/index.js";
+import { unlockWallets } from "#lib/wallets/index.js";
 
 import { PasskeySetting } from "..";
 

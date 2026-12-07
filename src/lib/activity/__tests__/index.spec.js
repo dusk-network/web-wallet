@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { networks } from "@dusk-network/networks";
 import { get } from "svelte/store";
 
-import { noteSozuPool } from "$lib/sozu";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { noteSozuPool } from "#lib/sozu/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { putLocalTransaction } from "../activityStore";
 import { THIS_PAGE } from "../constants";

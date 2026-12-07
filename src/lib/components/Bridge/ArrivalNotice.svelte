@@ -10,7 +10,7 @@
     chooseArrivalNotice,
     noticeWords,
     stopArrivalNotice,
-  } from "$lib/bridge/arrivalNotice";
+  } from "#lib/bridge/arrivalNotice.js";
 </script>
 
 <!-- What it can do here, said with the offer: it's the open page that tells. -->

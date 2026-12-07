@@ -6,7 +6,7 @@ import {
   evmAddressOf,
 } from "@dusk-network/networks/duskevm";
 
-import { configuredBridge } from "$lib/bridge/bridgeCalls";
+import { configuredBridge } from "#lib/bridge/bridgeCalls.js";
 import {
   TX_KIND,
   activityFor,
@@ -23,27 +23,27 @@ import {
   noteSentOutcome,
   noteUnconfirmed,
   stopActivity,
-} from "$lib/activity";
-import { closeContacts, openContacts } from "$lib/contacts";
-import { forgetVerifiedNames } from "$lib/dusk-domains/verifiedNames";
-import WalletChangedError from "$lib/errors/wallet-changed-error";
-import { forgetRouteTransfers } from "$lib/bridge/migrationActivity";
+} from "#lib/activity/index.js";
+import { closeContacts, openContacts } from "#lib/contacts/index.js";
+import { forgetVerifiedNames } from "#lib/dusk-domains/verifiedNames.js";
+import WalletChangedError from "#lib/errors/wallet-changed-error.js";
+import { forgetRouteTransfers } from "#lib/bridge/migrationActivity.js";
 import { SOZU_FN, sozuCall } from "@dusk-network/networks/sozu";
 import {
   cancelSendPassword,
   sendPasswordFor,
-} from "$lib/security/sendPassword";
-import { unconfirmedHash } from "$lib/transactions/describeFailure";
-import { outcomeUnknown } from "$lib/transactions/outcomeUnknown";
-import { bytesOfHex } from "$lib/transactions/SendingNetwork";
-import transactionInBlock from "$lib/transactions/transactionInBlock";
-import { cancelWaitingSends } from "$lib/transactions/waitingSends";
-import { nodeBaseUrl } from "$lib/url";
-import WalletTreasury from "$lib/wallet-treasury";
-import { useWalletDataSuffix } from "$lib/wallets/dataNames";
-import { tellOtherTabs } from "$lib/wallets/tabs";
-import { profilesOf } from "$lib/wallets/profiles";
-import { useWalletData } from "$lib/wallets/walletData";
+} from "#lib/security/sendPassword.js";
+import { unconfirmedHash } from "#lib/transactions/describeFailure.js";
+import { outcomeUnknown } from "#lib/transactions/outcomeUnknown.js";
+import { bytesOfHex } from "#lib/transactions/SendingNetwork.js";
+import transactionInBlock from "#lib/transactions/transactionInBlock.js";
+import { cancelWaitingSends } from "#lib/transactions/waitingSends.js";
+import { nodeBaseUrl } from "#lib/url/index.js";
+import WalletTreasury from "#lib/wallet-treasury/index.js";
+import { useWalletDataSuffix } from "#lib/wallets/dataNames.js";
+import { tellOtherTabs } from "#lib/wallets/tabs.js";
+import { profilesOf } from "#lib/wallets/profiles.js";
+import { useWalletData } from "#lib/wallets/walletData.js";
 
 import networkReach from "./networkReach";
 import networkStore from "./networkStore";
@@ -172,7 +172,7 @@ function getBridgeContractId() {
  * while the history is turned off, when nothing about it runs or is kept.
  *
  * @param {Profile} profile
- * @returns {import("$lib/activity").ActivitySession | null}
+ * @returns {import("#lib/activity/index.js").ActivitySession | null}
  */
 function historyOf(profile) {
   if (!isHistoryEnabled()) {
@@ -292,7 +292,7 @@ const isOwn = (to, profile) =>
 /**
  * A payment `profile` sends to another profile here is looked for in that
  * profile's history once it goes out, and its requests say they're checking
- * until it shows ($lib/activity/arrivals). Taken as the send begins.
+ * until it shows (#lib/activity/arrivals). Taken as the send begins.
  *
  * @param {Profile} profile
  * @param {SentDetails} details
@@ -539,7 +539,7 @@ let sendsInTurn = Promise.resolve();
  *
  * @template T
  * @param {() => Promise<T>} work
- * @param {import("$lib/transactions/sendGate").SendGate} [gate]
+ * @param {import("#lib/transactions/sendGate.js").SendGate} [gate]
  * @returns {Promise<T>}
  */
 function inTurn(work, gate) {
@@ -579,7 +579,7 @@ function inTurn(work, gate) {
  * @param {Profile} profile
  * @param {SentDetails} details What the history shows of it
  * @param {(network: Pick<import("@dusk/w3sper").Network, "execute">) => Promise<TransactionInfo>} execute
- * @param {{ gas: Gas, gate?: import("$lib/transactions/sendGate").SendGate, moves?: bigint, staking?: boolean }} options
+ * @param {{ gas: Gas, gate?: import("#lib/transactions/sendGate.js").SendGate, moves?: bigint, staking?: boolean }} options
  * @returns {Promise<TransactionInfo>}
  */
 const sendAs = (
@@ -664,7 +664,7 @@ const sendAs = (
   const sending = (network) => ({
     /** @param {any} tx */
     execute: (tx) =>
-      /** @type {import("$lib/transactions/SendingNetwork").default} */ (
+      /** @type {import("#lib/transactions/SendingNetwork.js").default} */ (
         network
       ).execute(builtWhileOpen(tx, stillOpen), {
         gate,

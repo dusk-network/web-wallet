@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { networks } from "@dusk-network/networks";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { getBlocklistedRecipient } from "../addressBlocklist";
 

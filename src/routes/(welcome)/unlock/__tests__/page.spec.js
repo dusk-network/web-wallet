@@ -16,23 +16,23 @@ import { getAsHTMLElement } from "@duskit/test-helpers";
 import {
   keptMigrations,
   rememberMigration,
-} from "$lib/bridge/migrationActivity";
-import * as navigation from "$lib/navigation";
-import * as wallet from "$lib/wallet";
-import { settingsStore, walletStore } from "$lib/stores";
+} from "#lib/bridge/migrationActivity.js";
+import * as navigation from "#lib/navigation/index.js";
+import * as wallet from "#lib/wallet/index.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
 import {
   generateMnemonic,
   getSeedFromMnemonic,
   profileGeneratorFrom,
-} from "$lib/wallet";
+} from "#lib/wallet/index.js";
 import {
   fakeAuthenticator,
   removeFakeAuthenticator,
-} from "$lib/test-helpers/fakeAuthenticator";
-import vault from "$lib/vault";
-import fixtures from "$lib/vault/__tests__/fixtures/login-v1.json";
-import { noteActiveWallet } from "$lib/wallets/directory";
-import { useWalletData } from "$lib/wallets/walletData";
+} from "#lib/test-helpers/fakeAuthenticator.js";
+import vault from "#lib/vault/index.js";
+import fixtures from "#lib/vault/__tests__/fixtures/login-v1.json";
+import { noteActiveWallet } from "#lib/wallets/directory.js";
+import { useWalletData } from "#lib/wallets/walletData.js";
 
 import UnlockWallet from "../+page.svelte";
 

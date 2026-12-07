@@ -1,5 +1,5 @@
-import { basePath } from "$lib/navigation/addBasePath";
-import { asksPayment } from "$lib/payment-requests/asked";
+import { basePath } from "#lib/navigation/addBasePath.js";
+import { asksPayment } from "#lib/payment-requests/asked.js";
 import {
   mdiContactsOutline,
   mdiHistory,

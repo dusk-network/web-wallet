@@ -1,10 +1,10 @@
 <script>
   import { getContext } from "svelte";
   import { Button, Stepper } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
   import { mdiArrowLeft, mdiArrowRight } from "@mdi/js";
 
-  import { AppAnchorButton } from "$lib/components";
+  import { AppAnchorButton } from "#lib/components/index.js";
 
   /** @type {Number} */
   export let step;

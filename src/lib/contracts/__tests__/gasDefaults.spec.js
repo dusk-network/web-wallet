@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { get } from "svelte/store";
 
-import { gasStore } from "$lib/stores";
+import { gasStore } from "#lib/stores/index.js";
 
 import {
   GAS_DEFAULTS,

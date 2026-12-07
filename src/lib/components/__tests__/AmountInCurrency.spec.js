@@ -3,8 +3,8 @@ import { cleanup, render } from "@testing-library/svelte";
 import { networks } from "@dusk-network/networks";
 import { PRICE_MAX_AGE_MS } from "@dusk-network/app-core/prices";
 
-import { settingsStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { settingsStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import AmountInCurrency from "../AmountInCurrency/AmountInCurrency.svelte";
 

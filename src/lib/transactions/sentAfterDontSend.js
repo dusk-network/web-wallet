@@ -1,13 +1,13 @@
 /**
  * The sends that went out after the person chose Don't send, as their
  * transaction, handed to the node before, reached a block all the same
- * ($lib/transactions/handedOverSends): each says so, "Sent after you chose
+ * (#lib/transactions/handedOverSends): each says so, "Sent after you chose
  * not to send", with the time it landed, in Activity, History and its
  * details, until it's opened once (Lena's and Chen's: "Sent after all"
  * showed for a few seconds, then it was an ordinary Sent row, and the
  * no seemed ignored).
  *
- * Each wallet's are kept under its own name ($lib/wallets/dataNames), by
+ * Each wallet's are kept under its own name (#lib/wallets/dataNames), by
  * the transaction's hash, lower case: when it landed, in milliseconds.
  *
  * `${APP_KEY}-sent-after-dont-send`: { [hash]: landedAt }
@@ -15,12 +15,12 @@
 
 import { get, writable } from "svelte/store";
 
-import { walletDataScope } from "$lib/wallets/dataNames";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 import {
   changeRecords,
   openRecords,
   walletRecords,
-} from "$lib/wallets/walletRecords";
+} from "#lib/wallets/walletRecords.js";
 
 const KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-sent-after-dont-send`;
 
@@ -66,7 +66,7 @@ export const hydrateSentAfterDontSend = () => openRecords(records);
  *
  * @param {string} hash
  * @param {number} landedAt
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  */
 export function markSentAfterDontSend(
   hash,

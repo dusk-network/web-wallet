@@ -6,9 +6,9 @@
   import { page } from "$app/state";
 
   import { AnchorButton, ErrorDetails, Icon } from "@duskit/components";
-  import { AppAnchor } from "$lib/components";
-  import { MESSAGES } from "$lib/constants";
-  import { duskExplorerTx } from "$lib/url";
+  import { AppAnchor } from "#lib/components/index.js";
+  import { MESSAGES } from "#lib/constants/index.js";
+  import { duskExplorerTx } from "#lib/url/index.js";
 
   // @ts-ignore
   const hash = page.state?.hash ?? null;

@@ -22,36 +22,39 @@
   } from "@mdi/js";
 
   import { Button, Icon } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
   import {
     figureWidth,
     formatDusk,
     formatDuskExact,
     formatDuskPlain,
-  } from "$lib/dusk/currency";
-  import { getDecimalSeparator } from "$lib/dusk/number";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { SendPasswordDeclinedError } from "$lib/errors";
-  import { formDraft } from "$lib/navigation";
-  import { settingsStore, walletStore } from "$lib/stores";
-  import { account, modal } from "$lib/web3/walletConnection";
-  import { getBalanceOfCoin } from "$lib/web3/migration";
-  import { notRunning } from "$lib/bridge/cardRoutes";
+  } from "#lib/dusk/currency/index.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import { SendPasswordDeclinedError } from "#lib/errors/index.js";
+  import { formDraft } from "#lib/navigation/index.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
+  import { account, modal } from "#lib/web3/walletConnection.js";
+  import { getBalanceOfCoin } from "#lib/web3/migration.js";
+  import { notRunning } from "#lib/bridge/cardRoutes.js";
   import {
     approvedWei,
     isApproved,
     EVM_ACCOUNT_CHANGED,
     revokeApproval,
     sendMigration,
-  } from "$lib/bridge/routeFlows";
-  import { askToSwitch, isAskingToSwitch } from "$lib/bridge/chainSwitch";
+  } from "#lib/bridge/routeFlows.js";
+  import { askToSwitch, isAskingToSwitch } from "#lib/bridge/chainSwitch.js";
   import {
     getMigrationFee,
     getNativeBalance,
     getRevokeFee,
-  } from "$lib/web3/migration";
-  import { describeFailure, isDeclinedInWallet } from "$lib/transactions";
-  import { routeTime, routeTimeText } from "$lib/bridge/routeTimes";
+  } from "#lib/web3/migration.js";
+  import {
+    describeFailure,
+    isDeclinedInWallet,
+  } from "#lib/transactions/index.js";
+  import { routeTime, routeTimeText } from "#lib/bridge/routeTimes.js";
 
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";
   import BalanceValue from "../BalanceValue/BalanceValue.svelte";
@@ -66,13 +69,13 @@
   import SectionHead from "../SectionHead/SectionHead.svelte";
   import { amountProblem, readDuskInput } from "../Stake/stakeAmount";
 
-  /** @type {import("$lib/bridge/cardRoutes").CardRoute & { kind: "migration" }} */
+  /** @type {import("#lib/bridge/cardRoutes.js").CardRoute & { kind: "migration" }} */
   export let route;
 
-  /** @type {import("$lib/bridge/cardRoutes").CardChoice[]} */
+  /** @type {import("#lib/bridge/cardRoutes.js").CardChoice[]} */
   export let fromChoices;
 
-  /** @type {import("$lib/bridge/cardRoutes").CardChoice[]} */
+  /** @type {import("#lib/bridge/cardRoutes.js").CardChoice[]} */
   export let toChoices;
 
   /** Whether the flip has a way back to go to. */

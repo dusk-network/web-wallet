@@ -10,7 +10,10 @@
     mdiCheckCircleOutline,
     mdiQrcodeScan,
   } from "@mdi/js";
-  import { areValidGasSettings, followDefaultGas } from "$lib/contracts";
+  import {
+    areValidGasSettings,
+    followDefaultGas,
+  } from "#lib/contracts/index.js";
   import {
     NAME_SAVE_YES,
     duskNameLookAlike,
@@ -26,7 +29,7 @@
     markContactNameMoved,
     passesForDuskName,
     saveContact,
-  } from "$lib/contacts";
+  } from "#lib/contacts/index.js";
   import {
     asDuskName,
     closeDuskName,
@@ -35,7 +38,7 @@
   import { beforeNavigate, goto as navigateTo } from "$app/navigation";
   import { page } from "$app/state";
   import { resolve } from "$app/paths";
-  import { BALANCE_MASK } from "$lib/constants";
+  import { BALANCE_MASK } from "#lib/constants/index.js";
   import {
     askedWith,
     formDraft,
@@ -43,7 +46,7 @@
     keptGas,
     pageTitle,
     reviewStep,
-  } from "$lib/navigation";
+  } from "#lib/navigation/index.js";
   import { sentAlready } from "@dusk-network/app-core/requests";
   import {
     forgetSameUnsent,
@@ -54,41 +57,45 @@
     unsentSends,
     waitingSends,
     waitingText,
-  } from "$lib/transactions";
-  import { notConfirmed, onTheirWay } from "$lib/activity/sends";
-  import { paidInSentence, strangersMemo } from "$lib/activity/present";
-  import { getAddressInfo } from "$lib/wallet";
-  import { ownersOf } from "$lib/dusk-domains/nameOwners";
+  } from "#lib/transactions/index.js";
+  import { notConfirmed, onTheirWay } from "#lib/activity/sends.js";
+  import { paidInSentence, strangersMemo } from "#lib/activity/present.js";
+  import { getAddressInfo } from "#lib/wallet/index.js";
+  import { ownersOf } from "#lib/dusk-domains/nameOwners.js";
   import {
     pastedNames,
     readPastedLink,
     readPaymentLink,
-  } from "$lib/payment-requests";
-  import { getBlocklistedRecipient } from "$lib/security/addressBlocklist";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
+  } from "#lib/payment-requests/index.js";
+  import { getBlocklistedRecipient } from "#lib/security/addressBlocklist.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
   import {
     openWalletName,
     profilesHere,
     walletAccountNames,
-  } from "$lib/wallets";
+  } from "#lib/wallets/index.js";
   import {
     formatDusk,
     formatDuskExact,
     formatDuskPlain,
     formatFee,
     formatTotal,
-  } from "$lib/dusk/currency";
+  } from "#lib/dusk/currency/index.js";
   import {
     amountProblem,
     readDuskInput,
-  } from "$lib/components/Stake/stakeAmount";
-  import { getDecimalSeparator } from "$lib/dusk/number";
+  } from "#lib/components/Stake/stakeAmount.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
   import { makeClassName, randomUUID } from "@duskit/string";
-  import { isValidEvmAddress, shortenAddress } from "$lib/dusk/string";
+  import { isValidEvmAddress, shortenAddress } from "#lib/dusk/string/index.js";
   import { AnchorButton, Button, Icon, Textbox } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
   import {
     AmountInCurrency,
     AmountQuestion,
@@ -103,11 +110,11 @@
     SectionHead,
     TransactionResult,
     UnsentSends,
-  } from "$lib/components";
+  } from "#lib/components/index.js";
 
   import LeavePayment from "./LeavePayment.svelte";
 
-  /** @type {(to: string, amount: bigint, memo: string, gasPrice: bigint, gasLimit: bigint, toName?: string, gate?: import("$lib/transactions/sendGate").SendGate) => Promise<string>} */
+  /** @type {(to: string, amount: bigint, memo: string, gasPrice: bigint, gasLimit: bigint, toName?: string, gate?: import("#lib/transactions/sendGate.js").SendGate) => Promise<string>} */
   export let execute;
 
   /** @type {(name: string) => Promise<DuskNameResolution>} */
@@ -156,9 +163,9 @@
 
   /**
    * What the public balance has to keep for what the wallet holds elsewhere,
-   * which Max leaves in it (`$lib/wallet-reserve`).
+   * which Max leaves in it (`#lib/wallet-reserve/index.js`).
    *
-   * @type {import("$lib/wallet-reserve").FeeToKeep}
+   * @type {import("#lib/wallet-reserve/index.js").FeeToKeep}
    */
   export let keepForLater = { lux: 0n, why: "" };
 
@@ -224,7 +231,7 @@
    * What a send that never went out held in the form, as the form takes it
    * again: what it showed, where the form's own wasn't kept.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    */
   const typedOf = ({ lux, memo, to, typed }) => ({
     amount:
@@ -378,7 +385,7 @@
    * The send that never went out the form was filled in with: sent from
    * here, it takes its place. Null for none.
    *
-   * @type {import("$lib/transactions/unsentSends").UnsentSend | null}
+   * @type {import("#lib/transactions/unsentSends.js").UnsentSend | null}
    */
   let refill = refilled;
 
@@ -467,7 +474,7 @@
    * it goes out, what takes it back to its review where it's held, and what
    * says what it was as balances show at the time.
    *
-   * @type {{ gate: import("$lib/transactions/sendGate").SendGate, maxFee: bigint, memo: string, operation: Promise<string>, review: () => import("$lib/transactions/unsentSends").UnsentSend | null, whatAs: (hidden: boolean) => string } | null}
+   * @type {{ gate: import("#lib/transactions/sendGate.js").SendGate, maxFee: bigint, memo: string, operation: Promise<string>, review: () => import("#lib/transactions/unsentSends.js").UnsentSend | null, whatAs: (hidden: boolean) => string } | null}
    */
   let sent = null;
 
@@ -679,7 +686,7 @@
    * Fills the form in with a send that never went out, as asked while the
    * form shows, in place of what's typed: to be reviewed as if typed.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend | null} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend | null} send
    */
   function fillIn(send) {
     if (!send) {

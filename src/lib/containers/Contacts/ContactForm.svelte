@@ -3,7 +3,11 @@
   import { createEventDispatcher, onMount } from "svelte";
   import { mdiClose, mdiInformationOutline } from "@mdi/js";
   import { Button, Icon, Textbox } from "@duskit/components";
-  import { FieldLimit, FullAddress, SectionHead } from "$lib/components";
+  import {
+    FieldLimit,
+    FullAddress,
+    SectionHead,
+  } from "#lib/components/index.js";
   import {
     addressType,
     contactNameProblem,
@@ -12,7 +16,7 @@
     findContact,
     passesForDuskName,
     saveContact,
-  } from "$lib/contacts";
+  } from "#lib/contacts/index.js";
   import { isDuskName } from "@duskdomains/sdk/names";
 
   /**

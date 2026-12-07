@@ -13,7 +13,7 @@
 import { blockedReason, networks } from "@dusk-network/networks";
 import { get } from "svelte/store";
 
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 /** What each reason the files give says. */
 const REASONS = Object.freeze({

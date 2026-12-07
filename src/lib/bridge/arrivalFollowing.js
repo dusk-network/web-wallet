@@ -9,16 +9,16 @@
 
 import { get } from "svelte/store";
 
-import { goto } from "$lib/navigation";
-import { settingsStore, walletStore } from "$lib/stores";
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import { goto } from "#lib/navigation/index.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 import {
   depositActivityStore,
   resumeRecentDeposits,
-} from "$lib/bridge/depositActivity";
-import { formatDuskExact } from "$lib/dusk/currency";
+} from "#lib/bridge/depositActivity.js";
+import { formatDuskExact } from "#lib/dusk/currency/index.js";
 
-import { transferOutcome } from "$lib/components/EvmTransactions/bridgeActivity";
+import { transferOutcome } from "#lib/components/EvmTransactions/bridgeActivity.js";
 
 import {
   arrivalNoticeState,

@@ -35,7 +35,7 @@ beforeEach(async () => {
   store = await import("../activityStore");
   await store.activityDatabase.delete({ disableAutoOpen: false });
   history = await import("../activityHistory");
-  (await import("$lib/stores/nodeNetwork")).setNodeNetwork(networks.testnet);
+  (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(networks.testnet);
 });
 
 afterEach(() => {
@@ -394,7 +394,7 @@ describe("a node under a base path", () => {
     );
 
     // A node of a network without a file, as a local one.
-    (await import("$lib/stores/nodeNetwork")).setNodeNetwork(null);
+    (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(null);
 
     expect(history.activityNetworkKey("https://node.example/rusk")).toBe(
       "https://node.example/rusk",

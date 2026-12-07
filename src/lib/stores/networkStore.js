@@ -7,12 +7,12 @@ import {
   useAsProtocolDriver,
 } from "@dusk/w3sper";
 
-import SendingNetwork from "$lib/transactions/SendingNetwork";
+import SendingNetwork from "#lib/transactions/SendingNetwork.js";
 
 import { setNodeNetwork } from "./nodeNetwork";
-import { makeNodeUrl } from "$lib/url";
+import { makeNodeUrl } from "#lib/url/index.js";
 
-import wasmPath from "$lib/vendor/wallet_core-1.6.0.wasm?url";
+import wasmPath from "#lib/vendor/wallet_core-1.6.0.wasm?url";
 
 function getNetworkUrl() {
   if (browser) {

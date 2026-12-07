@@ -1,7 +1,7 @@
 <script>
   import { Agreement } from "@duskit/components";
-  import { IconHeadingCard } from "$lib/containers/Cards";
-  import { Banner } from "$lib/components";
+  import { IconHeadingCard } from "#lib/containers/Cards/index.js";
+  import { Banner } from "#lib/components/index.js";
 
   /** @type {boolean} */
   export let isValid = false;

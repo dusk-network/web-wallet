@@ -1,8 +1,8 @@
 <script>
   import { Button } from "@duskit/components";
-  import { AppAnchor, AppAnchorButton } from "$lib/components";
-  import { LEGAL_LINKS } from "$lib/constants";
-  import { IconHeadingCard } from "$lib/containers/Cards";
+  import { AppAnchor, AppAnchorButton } from "#lib/components/index.js";
+  import { LEGAL_LINKS } from "#lib/constants/index.js";
+  import { IconHeadingCard } from "#lib/containers/Cards/index.js";
 
   /** @type {boolean} */
   export let tosAccepted = false;

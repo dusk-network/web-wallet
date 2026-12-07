@@ -4,17 +4,17 @@ import { tick } from "svelte";
 
 import { ProfileGenerator } from "@dusk/w3sper";
 
-import bridgeTimes from "$lib/bridge/bridgeTimes";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
-import { settingsStore, walletStore } from "$lib/stores";
-import { routesStopped, stubWalletNetwork } from "$lib/test-helpers";
-import { outcomeUnknown } from "$lib/transactions";
-import { account } from "$lib/web3/walletConnection";
+import bridgeTimes from "#lib/bridge/bridgeTimes.js";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import { routesStopped, stubWalletNetwork } from "#lib/test-helpers/index.js";
+import { outcomeUnknown } from "#lib/transactions/index.js";
+import { account } from "#lib/web3/walletConnection.js";
 
 import { Bridge } from "..";
 import { networks } from "@dusk-network/networks";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { PAID } from "$lib/bridge/__tests__/fixtures/withdrawal-recipient";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { PAID } from "#lib/bridge/__tests__/fixtures/withdrawal-recipient.js";
 import { decodeFunctionData, encodeAbiParameters, parseAbi } from "viem";
 
 /** DuskEVM's GasPriceOracle, as the quote asks it. */
@@ -54,8 +54,8 @@ vi.mock("@wagmi/core", async (importOriginal) => ({
   getGasPrice,
 }));
 
-vi.mock("$lib/bridge/depositActivity", async (importOriginal) => ({
-  .../** @type {typeof import("$lib/bridge/depositActivity")} */ (
+vi.mock("#lib/bridge/depositActivity.js", async (importOriginal) => ({
+  .../** @type {typeof import("#lib/bridge/depositActivity.js")} */ (
     await importOriginal()
   ),
   pendingDepositAmountLux,
@@ -75,7 +75,7 @@ const TESTNET_TIMES = {
   network: "testnet",
 };
 
-vi.mock("$lib/bridge/bridgeTimes", async () => {
+vi.mock("#lib/bridge/bridgeTimes.js", async () => {
   const { writable } = await import("svelte/store");
   const times = writable({});
 
@@ -88,7 +88,7 @@ vi.mock("$lib/bridge/bridgeTimes", async () => {
 const setTimes = (/** @type {any} */ times) =>
   /** @type {any} */ (bridgeTimes).set(times);
 
-vi.mock("$lib/web3/walletConnection", async () => {
+vi.mock("#lib/web3/walletConnection.js", async () => {
   const { writable } = await import("svelte/store");
 
   return {

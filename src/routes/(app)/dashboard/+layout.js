@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { failureToRejection } from "@duskit/http";
-import { networkStore } from "$lib/stores";
+import { networkStore } from "#lib/stores/index.js";
 
 const createEmptyObject = () => ({});
 

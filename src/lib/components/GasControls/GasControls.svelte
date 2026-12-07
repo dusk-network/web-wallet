@@ -2,10 +2,10 @@
 
 <script>
   import { createEventDispatcher, onMount } from "svelte";
-  import { BigIntInput } from "$lib/components";
-  import { createNumberFormatter } from "$lib/dusk/number";
+  import { BigIntInput } from "#lib/components/index.js";
+  import { createNumberFormatter } from "#lib/dusk/number/index.js";
   import { randomUUID } from "@duskit/string";
-  import { settingsStore } from "$lib/stores";
+  import { settingsStore } from "#lib/stores/index.js";
 
   /** @type {bigint} */
   export let limit;

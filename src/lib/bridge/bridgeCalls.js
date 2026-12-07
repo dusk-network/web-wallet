@@ -6,8 +6,8 @@
 import { evmAddressOf } from "@dusk-network/networks/duskevm";
 import { get } from "svelte/store";
 
-import nodeNetwork from "$lib/stores/nodeNetwork";
-import { duskEvmContractId } from "$lib/web3/duskEvm";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
+import { duskEvmContractId } from "#lib/web3/duskEvm.js";
 
 /** @param {unknown} id */
 const norm = (id) =>

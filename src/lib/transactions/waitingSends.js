@@ -3,7 +3,7 @@
  * it's sent until the node answered its broadcast, it's called off, or it
  * ends. Home says each waits, with Cancel until the node is asked to
  * broadcast it (sendGate). One kept on this device meanwhile
- * ($lib/transactions/unsentSends) stays kept where it never went out and
+ * (#lib/transactions/unsentSends) stays kept where it never went out and
  * nothing said so: as its page closed, reloaded or locked first. It's kept as
  * handed over, with its transaction's hash, nonce and signed bytes, before
  * the node is asked to broadcast it, and until it ends: its page may go
@@ -13,10 +13,10 @@
 
 import { get, writable } from "svelte/store";
 
-import SendPasswordDeclinedError from "$lib/errors/send-password-declined-error";
-import WalletChangedError from "$lib/errors/wallet-changed-error";
-import { BALANCE_MASK } from "$lib/constants";
-import { formatDuskExact } from "$lib/dusk/currency";
+import SendPasswordDeclinedError from "#lib/errors/send-password-declined-error.js";
+import WalletChangedError from "#lib/errors/wallet-changed-error.js";
+import { BALANCE_MASK } from "#lib/constants/index.js";
+import { formatDuskExact } from "#lib/dusk/currency/index.js";
 
 import { unconfirmedHash } from "./describeFailure";
 import { followSentMeanwhile } from "./sentMeanwhile";
@@ -32,7 +32,7 @@ import { keepUnsent } from "./unsentSends";
  * it too, as its account sent something else while it waited (`asks`),
  * which `sendToo` says, or `review` takes to Send's review instead, with
  * what its account sent meanwhile, where that's known (`meanwhile`, looked
- * up in `$lib/transactions/sentMeanwhile`), whether it goes out, as the node
+ * up in `#lib/transactions/sentMeanwhile.js`), whether it goes out, as the node
  * was asked to check it (`goesOut`), and whether the node was asked to
  * broadcast it, its answer not in yet (`handedOver`), and the gate it's
  * sent through. Its amount is said as balances are shown when it's said

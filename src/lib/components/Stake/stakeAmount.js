@@ -11,8 +11,8 @@ import {
 } from "@dusk-network/app-core/amounts";
 import { leastSozuStake } from "@dusk-network/networks/sozu";
 
-import { BALANCE_MASK } from "$lib/constants/balanceMask";
-import { formatDusk, formatFee } from "$lib/dusk/currency/formatDusk";
+import { BALANCE_MASK } from "#lib/constants/balanceMask.js";
+import { formatDusk, formatFee } from "#lib/dusk/currency/formatDusk.js";
 
 /**
  * An amount typed in DUSK, in lux, read as the language writes amounts: "1 000"

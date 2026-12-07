@@ -18,7 +18,7 @@ import {
 import { routes } from "@dusk-network/networks";
 import { get, writable } from "svelte/store";
 
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 import { duskEvm } from "./duskEvm";
 

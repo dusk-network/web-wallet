@@ -16,54 +16,58 @@
     Switch,
     Textbox,
   } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
   import {
     AppAnchorButton,
     CopyField,
     GasControls,
     SectionHead,
-  } from "$lib/components";
-  import { LEGAL_LINKS } from "$lib/constants";
-  import { currencies, formatFee } from "$lib/dusk/currency";
-  import { section } from "$lib/dusk/motion";
-  import { createNumberFormatter } from "$lib/dusk/number";
+  } from "#lib/components/index.js";
+  import { LEGAL_LINKS } from "#lib/constants/index.js";
+  import { currencies, formatFee } from "#lib/dusk/currency/index.js";
+  import { section } from "#lib/dusk/motion/index.js";
+  import { createNumberFormatter } from "#lib/dusk/number/index.js";
   import {
     gasPriceStore,
     gasStore,
     networkStore,
     settingsStore,
     walletStore,
-  } from "$lib/stores";
-  import { AUTO_LOCK_MINUTES } from "$lib/stores/settingsStore";
+  } from "#lib/stores/index.js";
+  import { AUTO_LOCK_MINUTES } from "#lib/stores/settingsStore.js";
   import {
     HIGHEST_DEFAULT_GAS_LIMIT,
     areValidGasSettings,
     highFeeText,
     networkPriceOf,
-  } from "$lib/contracts";
-  import { forgetBridgeRecords } from "$lib/bridge/forgetBridgeRecords";
-  import { deleteContacts } from "$lib/contacts";
+  } from "#lib/contracts/index.js";
+  import { forgetBridgeRecords } from "#lib/bridge/forgetBridgeRecords.js";
+  import { deleteContacts } from "#lib/contacts/index.js";
   import {
     PasskeySetting,
     ProfileNames,
     SendPasswordSetting,
     WalletsSettings,
-  } from "$lib/containers/Wallets";
-  import { WalletChangedError } from "$lib/errors";
-  import { forgetDuskAdded } from "$lib/web3/addDusk";
-  import { forgetEvmWallets } from "$lib/web3/walletConnection";
+  } from "#lib/containers/Wallets/index.js";
+  import { WalletChangedError } from "#lib/errors/index.js";
+  import { forgetDuskAdded } from "#lib/web3/addDusk.js";
+  import { forgetEvmWallets } from "#lib/web3/walletConnection.js";
   import {
     forgetDrafts,
     forgetPlace,
     logout,
     pageTitle,
-  } from "$lib/navigation";
-  import { forgetNoPrf, signalPasskeyGone } from "$lib/security/passkey";
-  import { setSendPasswordLimit } from "$lib/security/sendPassword";
-  import vault from "$lib/vault";
-  import { lockWallets, openWalletName, walletDirectory } from "$lib/wallets";
-  import { clearDirectory } from "$lib/wallets/directory";
-  import { forgetEveryWalletData } from "$lib/wallets/walletData";
+  } from "#lib/navigation/index.js";
+  import { forgetNoPrf, signalPasskeyGone } from "#lib/security/passkey.js";
+  import { setSendPasswordLimit } from "#lib/security/sendPassword.js";
+  import vault from "#lib/vault/index.js";
+  import {
+    lockWallets,
+    openWalletName,
+    walletDirectory,
+  } from "#lib/wallets/index.js";
+  import { clearDirectory } from "#lib/wallets/directory.js";
+  import { forgetEveryWalletData } from "#lib/wallets/walletData.js";
 
   // With one wallet, as before there were more.
   const RESET_ONE = {
@@ -251,7 +255,7 @@
    * tab: the ones known at once, then the vault's.
    *
    * @param {Array<{ key: string }>} held The wallets this tab opened
-   * @param {import("$lib/wallets/directory").WalletDirectory} directory
+   * @param {import("#lib/wallets/directory.js").WalletDirectory} directory
    */
   function countWallets(held, directory) {
     walletsHere = new Set([

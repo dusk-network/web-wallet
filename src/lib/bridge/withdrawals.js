@@ -17,25 +17,25 @@ import { MAX_BATCH } from "@hdauven/dusk-multicall";
 import { get } from "svelte/store";
 import { toHex } from "viem";
 
-import { bridgeNetwork } from "$lib/bridge/bridgeCalls";
+import { bridgeNetwork } from "#lib/bridge/bridgeCalls.js";
 import {
   batchedFetch,
   bridgeFacts,
   loadBridgeDriver,
-} from "$lib/bridge/bridgeReads";
-import { normalizedTxHash } from "$lib/bridge/withdrawalActivityValues";
-import { WITHDRAWAL_GAS_REFUSAL } from "$lib/bridge/withdrawalLifecycle";
-import { errorMessage } from "$lib/dusk/error";
+} from "#lib/bridge/bridgeReads.js";
+import { normalizedTxHash } from "#lib/bridge/withdrawalActivityValues.js";
+import { WITHDRAWAL_GAS_REFUSAL } from "#lib/bridge/withdrawalLifecycle.js";
+import { errorMessage } from "#lib/dusk/error/index.js";
 import {
   gasPriceStore,
   gasStore,
   networkStore,
   settingsStore,
   walletStore,
-} from "$lib/stores";
-import { nodeBaseUrl } from "$lib/url";
-import { duskEvm } from "$lib/web3/walletConnection";
-import { duskEvmContractId, duskEvmDriverUrl } from "$lib/web3/duskEvm";
+} from "#lib/stores/index.js";
+import { nodeBaseUrl } from "#lib/url/index.js";
+import { duskEvm } from "#lib/web3/walletConnection.js";
+import { duskEvmContractId, duskEvmDriverUrl } from "#lib/web3/duskEvm.js";
 
 /**
  * @typedef {import("@dusk-network/app-core/duskevm-withdrawals").PortalCall} PortalCall
@@ -55,7 +55,7 @@ import { duskEvmContractId, duskEvmDriverUrl } from "$lib/web3/duskEvm";
 
 /**
  * DuskEVM's contracts and drivers on Dusk come from the network's file
- * (`$lib/web3/duskEvm`); these set them instead, for local work. The
+ * (`#lib/web3/duskEvm.js`); these set them instead, for local work. The
  * anchor state registry is the one the Portal asks whether a dispute game is
  * proper and respected: with it, a proof goes against a game that has
  * already resolved, so its claim date is exact. `none` leaves it out.

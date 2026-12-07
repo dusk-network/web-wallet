@@ -34,8 +34,8 @@
 
   import { Button, Textbox } from "@duskit/components";
   import { randomUUID } from "@duskit/string";
-  import onPageHidden from "$lib/security/onPageHidden";
-  import { touchOnly } from "$lib/security/touchOnly";
+  import onPageHidden from "#lib/security/onPageHidden.js";
+  import { touchOnly } from "#lib/security/touchOnly.js";
 
   import HoldToShow from "../HoldToShow/HoldToShow.svelte";
 
