@@ -1,6 +1,6 @@
 import { error } from "@sveltejs/kit";
 
-import { networkStore } from "$lib/stores";
+import { networkStore } from "#lib/stores/index.js";
 
 /** @type {import("./$types").PageLoad} */
 export async function load() {

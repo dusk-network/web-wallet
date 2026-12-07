@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { basePath } from "$lib/navigation/addBasePath";
+import { basePath } from "#lib/navigation/addBasePath.js";
 
 import { addBasePath } from "..";
 

@@ -2,7 +2,7 @@
   import { toStore } from "svelte/store";
   import { afterNavigate } from "$app/navigation";
   import { page } from "$app/state";
-  import { appPath } from "$lib/containers/Shell";
+  import { appPath } from "#lib/containers/Shell/index.js";
 
   /** Pages laid out across the window; the others are one column. */
   const WIDE = new Set([

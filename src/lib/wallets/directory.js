@@ -1,6 +1,6 @@
 /**
  * The wallets on this device as the switcher shows them, by their vault ID
- * ($lib/vault): each one's name, when it was given one, and what it showed
+ * (#lib/vault): each one's name, when it was given one, and what it showed
  * the last time it was open: its wallet ID (its first public account, which
  * its contacts are kept by), its profiles' public accounts and shielded
  * addresses, which its history is kept by, and the block it was made at,

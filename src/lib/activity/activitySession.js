@@ -22,9 +22,9 @@ import { sozuFacts } from "@dusk-network/app-core/sozu";
 import { ProfileGenerator } from "@dusk/w3sper";
 import { get } from "svelte/store";
 
-import { bridgeNetwork } from "$lib/bridge/bridgeCalls";
-import { sozuPools } from "$lib/sozu/config";
-import { tellOtherTabs } from "$lib/wallets/tabs";
+import { bridgeNetwork } from "#lib/bridge/bridgeCalls.js";
+import { sozuPools } from "#lib/sozu/config.js";
+import { tellOtherTabs } from "#lib/wallets/tabs.js";
 
 import {
   activityNetworkKey,
@@ -381,7 +381,7 @@ export class ActivitySession {
 
   /**
    * The payments to this account another profile here sent, looked for and
-   * not in the archive's answer yet ($lib/activity/arrivals).
+   * not in the archive's answer yet (#lib/activity/arrivals).
    *
    * @param {number} [now]
    */

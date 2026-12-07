@@ -1,7 +1,7 @@
 <script>
   import { toStore } from "svelte/store";
   import { page } from "$app/state";
-  import { networkStore } from "$lib/stores";
+  import { networkStore } from "#lib/stores/index.js";
 
   import TestnetStrip from "./TestnetStrip.svelte";
   import TopBar from "./TopBar.svelte";

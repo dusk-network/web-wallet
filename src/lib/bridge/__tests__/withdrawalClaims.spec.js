@@ -1,20 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { get } from "svelte/store";
 
-import { rowsOf } from "$lib/activity/__tests__/fixtures/rows";
+import { rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
 
 const mocks = vi.hoisted(() => ({
   readWithdrawalClaims: vi.fn(),
   submitter: "0x2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c",
 }));
 
-vi.mock("$lib/stores", () => ({
+vi.mock("#lib/stores/index.js", () => ({
   walletStore: {
     getDuskEvmProofSubmitter: () => mocks.submitter,
   },
 }));
 
-vi.mock("$lib/bridge/withdrawals", () => ({
+vi.mock("#lib/bridge/withdrawals.js", () => ({
   readWithdrawalClaims: mocks.readWithdrawalClaims,
 }));
 

@@ -8,11 +8,15 @@
 
 import { derived, readable } from "svelte/store";
 
-import { wholeActivity } from "$lib/activity";
-import { withdrawalActivityStore } from "$lib/bridge/withdrawalActivityStorage";
-import { getGasSettings } from "$lib/contracts";
-import { isSozuFunction, sozuStore } from "$lib/sozu";
-import { gasPriceStore, settingsStore, walletStore } from "$lib/stores";
+import { wholeActivity } from "#lib/activity/index.js";
+import { withdrawalActivityStore } from "#lib/bridge/withdrawalActivityStorage.js";
+import { getGasSettings } from "#lib/contracts/index.js";
+import { isSozuFunction, sozuStore } from "#lib/sozu/index.js";
+import {
+  gasPriceStore,
+  settingsStore,
+  walletStore,
+} from "#lib/stores/index.js";
 
 /**
  * The gas a withdrawal's proof or claim takes at most, as far as can be said

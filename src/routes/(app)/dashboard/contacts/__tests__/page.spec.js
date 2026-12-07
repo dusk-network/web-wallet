@@ -1,8 +1,12 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 
-import { listContacts, removeContact, saveContact } from "$lib/contacts";
-import { openTestContacts } from "$lib/test-helpers";
+import {
+  listContacts,
+  removeContact,
+  saveContact,
+} from "#lib/contacts/index.js";
+import { openTestContacts } from "#lib/test-helpers/index.js";
 
 import Contacts from "../+page.svelte";
 
@@ -13,7 +17,7 @@ const names = vi.hoisted(() => ({
 }));
 
 // All of the history, as the page reads it: nothing paid.
-vi.mock("$lib/activity", async (importOriginal) => {
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
   const { readable } = await import("svelte/store");
 
   return {
@@ -27,7 +31,7 @@ vi.mock("$lib/activity", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/activity/counterpartyNames", async (importOriginal) => ({
+vi.mock("#lib/activity/counterpartyNames.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   verifiedNamesOf: names.of,
 }));

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { get } from "svelte/store";
 
-import { nextWalletNumber } from "$lib/vault";
+import { nextWalletNumber } from "#lib/vault/index.js";
 
 import {
   clearDirectory,

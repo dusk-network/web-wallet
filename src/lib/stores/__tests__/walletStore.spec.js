@@ -18,33 +18,33 @@ import {
   Transfer,
 } from "@dusk/w3sper";
 
-import { stakeInfo } from "$lib/mock-data";
+import { stakeInfo } from "#lib/mock-data/index.js";
 import {
   activityFor,
   clearActivityStore,
   noteSentOutcome,
   stopActivity,
-} from "$lib/activity";
+} from "#lib/activity/index.js";
 import { encodeDepositArgs } from "@dusk-network/networks/duskevm";
 import {
   getVerifiedName,
   keepVerifiedName,
-} from "$lib/dusk-domains/verifiedNames";
+} from "#lib/dusk-domains/verifiedNames.js";
 
 import {
   deleteLocalTransactions,
   listLocalTransactions,
   putLocalTransaction,
-} from "$lib/activity/activityStore";
-import { unconfirmedHash } from "$lib/transactions";
-import WalletTreasury from "$lib/wallet-treasury";
+} from "#lib/activity/activityStore.js";
+import { unconfirmedHash } from "#lib/transactions/index.js";
+import WalletTreasury from "#lib/wallet-treasury/index.js";
 import {
   keptMigrations,
   rememberMigration,
-} from "$lib/bridge/migrationActivity";
-import { listContacts, saveContact } from "$lib/contacts";
-import { generateMnemonic, getSeedFromMnemonic } from "$lib/wallet";
-import { WalletChangedError } from "$lib/errors";
+} from "#lib/bridge/migrationActivity.js";
+import { listContacts, saveContact } from "#lib/contacts/index.js";
+import { generateMnemonic, getSeedFromMnemonic } from "#lib/wallet/index.js";
+import { WalletChangedError } from "#lib/errors/index.js";
 
 import { networkStore, settingsStore, walletStore } from "..";
 import { setNetworkReach } from "../networkReach";
@@ -78,13 +78,15 @@ const shown = vi.hoisted(() => ({
   state: /** @type {any} */ (null),
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => {
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
   const { writable } = await import("svelte/store");
 
   shown.state = writable({ loaded: false, rows: [] });
 
   return {
-    .../** @type {typeof import("$lib/activity")} */ (await importOriginal()),
+    .../** @type {typeof import("#lib/activity/index.js")} */ (
+      await importOriginal()
+    ),
     activityFor: vi.fn(() => history.session),
     activityState: { subscribe: shown.state.subscribe },
     clearActivityStore: vi.fn(async () => {}),
@@ -2122,7 +2124,7 @@ describe("Wallet store", async () => {
       vi.useRealTimers();
 
       const { awaitArrival, awaitedArrivals, forgetArrivals } =
-        await import("$lib/activity");
+        await import("#lib/activity/index.js");
 
       try {
         forgetArrivals();

@@ -107,7 +107,7 @@ async function readAlone(decodeBase58, network, nodeUrl, accounts, out) {
   }
 
   const { default: getLensReader } =
-    await import("$lib/dusk-domains/getLensReader");
+    await import("#lib/dusk-domains/getLensReader.js");
   const reader = await getLensReader(network, nodeUrl);
 
   for (const account of accounts) {

@@ -1,5 +1,5 @@
 // we are importing the file directly to avoid importing our own mock
-import { Network } from "$lib/../../node_modules/@dusk/w3sper/src/network/mod";
+import { Network } from "../../../node_modules/@dusk/w3sper/src/network/mod.js";
 
 class NetworkMock extends Network {
   /** @type {boolean} */

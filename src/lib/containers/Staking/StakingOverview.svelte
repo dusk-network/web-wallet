@@ -7,9 +7,9 @@
     mdiWaterOutline,
   } from "@mdi/js";
 
-  import { lastReadText } from "$lib/activity/present";
-  import { DOCUMENTATION_LINKS } from "$lib/constants";
-  import { formatDusk, formatDuskExact } from "$lib/dusk/currency";
+  import { lastReadText } from "#lib/activity/present.js";
+  import { DOCUMENTATION_LINKS } from "#lib/constants/index.js";
+  import { formatDusk, formatDuskExact } from "#lib/dusk/currency/index.js";
   import { Button, Icon } from "@duskit/components";
   import {
     AppAnchor,
@@ -17,13 +17,13 @@
     BalanceValue,
     RewardsByYear,
     SectionHead,
-  } from "$lib/components";
-  import { goto, pageTitle } from "$lib/navigation";
-  import { SOZU_URL } from "$lib/sozu/config";
+  } from "#lib/components/index.js";
+  import { goto, pageTitle } from "#lib/navigation/index.js";
+  import { SOZU_URL } from "#lib/sozu/config.js";
   import { sozuRate as sozuRateOf } from "@dusk-network/app-core/sozu";
   import { duskPerStDusk, feePercent } from "@dusk-network/networks/sozu";
-  import { ratePercent } from "$lib/staking/rewardRate";
-  import { settingsStore } from "$lib/stores";
+  import { ratePercent } from "#lib/staking/rewardRate.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   import ActivityPanel from "../Home/ActivityPanel.svelte";
   import { stakeActions } from "./stakeActions";
@@ -68,21 +68,21 @@
   export let stale = false;
 
   /** What was read from Sozu, and whether this network has it. */
-  /** @type {import("$lib/sozu/sozuStore").SozuState} */
+  /** @type {import("#lib/sozu/sozuStore.js").SozuState} */
   export let sozu;
 
   /** @type {string} */
   export let locale;
 
   /** The history, for the staking in it; null without one. */
-  /** @type {import("$lib/activity/activitySession").ActivityState | null} */
+  /** @type {import("#lib/activity/activitySession.js").ActivityState | null} */
   export let activity = null;
 
   /**
    * All of the history, which the staking in it is read from, not only the
    * page History has shown so far; null without one.
    *
-   * @type {import("$lib/activity").WholeActivity | null}
+   * @type {import("#lib/activity/index.js").WholeActivity | null}
    */
   export let wholeActivity = null;
 

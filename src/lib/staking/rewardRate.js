@@ -9,7 +9,7 @@
 import { nativeRewards } from "@dusk-network/app-core/sozu";
 import { nativeRateEstimate } from "@dusk-network/networks/rates";
 
-import { archiveAt } from "$lib/activity/activityHistory";
+import { archiveAt } from "#lib/activity/activityHistory.js";
 
 /** How long an estimate is kept: a day. */
 const DAY_MS = 86_400_000;

@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
 import {
   SENT_AFTER_DONT_SEND,
   shortAddress,
   timeLabel,
-} from "$lib/activity/present";
-import { settingsStore } from "$lib/stores";
+} from "#lib/activity/present.js";
+import { settingsStore } from "#lib/stores/index.js";
 
 import HistoryView from "../HistoryView.svelte";
 
@@ -60,8 +60,8 @@ const state = {
 /** The profile's whole history, as Export reads it. */
 const history = vi.hoisted(() => ({ whole: vi.fn() }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
 
   return {
@@ -204,7 +204,7 @@ describe("HistoryView", () => {
   // was "Sent after all" for a few seconds, then an ordinary Sent row.
   it("should say a send that went out after Don't send was one, with when it landed, in its row and its details, until they're opened once", async () => {
     const { markSentAfterDontSend, sentAfterDontSend } =
-      await import("$lib/transactions/sentAfterDontSend");
+      await import("#lib/transactions/sentAfterDontSend.js");
     const { get } = await import("svelte/store");
     const [declined, other] = state.rows;
     const rowText = () =>
@@ -246,7 +246,7 @@ describe("HistoryView", () => {
   // send, and took the sender's warning as it was opened.
   it("should say a send went out after Don't send in the sender's row alone, and leave the warning to it as the row of the profile it paid opens", async () => {
     const { markSentAfterDontSend, seenSentAfterDontSend, sentAfterDontSend } =
-      await import("$lib/transactions/sentAfterDontSend");
+      await import("#lib/transactions/sentAfterDontSend.js");
     const { get } = await import("svelte/store");
     const hash = "c3".repeat(32);
     const received = row(hash, WINTER, { direction: "in", from: ACCOUNT });
@@ -276,7 +276,7 @@ describe("HistoryView", () => {
   // before the warning was; they said Completed, and it stayed unread.
   it("should say a send went out after Don't send in its details once that's said while they show, and from then on in its row no more", async () => {
     const { markSentAfterDontSend, seenSentAfterDontSend, sentAfterDontSend } =
-      await import("$lib/transactions/sentAfterDontSend");
+      await import("#lib/transactions/sentAfterDontSend.js");
     const { get } = await import("svelte/store");
     const [declined] = state.rows;
     const { container, rerender } = render(HistoryView, {
@@ -310,8 +310,9 @@ describe("HistoryView", () => {
   // Then Lena's and Amélie's: "From sofiadesign.dusk" said nothing of her
   // not being a contact, and a long memo cut off whom it was from.
   it("should mark a memo that came in from an address not in the contacts as the sender's words, after whom it's from, a .dusk name or not", async () => {
-    const { saveContact, removeContact } = await import("$lib/contacts");
-    const { openTestContacts } = await import("$lib/test-helpers");
+    const { saveContact, removeContact } =
+      await import("#lib/contacts/index.js");
+    const { openTestContacts } = await import("#lib/test-helpers/index.js");
     const STRANGER =
       "oUgxBUWEPyFAekXW9T2UdJBcMF7xAuBfstrCX8ATXFk7MusqddFGoq2LN9euCbwVuXpSM5rGLKNUb6NVPFUVM5g4pA6CnXjNfNVBiy91NcH9eBVcdcG1eYUaKWQSYQ9t2um";
     const SOFIA =

@@ -9,22 +9,25 @@
   import { mdiCheck } from "@mdi/js";
 
   import { Button, Switch, Textbox } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { formatDuskExact, formatDuskPlain } from "$lib/dusk/currency";
-  import { getDecimalSeparator } from "$lib/dusk/number";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import {
+    formatDuskExact,
+    formatDuskPlain,
+  } from "#lib/dusk/currency/index.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
   import { randomUUID } from "@duskit/string";
-  import { UnlockPasswordField } from "$lib/components";
+  import { UnlockPasswordField } from "#lib/components/index.js";
   import {
     amountProblem,
     readDuskInput,
-  } from "$lib/components/Stake/stakeAmount";
-  import { InvalidPasswordError } from "$lib/errors";
+  } from "#lib/components/Stake/stakeAmount.js";
+  import { InvalidPasswordError } from "#lib/errors/index.js";
   import {
     sendPasswordLimit,
     setSendPasswordLimit,
-  } from "$lib/security/sendPassword";
-  import { settingsStore, walletStore } from "$lib/stores";
-  import vault from "$lib/vault";
+  } from "#lib/security/sendPassword.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
+  import vault from "#lib/vault/index.js";
 
   const id = randomUUID();
   const hasPassword = vault.exists();

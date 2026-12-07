@@ -1,9 +1,9 @@
 // we are importing the file directly to avoid importing our own mock
-import { AddressSyncer } from "$lib/../../node_modules/@dusk/w3sper/src/network/syncer/address";
+import { AddressSyncer } from "../../../node_modules/@dusk/w3sper/src/network/syncer/address.js";
 
-import { cacheUnspentNotes } from "$lib/mock-data";
+import { cacheUnspentNotes } from "#lib/mock-data/index.js";
 
-import notesArrayToMap from "$lib/wallet/notesArrayToMap";
+import notesArrayToMap from "#lib/wallet/notesArrayToMap.js";
 
 /**
  * @template T

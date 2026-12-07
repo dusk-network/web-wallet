@@ -10,18 +10,28 @@
   import { onDestroy } from "svelte";
 
   import { Button, Icon } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
   import {
     MnemonicInput,
     RecoveryWordsCheck,
     UnlockPasswordField,
-  } from "$lib/components";
-  import { InvalidPasswordError } from "$lib/errors";
-  import { goto, pageTitle } from "$lib/navigation";
-  import { networkStore, walletStore } from "$lib/stores";
-  import vault, { DUPLICATE_PHRASE, nextWalletNumber } from "$lib/vault";
-  import { getSeedFromMnemonic, profileGeneratorFrom } from "$lib/wallet";
-  import { addWallet, walletDirectory, walletLabel } from "$lib/wallets";
+  } from "#lib/components/index.js";
+  import { InvalidPasswordError } from "#lib/errors/index.js";
+  import { goto, pageTitle } from "#lib/navigation/index.js";
+  import { networkStore, walletStore } from "#lib/stores/index.js";
+  import vault, {
+    DUPLICATE_PHRASE,
+    nextWalletNumber,
+  } from "#lib/vault/index.js";
+  import {
+    getSeedFromMnemonic,
+    profileGeneratorFrom,
+  } from "#lib/wallet/index.js";
+  import {
+    addWallet,
+    walletDirectory,
+    walletLabel,
+  } from "#lib/wallets/index.js";
 
   import MnemonicPhrase from "../../../(welcome)/setup/create/MnemonicPhrase.svelte";
   import MnemonicPreSetup from "../../../(welcome)/setup/create/MnemonicPreSetup.svelte";

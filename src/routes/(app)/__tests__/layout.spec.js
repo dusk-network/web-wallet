@@ -11,15 +11,15 @@ import { act, cleanup, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 import { ProfileGenerator } from "@dusk/w3sper";
 
-import * as navigation from "$lib/navigation";
-import * as routeHistory from "$lib/bridge/routeHistory";
-import { SendPasswordDeclinedError } from "$lib/errors";
+import * as navigation from "#lib/navigation/index.js";
+import * as routeHistory from "#lib/bridge/routeHistory.js";
+import { SendPasswordDeclinedError } from "#lib/errors/index.js";
 import {
   sendPasswordFor,
   setSendPasswordLimit,
-} from "$lib/security/sendPassword";
-import { settingsStore, walletStore } from "$lib/stores";
-import vault from "$lib/vault";
+} from "#lib/security/sendPassword.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import vault from "#lib/vault/index.js";
 
 import { load } from "../+layout";
 import Layout from "../+layout.svelte";

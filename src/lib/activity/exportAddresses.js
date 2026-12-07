@@ -4,7 +4,7 @@
  * same file after a lock as before it. A migration's gas there is the
  * person's only from an address of theirs (`makeExport`).
  *
- * Each wallet's are kept under its own name ($lib/wallets/dataNames), by its
+ * Each wallet's are kept under its own name (#lib/wallets/dataNames), by its
  * profiles' public accounts.
  *
  * `${APP_KEY}-export-evm`: { [public account]: ["0x…", …] }
@@ -12,12 +12,12 @@
 
 import { writable } from "svelte/store";
 
-import { walletDataScope } from "$lib/wallets/dataNames";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 import {
   changeRecords,
   openRecords,
   walletRecords,
-} from "$lib/wallets/walletRecords";
+} from "#lib/wallets/walletRecords.js";
 
 const KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-export-evm`;
 

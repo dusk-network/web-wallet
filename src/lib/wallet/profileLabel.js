@@ -1,5 +1,5 @@
-import { getVerifiedName } from "$lib/dusk-domains/verifiedNames";
-import { profileNameAt } from "$lib/wallets/directory";
+import { getVerifiedName } from "#lib/dusk-domains/verifiedNames.js";
+import { profileNameAt } from "#lib/wallets/directory.js";
 
 /**
  * How the wallet names one of its profiles: the name it was given here, or

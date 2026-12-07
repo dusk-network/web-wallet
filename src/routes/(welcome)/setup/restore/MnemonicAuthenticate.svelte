@@ -1,6 +1,6 @@
 <script>
-  import { MnemonicInput } from "$lib/components";
-  import { IconHeadingCard } from "$lib/containers/Cards";
+  import { MnemonicInput } from "#lib/components/index.js";
+  import { IconHeadingCard } from "#lib/containers/Cards/index.js";
 
   /** @type {boolean} */
   export let isValid = false;

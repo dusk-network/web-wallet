@@ -15,12 +15,16 @@ import {
 } from "../arrivalNotice";
 import { networks } from "@dusk-network/networks";
 
-import { activityFor, activityState, stopActivity } from "$lib/activity";
-import fixture from "$lib/activity/__tests__/fixtures/activity-testnet.json";
-import { fakeArchive } from "$lib/activity/__tests__/fixtures/fakeArchive";
-import TransactionStatus from "$lib/components/TransactionStatus/TransactionStatus.svelte";
-import { settingsStore, walletStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import {
+  activityFor,
+  activityState,
+  stopActivity,
+} from "#lib/activity/index.js";
+import fixture from "#lib/activity/__tests__/fixtures/activity-testnet.json";
+import { fakeArchive } from "#lib/activity/__tests__/fixtures/fakeArchive.js";
+import TransactionStatus from "#lib/components/TransactionStatus/TransactionStatus.svelte";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { followArrivals } from "../arrivalFollowing";
 
@@ -74,7 +78,7 @@ vi.mock("../routeFollowing", () => ({
   followRouteTransfers: mocks.followRouteTransfers,
 }));
 
-vi.mock("$lib/navigation", () => ({ goto: mocks.goto }));
+vi.mock("#lib/navigation/index.js", () => ({ goto: mocks.goto }));
 
 // A send followed until a block takes it: not before a test says so.
 const sends = vi.hoisted(() => ({
@@ -82,7 +86,7 @@ const sends = vi.hoisted(() => ({
   followTransaction: vi.fn(() => new Promise(() => {})),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   followTransaction: sends.followTransaction,
 }));
@@ -731,7 +735,7 @@ describe("Being told when a transfer arrives", () => {
       const fresh = {
         notice: await import("../arrivalNotice"),
         send: await import("../sendArrival"),
-        settings: (await import("$lib/stores/settingsStore")).default,
+        settings: (await import("#lib/stores/settingsStore.js")).default,
       };
       /** @type {PromiseWithResolvers<any>} */
       const ready = Promise.withResolvers();

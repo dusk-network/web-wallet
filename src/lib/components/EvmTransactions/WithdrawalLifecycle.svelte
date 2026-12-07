@@ -2,22 +2,22 @@
   import { createEventDispatcher, onDestroy, onMount } from "svelte";
   import { mdiContain } from "@mdi/js";
 
-  import bridgeTimes from "$lib/bridge/bridgeTimes";
-  import { WITHDRAWAL, routeTime } from "$lib/bridge/routeTimes";
-  import { withdrawalExplorerUrl } from "$lib/bridge/withdrawalActivity";
+  import bridgeTimes from "#lib/bridge/bridgeTimes.js";
+  import { WITHDRAWAL, routeTime } from "#lib/bridge/routeTimes.js";
+  import { withdrawalExplorerUrl } from "#lib/bridge/withdrawalActivity.js";
   import {
     PREPARED_PROOF_MS,
     loadProveNowClaim,
-  } from "$lib/bridge/withdrawals";
+  } from "#lib/bridge/withdrawals.js";
   import {
     WITHDRAWAL_TIMELINE_STEPS,
     withdrawalActionFailure,
     withdrawalStageProgress,
-  } from "$lib/bridge/withdrawalLifecycle";
+  } from "#lib/bridge/withdrawalLifecycle.js";
   import { Button, Icon } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
-  import { duskExplorerTx } from "$lib/url";
-  import { duskEvm } from "$lib/web3/walletConnection";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+  import { duskExplorerTx } from "#lib/url/index.js";
+  import { duskEvm } from "#lib/web3/walletConnection.js";
 
   import Banner from "../Banner/Banner.svelte";
   import BridgeTimeline from "./BridgeTimeline.svelte";

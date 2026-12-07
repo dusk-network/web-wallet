@@ -1,8 +1,8 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { ProfileGenerator } from "@dusk/w3sper";
 
-import { contactsNamespace } from "$lib/contacts/contactsVault";
-import { settingsStore, walletStore } from "$lib/stores";
+import { contactsNamespace } from "#lib/contacts/contactsVault.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
 
 import { initializeWallet } from "..";
 
@@ -125,9 +125,9 @@ describe("initializeWallet", () => {
   });
 
   it("should take the place of every wallet here: the others' data gone, its own kept under the names of before", async () => {
-    const { default: vault } = await import("$lib/vault");
+    const { default: vault } = await import("#lib/vault/index.js");
     const { noteActiveWallet, readDirectory } =
-      await import("$lib/wallets/directory");
+      await import("#lib/wallets/directory.js");
     const mnemonic =
       "cart dad sail wreck robot grit combine noble rap farm slide sad";
     const migrations = `${CONFIG.LOCAL_STORAGE_APP_KEY}-migrations`;

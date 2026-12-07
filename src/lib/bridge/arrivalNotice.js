@@ -11,10 +11,10 @@
  */
 
 import { dev } from "$app/env";
-import { basePath } from "$lib/navigation/addBasePath";
+import { basePath } from "#lib/navigation/addBasePath.js";
 import { derived, get, writable } from "svelte/store";
 
-import settingsStore from "$lib/stores/settingsStore";
+import settingsStore from "#lib/stores/settingsStore.js";
 
 const KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-arrival-notice`;
 

@@ -1,16 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
-import { formatFee } from "$lib/dusk/currency";
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
-import { settingsStore, walletStore } from "$lib/stores";
-import { outcomeUnknown } from "$lib/transactions";
+import { formatFee } from "#lib/dusk/currency/index.js";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import { outcomeUnknown } from "#lib/transactions/index.js";
 
 import { Allocate } from "..";
 
 /** The language's decimal separator, as the browser gives it. */
 const separator = vi.hoisted(() => ({ value: "." }));
 
-vi.mock("$lib/dusk/number", async (importOriginal) => ({
+vi.mock("#lib/dusk/number/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   getDecimalSeparator: () => separator.value,
 }));

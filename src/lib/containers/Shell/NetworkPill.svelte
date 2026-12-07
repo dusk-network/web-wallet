@@ -5,11 +5,15 @@
   import { page } from "$app/state";
   import { mdiChevronDown } from "@mdi/js";
   import { Button, Icon } from "@duskit/components";
-  import { SyncBar } from "$lib/components";
-  import { handlePageClick } from "$lib/dusk/ui-helpers/handlePageClick";
-  import { lastReadText } from "$lib/activity/present";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
-  import { setNetworkReach } from "$lib/stores/networkReach";
+  import { SyncBar } from "#lib/components/index.js";
+  import { handlePageClick } from "#lib/dusk/ui-helpers/handlePageClick.js";
+  import { lastReadText } from "#lib/activity/present.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
+  import { setNetworkReach } from "#lib/stores/networkReach.js";
 
   import { networkLabel } from "./navigation";
 

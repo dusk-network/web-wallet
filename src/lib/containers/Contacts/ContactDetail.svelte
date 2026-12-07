@@ -10,8 +10,8 @@
   } from "@mdi/js";
   import { resolve } from "$app/paths";
   import { AnchorButton, Button, CopyButton, Icon } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { FullAddress, SectionHead } from "$lib/components";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import { FullAddress, SectionHead } from "#lib/components/index.js";
   import {
     contactNameText,
     contactNamesOf,
@@ -20,12 +20,12 @@
     markContactNameChecked,
     markContactNameMoved,
     saveContact,
-  } from "$lib/contacts";
-  import { addBasePath } from "$lib/navigation";
-  import { settingsStore } from "$lib/stores";
+  } from "#lib/contacts/index.js";
+  import { addBasePath } from "#lib/navigation/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   import ActivityRowItem from "../Home/ActivityRowItem.svelte";
-  import { groupByDay } from "$lib/activity/present";
+  import { groupByDay } from "#lib/activity/present.js";
 
   import {
     activityWith,

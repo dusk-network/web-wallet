@@ -2,8 +2,8 @@
 
 <script>
   import { page } from "$app/state";
-  import { AppAnchorButton } from "$lib/components";
-  import { WelcomeShell } from "$lib/containers/Shell";
+  import { AppAnchorButton } from "#lib/components/index.js";
+  import { WelcomeShell } from "#lib/containers/Shell/index.js";
 
   const { error, status } = page;
 </script>

@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
-import { goto } from "$lib/navigation";
-import { walletStore } from "$lib/stores";
+import { goto } from "#lib/navigation/index.js";
+import { walletStore } from "#lib/stores/index.js";
 
 import { sendUnsentAgain } from "./unsentSends";
 

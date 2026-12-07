@@ -11,9 +11,9 @@
    */
   import { onMount } from "svelte";
 
-  import { paidInSentence } from "$lib/activity/present";
+  import { paidInSentence } from "#lib/activity/present.js";
   import { Button } from "@duskit/components";
-  import { settingsStore } from "$lib/stores";
+  import { settingsStore } from "#lib/stores/index.js";
 
   import Banner from "../Banner/Banner.svelte";
 

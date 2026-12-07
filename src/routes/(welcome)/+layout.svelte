@@ -2,9 +2,9 @@
   import { onDestroy } from "svelte";
 
   import { Button, ErrorDetails, Throbber } from "@duskit/components";
-  import { Banner } from "$lib/components";
-  import { WelcomeShell } from "$lib/containers/Shell";
-  import { networkStore } from "$lib/stores";
+  import { Banner } from "#lib/components/index.js";
+  import { WelcomeShell } from "#lib/containers/Shell/index.js";
+  import { networkStore } from "#lib/stores/index.js";
 
   /** How long connecting goes on without a word, in milliseconds. */
   const QUIET_FOR = 5000;

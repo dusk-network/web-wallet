@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { networks } from "@dusk-network/networks";
 
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
-import { cardRoutes } from "$lib/bridge/cardRoutes";
-import { claimDay } from "$lib/bridge/claimDate";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { cardRoutes } from "#lib/bridge/cardRoutes.js";
+import { claimDay } from "#lib/bridge/claimDate.js";
 
 import {
   BRIDGE_ACTIVITY_GROUPS,
@@ -79,7 +79,7 @@ const deposit = (stage, fields = {}) => ({
 
 describe("routeTransferRow", () => {
   it("lists a migration known only by its payout when it was paid, saying so", () => {
-    const route = /** @type {import("$lib/bridge/cardRoutes").CardRoute} */ (
+    const route = /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */ (
       cardRoutes(networks.mainnet).find(({ id }) => id === "bsc-to-dusk")
     );
     const row = routeTransferRow(
@@ -105,13 +105,13 @@ describe("routeTransferRow", () => {
 });
 
 describe("routeTransferRow, on a transfer out", () => {
-  const route = /** @type {import("$lib/bridge/cardRoutes").CardRoute} */ (
+  const route = /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */ (
     cardRoutes(networks.mainnet).find(({ id }) => id === "dusk-to-bsc")
   );
   const NOW = Date.UTC(2026, 10, 5, 12);
   /**
-   * @param {Partial<import("$lib/bridge/migrationActivity").RouteTransfer>} fields
-   * @returns {import("$lib/bridge/migrationActivity").RouteTransfer}
+   * @param {Partial<import("#lib/bridge/migrationActivity.js").RouteTransfer>} fields
+   * @returns {import("#lib/bridge/migrationActivity.js").RouteTransfer}
    */
   const transfer = (fields) => ({
     amountLux: 5_000_000_000n,
@@ -570,7 +570,7 @@ describe("a withdrawal's proof and claim on Dusk", () => {
 });
 
 describe("an approval no migration spent", () => {
-  const route = /** @type {import("$lib/bridge/cardRoutes").CardRoute} */ (
+  const route = /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */ (
     cardRoutes(networks.mainnet).find(({ id }) => id === "bsc-to-dusk")
   );
   const OWNER = `0x${"44".repeat(20)}`;
@@ -691,13 +691,14 @@ describe("an approval no migration spent", () => {
 
 describe("each row's amount, while balances are hidden", () => {
   const masked = { ...options, masked: true };
-  const service = /** @type {import("$lib/bridge/cardRoutes").CardRoute} */ (
+  const service = /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */ (
     cardRoutes(networks.mainnet).find(({ id }) => id === "dusk-to-bsc")
   );
-  const migration = /** @type {import("$lib/bridge/cardRoutes").CardRoute} */ (
-    cardRoutes(networks.mainnet).find(({ id }) => id === "bsc-to-dusk")
-  );
-  /** @type {import("$lib/bridge/migrationActivity").RouteTransfer} */
+  const migration =
+    /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */ (
+      cardRoutes(networks.mainnet).find(({ id }) => id === "bsc-to-dusk")
+    );
+  /** @type {import("#lib/bridge/migrationActivity.js").RouteTransfer} */
   const transfer = {
     amountLux: 12_345_678_900_000n,
     arrivedAt: SENT,

@@ -1,4 +1,4 @@
-import { gasStore } from "$lib/stores";
+import { gasStore } from "#lib/stores/index.js";
 import { get } from "svelte/store";
 
 /**

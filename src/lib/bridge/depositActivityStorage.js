@@ -1,30 +1,30 @@
 import { writable } from "svelte/store";
 
-import { duskEvm } from "$lib/web3/walletConnection";
+import { duskEvm } from "#lib/web3/walletConnection.js";
 import {
   normalizedAddress,
   normalizedAmountWei,
   normalizedDuskTxHash,
   normalizedTxHash,
   stringValue,
-} from "$lib/bridge/withdrawalActivityValues";
+} from "#lib/bridge/withdrawalActivityValues.js";
 
-import { DEPOSIT_ACTIVITY_KEY as ACTIVITY_STORAGE_KEY } from "$lib/bridge/bridgeRecordKeys";
-import { isDepositTerminal } from "$lib/bridge/depositLifecycle";
-import { walletDataName, walletDataScope } from "$lib/wallets/dataNames";
+import { DEPOSIT_ACTIVITY_KEY as ACTIVITY_STORAGE_KEY } from "#lib/bridge/bridgeRecordKeys.js";
+import { isDepositTerminal } from "#lib/bridge/depositLifecycle.js";
+import { walletDataName, walletDataScope } from "#lib/wallets/dataNames.js";
 import {
   changeRecords,
   openRecords,
   recordsOf,
   walletRecords,
-} from "$lib/wallets/walletRecords";
+} from "#lib/wallets/walletRecords.js";
 
 /**
  * Each wallet's deposits are kept under its own name: work that writes
  * them after it waits takes its wallet's as it begins (`scope`), and keeps
- * them there whichever wallet is open by then ($lib/wallets/walletRecords).
+ * them there whichever wallet is open by then (#lib/wallets/walletRecords).
  *
- * @typedef {import("$lib/wallets/dataNames").WalletDataScope} WalletDataScope
+ * @typedef {import("#lib/wallets/dataNames.js").WalletDataScope} WalletDataScope
  */
 
 const MAX_STORED_ITEMS = 100;
@@ -162,7 +162,7 @@ function readStoredItems(scope) {
   }
 }
 
-/** A wallet's deposits, by transaction ($lib/wallets/walletRecords). */
+/** A wallet's deposits, by transaction (#lib/wallets/walletRecords). */
 const deposits = walletRecords({
   keyOf: (/** @type {DepositActivityItem} */ item) => item.transactionHash,
   name: ACTIVITY_STORAGE_KEY,

@@ -4,12 +4,12 @@
   import { mdiCubeOutline } from "@mdi/js";
 
   import { Button, ErrorAlert } from "@duskit/components";
-  import { logout } from "$lib/navigation";
+  import { logout } from "#lib/navigation/index.js";
 
-  import { SyncBar } from "$lib/components";
-  import IconHeadingCard from "$lib/containers/Cards/IconHeadingCard.svelte";
+  import { SyncBar } from "#lib/components/index.js";
+  import IconHeadingCard from "#lib/containers/Cards/IconHeadingCard.svelte";
 
-  import { walletStore } from "$lib/stores";
+  import { walletStore } from "#lib/stores/index.js";
 
   $: ({ syncStatus } = $walletStore);
 

@@ -11,29 +11,32 @@ import { get } from "svelte/store";
 import { Network } from "@dusk/w3sper";
 import { networks } from "@dusk-network/networks";
 
-import { forgetBridgeRecords } from "$lib/bridge/forgetBridgeRecords";
-import { finalizeWithdrawal, proveWithdrawal } from "$lib/bridge/withdrawals";
+import { forgetBridgeRecords } from "#lib/bridge/forgetBridgeRecords.js";
+import {
+  finalizeWithdrawal,
+  proveWithdrawal,
+} from "#lib/bridge/withdrawals.js";
 import {
   keptMigrations,
   rememberMigration,
-} from "$lib/bridge/migrationActivity";
+} from "#lib/bridge/migrationActivity.js";
 import {
   getRememberedWithdrawalTransaction,
   rememberWithdrawalTransaction,
   updateWithdrawalTransaction,
-} from "$lib/bridge/withdrawalActivityStorage";
+} from "#lib/bridge/withdrawalActivityStorage.js";
 import {
   rememberHistoryWithdrawals,
   withdrawalActivityStore,
-} from "$lib/bridge/withdrawalActivity";
-import { cardRoutes } from "$lib/bridge/cardRoutes";
-import { sendMigration } from "$lib/bridge/routeFlows";
-import { WalletChangedError } from "$lib/errors";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { settingsStore, walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
-import { initializeWallet } from "$lib/wallet";
+} from "#lib/bridge/withdrawalActivity.js";
+import { cardRoutes } from "#lib/bridge/cardRoutes.js";
+import { sendMigration } from "#lib/bridge/routeFlows.js";
+import { WalletChangedError } from "#lib/errors/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
+import { initializeWallet } from "#lib/wallet/index.js";
 
 import { suffixOf, walletDataScope } from "../dataNames";
 import { readDirectory } from "../directory";
@@ -41,9 +44,10 @@ import { forgetEveryWalletData, forgetWalletData } from "../walletData";
 import { addWallet, switchToWallet, unlockWallets } from "..";
 
 // Each wallet's profiles their own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 /** What DuskEVM's withdrawals package answers, when the test says. */
@@ -63,10 +67,13 @@ const evm = vi.hoisted(() => ({
 /** DuskEVM's explorer, asked for withdrawals by their nonces. */
 const explorer = vi.hoisted(() => ({ findWithdrawalsByNonce: vi.fn() }));
 
-vi.mock("$lib/bridge/blockscoutWithdrawalActivity", async (importOriginal) => ({
-  .../** @type {object} */ (await importOriginal()),
-  findWithdrawalsByNonce: explorer.findWithdrawalsByNonce,
-}));
+vi.mock(
+  "#lib/bridge/blockscoutWithdrawalActivity.js",
+  async (importOriginal) => ({
+    .../** @type {object} */ (await importOriginal()),
+    findWithdrawalsByNonce: explorer.findWithdrawalsByNonce,
+  }),
+);
 
 vi.mock(
   "@dusk-network/app-core/duskevm-withdrawals",
@@ -76,9 +83,9 @@ vi.mock(
   }),
 );
 
-vi.mock("$lib/web3/walletConnection", async () => {
+vi.mock("#lib/web3/walletConnection.js", async () => {
   const { writable } = await import("svelte/store");
-  const { duskEvm } = await import("$lib/web3/duskEvm");
+  const { duskEvm } = await import("#lib/web3/duskEvm.js");
 
   return {
     // The account the migrations below are reviewed for.
@@ -97,7 +104,7 @@ vi.mock("@wagmi/core", async (importOriginal) => ({
   waitForTransactionReceipt: evm.waitForTransactionReceipt,
 }));
 
-vi.mock("$lib/web3/migration", () => ({
+vi.mock("#lib/web3/migration.js", () => ({
   allowance: evm.allowance,
   approve: evm.approve,
   getBalanceOfCoin: vi.fn(),

@@ -5,9 +5,9 @@
    * was given here. It's the wallet open as the review is drawn: another
    * wallet draws the review again.
    */
-  import { networkStore, walletStore } from "$lib/stores";
-  import profileLabel from "$lib/wallet/profileLabel";
-  import { openProfileNames, openWalletName } from "$lib/wallets";
+  import { networkStore, walletStore } from "#lib/stores/index.js";
+  import profileLabel from "#lib/wallet/profileLabel.js";
+  import { openProfileNames, openWalletName } from "#lib/wallets/index.js";
 
   $: ({ currentProfile, profiles } = $walletStore);
   $: profile = profileLabel(

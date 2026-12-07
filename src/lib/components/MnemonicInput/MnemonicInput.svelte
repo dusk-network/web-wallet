@@ -38,10 +38,10 @@
   import { mdiAlertOutline, mdiContentPaste } from "@mdi/js";
 
   import { Button } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
   import { randomUUID } from "@duskit/string";
-  import onPageHidden from "$lib/security/onPageHidden";
-  import { touchOnly } from "$lib/security/touchOnly";
+  import onPageHidden from "#lib/security/onPageHidden.js";
+  import { touchOnly } from "#lib/security/touchOnly.js";
 
   import { phraseProblem, wordsOf } from "./phraseProblem";
   import {

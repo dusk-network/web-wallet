@@ -3,20 +3,20 @@ import {
   fetchWithdrawalActivity,
   findWithdrawalsByNonce,
   withdrawalExplorerUrl,
-} from "$lib/bridge/blockscoutWithdrawalActivity";
+} from "#lib/bridge/blockscoutWithdrawalActivity.js";
 import {
   getRememberedWithdrawalActivity,
   hydrateWithdrawalActivity,
   rememberWithdrawalTransaction,
   rememberedWithdrawals,
   updateWithdrawalTransaction,
-} from "$lib/bridge/withdrawalActivityStorage";
+} from "#lib/bridge/withdrawalActivityStorage.js";
 import {
   MAX_ACTIVITY_ITEMS,
   normalizedAddress,
-} from "$lib/bridge/withdrawalActivityValues";
-import { errorMessage } from "$lib/dusk/error";
-import { walletDataScope } from "$lib/wallets/dataNames";
+} from "#lib/bridge/withdrawalActivityValues.js";
+import { errorMessage } from "#lib/dusk/error/index.js";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 
 /** @typedef {import("./withdrawalActivityValues").WithdrawalActivityItem} WithdrawalActivityItem */
 
@@ -29,7 +29,7 @@ export {
   WITHDRAWAL_TIMELINE_STEPS,
   withdrawalStageLabel,
   withdrawalStageProgress,
-} from "$lib/bridge/withdrawalLifecycle";
+} from "#lib/bridge/withdrawalLifecycle.js";
 export {
   getRememberedWithdrawalActivity,
   hydrateWithdrawalActivity,
@@ -42,7 +42,7 @@ export {
   resumeWithdrawalTracking,
   trackWithdrawalTransaction,
   withdrawalActivityStore,
-} from "$lib/bridge/withdrawalTracking";
+} from "#lib/bridge/withdrawalTracking.js";
 
 /**
  * @param {WithdrawalActivityItem[]} remembered
@@ -143,7 +143,7 @@ const LOOKUP_AGAIN_MS = 300_000;
 const lookedUp = new Map();
 
 /**
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @param {bigint} nonce
  */
 const lookupOf = (scope, nonce) => `${scope.owner}\n${nonce}`;
@@ -153,7 +153,7 @@ const lookupOf = (scope, nonce) => `${scope.owner}\n${nonce}`;
  * pay, as before the history read it, take it from the history.
  *
  * @param {{ hash: `0x${string}`, recipient?: string | null }[]} known
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @returns {Set<string | null>}
  */
 function keptWithdrawals(known, scope) {
@@ -181,7 +181,7 @@ function keptWithdrawals(known, scope) {
  * as this begins), whichever wallet is open once they're found.
  *
  * @param {{ hash: `0x${string}`, nonce: bigint, recipient?: string | null }[]} known
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  * @returns {Promise<WithdrawalActivityItem[]>} Those found
  */
 export async function rememberHistoryWithdrawals(
@@ -231,7 +231,7 @@ export async function rememberHistoryWithdrawals(
  *
  * @param {{ hash: `0x${string}`, nonce: bigint, recipient?: string | null }[]} missing
  * @param {Awaited<ReturnType<typeof findWithdrawalsByNonce>>} found
- * @param {import("$lib/wallets/dataNames").WalletDataScope} scope
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} scope
  * @returns {WithdrawalActivityItem[]}
  */
 function keepFound(missing, found, scope) {

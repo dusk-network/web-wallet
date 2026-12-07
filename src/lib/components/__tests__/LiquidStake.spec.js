@@ -8,10 +8,10 @@ import {
 } from "@testing-library/svelte";
 import { POSITION_WORDS } from "@dusk-network/app-core/sozu";
 
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
-import { settingsStore } from "$lib/stores";
-import { outcomeUnknown } from "$lib/transactions";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
+import { settingsStore } from "#lib/stores/index.js";
+import { outcomeUnknown } from "#lib/transactions/index.js";
 
 import { LiquidStake } from "..";
 
@@ -19,7 +19,7 @@ const { followTransaction } = vi.hoisted(() => ({
   followTransaction: vi.fn(() => new Promise(() => {})),
 }));
 
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   ...(await importOriginal()),
   followTransaction,
 }));
@@ -33,7 +33,7 @@ const activity = vi.hoisted(() => ({
     ),
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => ({
+vi.mock("#lib/activity/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   currentActivity: () => activity,
 }));

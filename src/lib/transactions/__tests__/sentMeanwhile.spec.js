@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { timeLabel } from "$lib/activity/present";
+import { timeLabel } from "#lib/activity/present.js";
 
 import {
   CHECKING_TEXT,

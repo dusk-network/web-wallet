@@ -1,7 +1,7 @@
 /*
  * Sections open and close the same way everywhere: over base, their height
  * and opacity together, and back over fast. Those Svelte shows use
- * `transition:section` from $lib/dusk/motion; a <details> does it here,
+ * `transition:section` from #lib/dusk/motion; a <details> does it here,
  * where the browser can (elsewhere it opens and closes at once).
  *
  * Error details are left out: they open as they always did.

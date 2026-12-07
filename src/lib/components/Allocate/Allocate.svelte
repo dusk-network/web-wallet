@@ -9,17 +9,20 @@
     mdiShieldLockOpenOutline,
   } from "@mdi/js";
 
-  import { areValidGasSettings, followDefaultGas } from "$lib/contracts";
+  import {
+    areValidGasSettings,
+    followDefaultGas,
+  } from "#lib/contracts/index.js";
   import {
     formatDusk,
     formatDuskExact,
     formatDuskPlain,
     formatFee,
-  } from "$lib/dusk/currency";
-  import { getDecimalSeparator } from "$lib/dusk/number";
-  import { shortenAddress } from "$lib/dusk/string";
+  } from "#lib/dusk/currency/index.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
   import { Badge, Icon, Textbox } from "@duskit/components";
-  import { Wizard, WizardStep } from "$lib/dusk/components";
+  import { Wizard, WizardStep } from "#lib/dusk/components/index.js";
   import {
     BalanceValue,
     DuskIcon,
@@ -27,10 +30,10 @@
     ReviewAmount,
     ReviewWallet,
     TransactionResult,
-  } from "$lib/components";
-  import { formDraft, gasToKeep, keptGas } from "$lib/navigation";
-  import { settingsStore, walletStore } from "$lib/stores";
-  import { nothingWentOut } from "$lib/transactions";
+  } from "#lib/components/index.js";
+  import { formDraft, gasToKeep, keptGas } from "#lib/navigation/index.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
+  import { nothingWentOut } from "#lib/transactions/index.js";
   import { Gas } from "@dusk/w3sper";
   import Banner from "../Banner/Banner.svelte";
   import { readDuskInput } from "../Stake/stakeAmount";

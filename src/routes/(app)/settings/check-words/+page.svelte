@@ -19,11 +19,11 @@
     AppAnchorButton,
     RecoveryWordsCheck,
     UnlockPasswordField,
-  } from "$lib/components";
-  import { InvalidPasswordError } from "$lib/errors";
-  import { goto, pageTitle } from "$lib/navigation";
-  import { walletStore } from "$lib/stores";
-  import vault from "$lib/vault";
+  } from "#lib/components/index.js";
+  import { InvalidPasswordError } from "#lib/errors/index.js";
+  import { goto, pageTitle } from "#lib/navigation/index.js";
+  import { walletStore } from "#lib/stores/index.js";
+  import vault from "#lib/vault/index.js";
 
   import MnemonicPhrase from "../../../(welcome)/setup/create/MnemonicPhrase.svelte";
 

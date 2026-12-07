@@ -6,19 +6,19 @@ import { get } from "svelte/store";
 
 import { EvmTransactions } from "..";
 import WithdrawalLifecycle from "../EvmTransactions/WithdrawalLifecycle.svelte";
-import { rowsOf } from "$lib/activity/__tests__/fixtures/rows";
-import { claimDay } from "$lib/bridge/claimDate";
+import { rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { claimDay } from "#lib/bridge/claimDate.js";
 import {
   WITHDRAWAL_GAS_REFUSAL,
   withdrawalActionFailure,
   withdrawalStageDefaultMessage,
-} from "$lib/bridge/withdrawalLifecycle";
+} from "#lib/bridge/withdrawalLifecycle.js";
 import { formatTimestamp } from "../EvmTransactions/withdrawalPresentation";
 import { networks } from "@dusk-network/networks";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
-import { settingsStore, walletStore } from "$lib/stores";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
 
 const mocks = vi.hoisted(() => {
   const configuredFinalizationConfig = () =>
@@ -228,11 +228,11 @@ const mocks = vi.hoisted(() => {
 });
 
 // A wallet with its profiles: the first is the one shown.
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { default: mockedWalletStore } =
-    await import("$lib/mocks/mockedWalletStore");
+    await import("#lib/mocks/mockedWalletStore.js");
 
   return {
     ...original,
@@ -240,15 +240,15 @@ vi.mock("$lib/stores", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/activity", async (importOriginal) => ({
+vi.mock("#lib/activity/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   activityState: mocks.activityState,
   wholeActivity: mocks.wholeActivity,
 }));
 
-vi.mock("$lib/bridge/bridgeTimes", () => ({ default: mocks.bridgeTimes }));
+vi.mock("#lib/bridge/bridgeTimes.js", () => ({ default: mocks.bridgeTimes }));
 
-vi.mock("$lib/web3/walletConnection", () => ({
+vi.mock("#lib/web3/walletConnection.js", () => ({
   account: mocks.account,
   duskEvm: {
     blockExplorers: {
@@ -311,21 +311,21 @@ const evmReads = vi.hoisted(() => ({
   readMigrationsEvm: vi.fn(async () => new Map()),
 }));
 
-vi.mock("$lib/bridge/migrationEvm", () => evmReads);
+vi.mock("#lib/bridge/migrationEvm.js", () => evmReads);
 
-vi.mock("$lib/bridge/routeTracking", async (importOriginal) => ({
+vi.mock("#lib/bridge/routeTracking.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   followTransfers: tracking.followTransfers,
 }));
 
-vi.mock("$lib/bridge/depositActivity", () => ({
+vi.mock("#lib/bridge/depositActivity.js", () => ({
   depositActivityStore: mocks.depositActivityStore,
   followHistoryDeposits: mocks.followHistoryDeposits,
   rememberedDeposits: mocks.hydrateDepositActivity,
   resumeDepositTracking: mocks.resumeDepositTracking,
 }));
 
-vi.mock("$lib/bridge/withdrawals", () => ({
+vi.mock("#lib/bridge/withdrawals.js", () => ({
   finalizeWithdrawal: mocks.finalizeWithdrawal,
   getWithdrawalFinalizationConfig: () => mocks.finalizationConfig,
   /**
@@ -341,7 +341,7 @@ vi.mock("$lib/bridge/withdrawals", () => ({
   proveWithdrawal: mocks.proveWithdrawal,
 }));
 
-vi.mock("$lib/bridge/withdrawalActivity", () => ({
+vi.mock("#lib/bridge/withdrawalActivity.js", () => ({
   historyWithdrawals: mocks.historyWithdrawals,
   loadWithdrawalActivity: mocks.loadWithdrawalActivity,
   mergeWithdrawalActivity: mocks.mergeWithdrawalActivity,
@@ -786,7 +786,7 @@ describe("EvmTransactions", () => {
       ]),
     );
     // Read as the wallet opens.
-    (await import("$lib/bridge/migrationActivity")).hydrateMigrations();
+    (await import("#lib/bridge/migrationActivity.js")).hydrateMigrations();
     mocks.setPageSearch(`?tx=0x${"bb".repeat(32)}`);
 
     const { getAllByRole, getByRole } = render(EvmTransactions, {
@@ -854,7 +854,7 @@ describe("EvmTransactions", () => {
     evmReads.readMigrationsEvm.mockReset();
     evmReads.readMigrationsEvm.mockResolvedValue(new Map());
     localStorage.clear();
-    (await import("$lib/bridge/migrationActivity")).hydrateMigrations();
+    (await import("#lib/bridge/migrationActivity.js")).hydrateMigrations();
   });
 
   it("drops the approvals of an EVM wallet that disconnects, those read and those still being read, where it was the one known", async () => {

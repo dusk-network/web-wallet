@@ -3,19 +3,23 @@
 <script>
   import { onMount } from "svelte";
 
-  import { getPrimaryName } from "$lib/dusk-domains";
+  import { getPrimaryName } from "#lib/dusk-domains/index.js";
   import {
     paidAtOf,
     rememberRequest,
     requestsStore,
-  } from "$lib/payment-requests";
-  import { networkStore, walletStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import { PaymentRequests, Receive, RequestPayment } from "$lib/components";
+  } from "#lib/payment-requests/index.js";
+  import { networkStore, walletStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import {
+    PaymentRequests,
+    Receive,
+    RequestPayment,
+  } from "#lib/components/index.js";
   import { ExclusiveChoice } from "@duskit/components";
-  import { PageCard } from "$lib/containers/Cards";
-  import { nodeBaseUrl } from "$lib/url";
-  import { openProfileNames } from "$lib/wallets";
+  import { PageCard } from "#lib/containers/Cards/index.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
+  import { openProfileNames } from "#lib/wallets/index.js";
 
   let addressToShow = "public";
   let isMounted = false;

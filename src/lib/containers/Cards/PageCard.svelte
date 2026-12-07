@@ -3,7 +3,7 @@
 <script>
   import { Card } from "@duskit/components";
   import { makeClassName } from "@duskit/string";
-  import { pageTitle } from "$lib/navigation";
+  import { pageTitle } from "#lib/navigation/index.js";
   import "./Card.css";
 
   /**

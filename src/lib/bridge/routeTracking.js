@@ -8,10 +8,10 @@
 
 import { get } from "svelte/store";
 
-import { archiveAt } from "$lib/activity/activityHistory";
-import nodeNetwork from "$lib/stores/nodeNetwork";
-import { nodeBaseUrl } from "$lib/url";
-import { walletDataScope } from "$lib/wallets/dataNames";
+import { archiveAt } from "#lib/activity/activityHistory.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
+import { nodeBaseUrl } from "#lib/url/index.js";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 
 import {
   keepArrival,
@@ -55,7 +55,7 @@ export const chainRpc =
  *
  * @param {import("./migrationActivity").RouteTransfer} transfer
  * @param {ChainRpc} rpc
- * @param {import("$lib/wallets/dataNames").WalletDataScope} [scope]
+ * @param {import("#lib/wallets/dataNames.js").WalletDataScope} [scope]
  */
 export async function checkMigration(transfer, rpc, scope = walletDataScope()) {
   const receipt = await rpc("eth_getTransactionReceipt", [transfer.hash]);

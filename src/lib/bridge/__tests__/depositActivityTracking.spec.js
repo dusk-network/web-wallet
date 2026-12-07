@@ -14,8 +14,8 @@ import {
   evmAddressOf,
 } from "@dusk-network/networks/duskevm";
 
-import { rowOf, rowsOf } from "$lib/activity/__tests__/fixtures/rows";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { rowOf, rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { fakeChain, topicOf, wordOf } from "./fixtures/chain";
 
@@ -49,7 +49,7 @@ const ACCOUNT =
 // The history of ACCOUNT, shown, and its archive, where it sent nothing but
 // the deposits a test lists, with the transactions and the last finalized
 // block it gives.
-vi.mock("$lib/activity", () => ({
+vi.mock("#lib/activity/index.js", () => ({
   activityState: {
     /** @param {(state: { rows: any[] }) => void} run */
     subscribe(run) {
@@ -61,7 +61,7 @@ vi.mock("$lib/activity", () => ({
   currentActivity: () => ({ options: { account: ACCOUNT } }),
 }));
 
-vi.mock("$lib/activity/activityHistory", () => ({
+vi.mock("#lib/activity/activityHistory.js", () => ({
   archiveAt: () => ({
     /** @param {string} query */
     query: async (query) => {
@@ -102,7 +102,7 @@ vi.mock("@dusk/evm-sdk", () => ({
   observeDepositStatus: mocks.observeDepositStatus,
 }));
 
-vi.mock("$lib/stores", () => ({
+vi.mock("#lib/stores/index.js", () => ({
   networkStore: { connect: mocks.connect },
 }));
 
@@ -114,7 +114,7 @@ vi.mock("viem", () => ({
 // DuskEVM on the node's network, with its adapter at /l1 on its RPC's
 // host, and no EVM wallet connection started: a deposit is followed
 // without one.
-vi.mock("$lib/web3/duskEvm", () => ({
+vi.mock("#lib/web3/duskEvm.js", () => ({
   duskEvm: {
     get contracts() {
       return { L2StandardBridge: { address: mocks.l2Bridge } };
@@ -128,7 +128,7 @@ vi.mock("$lib/web3/duskEvm", () => ({
   duskEvmContractId: () => "",
 }));
 
-vi.mock("$lib/web3/walletConnection", () => ({
+vi.mock("#lib/web3/walletConnection.js", () => ({
   duskEvm: { id: 310 },
   wagmiConfig: undefined,
 }));

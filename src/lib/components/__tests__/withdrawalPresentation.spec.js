@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { claimDay } from "$lib/bridge/claimDate";
+import { claimDay } from "#lib/bridge/claimDate.js";
 
 import {
   claimDateOf,

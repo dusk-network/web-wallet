@@ -11,12 +11,16 @@
   import { tick } from "svelte";
 
   import { Button, Textbox } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { AppAnchorButton, FieldLimit, SectionHead } from "$lib/components";
-  import { WalletChangedError } from "$lib/errors";
-  import { walletStore } from "$lib/stores";
-  import vault from "$lib/vault";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import {
+    AppAnchorButton,
+    FieldLimit,
+    SectionHead,
+  } from "#lib/components/index.js";
+  import { WalletChangedError } from "#lib/errors/index.js";
+  import { walletStore } from "#lib/stores/index.js";
+  import vault from "#lib/vault/index.js";
   import {
     NAME_LIMIT,
     normalizeWalletName,
@@ -24,7 +28,7 @@
     typedWalletName,
     walletDirectory,
     walletLabel,
-  } from "$lib/wallets";
+  } from "#lib/wallets/index.js";
 
   // Adding a wallet and a new password take the password the wallets share.
   const hasPassword = vault.exists();

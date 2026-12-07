@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { networks } from "@dusk-network/networks";
-import { basePath } from "$lib/navigation/addBasePath";
+import { basePath } from "#lib/navigation/addBasePath.js";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import routesStopped from "$lib/test-helpers/routesStopped";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import routesStopped from "#lib/test-helpers/routesStopped.js";
 
 import { load } from "../+page.js";
 

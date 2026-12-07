@@ -1,13 +1,13 @@
 import { Gas } from "@dusk/w3sper";
 
-import { getBlocklistedRecipient } from "$lib/security/addressBlocklist";
-import { walletStore } from "$lib/stores";
+import { getBlocklistedRecipient } from "#lib/security/addressBlocklist.js";
+import { walletStore } from "#lib/stores/index.js";
 
 /**
  * Sends a transfer, with the `.dusk` name it goes to, if any, for the
  * history; with a `gate`, one that can be called off until it goes out.
  *
- * @type {(to: string, amount: bigint, memo: string, gasPrice: bigint, gasLimit: bigint, toName?: string, gate?: import("$lib/transactions/sendGate").SendGate) => Promise<string>}
+ * @type {(to: string, amount: bigint, memo: string, gasPrice: bigint, gasLimit: bigint, toName?: string, gate?: import("#lib/transactions/sendGate.js").SendGate) => Promise<string>}
  */
 const executeSend = (...args) => {
   const [to, amount, memo, gasPrice, gasLimit, toName, gate] = args;

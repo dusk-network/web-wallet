@@ -6,9 +6,9 @@
     gasStore,
     settingsStore,
     walletStore,
-  } from "$lib/stores";
-  import { getGasLimits, getGasSettings } from "$lib/contracts";
-  import { Allocate } from "$lib/components";
+  } from "#lib/stores/index.js";
+  import { getGasLimits, getGasSettings } from "#lib/contracts/index.js";
+  import { Allocate } from "#lib/components/index.js";
 
   const gasLimits = getGasLimits("allocate", $gasStore);
 

@@ -1,8 +1,8 @@
 <script>
   import { onMount } from "svelte";
 
-  import bridgeTimes from "$lib/bridge/bridgeTimes";
-  import { DEPOSIT, routeTime } from "$lib/bridge/routeTimes";
+  import bridgeTimes from "#lib/bridge/bridgeTimes.js";
+  import { DEPOSIT, routeTime } from "#lib/bridge/routeTimes.js";
   import {
     DEPOSIT_TIMELINE_STEPS,
     depositStageBadge,
@@ -11,13 +11,13 @@
     depositStageProgress,
     isDepositDelayed,
     isDepositStalled,
-  } from "$lib/bridge/depositLifecycle";
-  import { wholeActivity } from "$lib/activity";
-  import { duskExplorerTx } from "$lib/url";
-  import { duskEvm } from "$lib/web3/walletConnection";
+  } from "#lib/bridge/depositLifecycle.js";
+  import { wholeActivity } from "#lib/activity/index.js";
+  import { duskExplorerTx } from "#lib/url/index.js";
+  import { duskEvm } from "#lib/web3/walletConnection.js";
   import { Badge } from "@duskit/components";
-  import { formatDuskExact } from "$lib/dusk/currency";
-  import { settingsStore } from "$lib/stores";
+  import { formatDuskExact } from "#lib/dusk/currency/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   import BalanceValue from "../BalanceValue/BalanceValue.svelte";
   import Banner from "../Banner/Banner.svelte";

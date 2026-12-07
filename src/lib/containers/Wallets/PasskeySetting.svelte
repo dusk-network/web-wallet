@@ -9,16 +9,16 @@
   import { onMount } from "svelte";
 
   import { Button, Switch } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { UnlockPasswordField } from "$lib/components";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import { UnlockPasswordField } from "#lib/components/index.js";
   import {
     InvalidPasswordError,
     PasskeyNoPrfError,
     WalletChangedError,
-  } from "$lib/errors";
-  import { canOfferPasskey } from "$lib/security/passkey";
-  import vault from "$lib/vault";
-  import { disablePasskey, enablePasskey } from "$lib/wallets";
+  } from "#lib/errors/index.js";
+  import { canOfferPasskey } from "#lib/security/passkey.js";
+  import vault from "#lib/vault/index.js";
+  import { disablePasskey, enablePasskey } from "#lib/wallets/index.js";
 
   const hasPassword = vault.exists();
 

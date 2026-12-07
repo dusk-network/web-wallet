@@ -20,14 +20,14 @@ import { Contract, dataDrivers } from "@dusk/w3sper";
 import { networks } from "@dusk-network/networks";
 import { evmAddressOf } from "@dusk-network/networks/duskevm";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { fetchWithdrawalActivity } from "$lib/bridge/blockscoutWithdrawalActivity";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { fetchWithdrawalActivity } from "#lib/bridge/blockscoutWithdrawalActivity.js";
 import {
   getRememberedWithdrawalTransaction,
   rememberWithdrawalTransaction,
-} from "$lib/bridge/withdrawalActivityStorage";
-import { refreshWithdrawalTransaction } from "$lib/bridge/withdrawalTracking";
-import * as withdrawals from "$lib/bridge/withdrawals";
+} from "#lib/bridge/withdrawalActivityStorage.js";
+import { refreshWithdrawalTransaction } from "#lib/bridge/withdrawalTracking.js";
+import * as withdrawals from "#lib/bridge/withdrawals.js";
 
 /** user2's public account, which proves and claims. */
 const ACCOUNT =
@@ -81,7 +81,7 @@ const signer = vi.hoisted(() => ({
   submitter: "",
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
   const stores = /** @type {any} */ (await importOriginal());
   /** @param {string} gql */
   const query = async (gql) => {

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import * as navigation from "$lib/navigation";
+import * as navigation from "#lib/navigation/index.js";
 
 import MainLayout from "../+layout.svelte";
 

@@ -9,14 +9,14 @@
     mdiTimerSand,
   } from "@mdi/js";
 
-  import { currentActivity, noteSentOutcome } from "$lib/activity";
-  import { SENT_AFTER_DONT_SEND, timeLabel } from "$lib/activity/present";
-  import { handOverSend, tellSendEnd } from "$lib/bridge/sendArrival";
-  import { formatDuskExact, formatFee } from "$lib/dusk/currency";
+  import { currentActivity, noteSentOutcome } from "#lib/activity/index.js";
+  import { SENT_AFTER_DONT_SEND, timeLabel } from "#lib/activity/present.js";
+  import { handOverSend, tellSendEnd } from "#lib/bridge/sendArrival.js";
+  import { formatDuskExact, formatFee } from "#lib/dusk/currency/index.js";
   import { AnchorButton, Button, ErrorDetails, Icon } from "@duskit/components";
-  import { settingsStore, walletStore } from "$lib/stores";
-  import networkReach from "$lib/stores/networkReach";
-  import { followTransaction, unsentSends } from "$lib/transactions";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
+  import networkReach from "#lib/stores/networkReach.js";
+  import { followTransaction, unsentSends } from "#lib/transactions/index.js";
   import {
     dontSendHandedOver,
     followHandedOver,
@@ -24,7 +24,7 @@
     handedOverStates,
     sendHandedOverAgain,
     sentAgainRefusals,
-  } from "$lib/transactions/handedOverSends";
+  } from "#lib/transactions/handedOverSends.js";
 
   import BalanceValue from "../BalanceValue/BalanceValue.svelte";
   import ArrivalNotice from "../Bridge/ArrivalNotice.svelte";
@@ -71,7 +71,7 @@
    * it followed: the one it went out with, also where the send's answer got
    * lost.
    *
-   * @type {(outcome: import("$lib/transactions/followTransaction").FinalTransaction, hash: string) => void}
+   * @type {(outcome: import("#lib/transactions/followTransaction.js").FinalTransaction, hash: string) => void}
    */
   export let onFinal = () => {};
 
@@ -116,7 +116,7 @@
   /** @type {Status} */
   let status = "pending";
 
-  /** @type {import("$lib/transactions/followTransaction").FinalTransaction | null} */
+  /** @type {import("#lib/transactions/followTransaction.js").FinalTransaction | null} */
   let outcome = null;
 
   /** When the wallet saw the outcome, for a block whose time isn't known. */
@@ -171,7 +171,7 @@
   /**
    * What this says of it, History and Home say too.
    *
-   * @param {import("$lib/transactions/followTransaction").FinalTransaction} said
+   * @param {import("#lib/transactions/followTransaction.js").FinalTransaction} said
    */
   const sayEverywhere = (said) =>
     noteSentOutcome(/** @type {string} */ (hash), said).catch(() => {});
@@ -244,7 +244,7 @@
    * once a block took it past the three minutes this followed it for
    * (issue #1066: it said Not sent yet still, as History said it was sent).
    *
-   * @param {import("$lib/transactions/followTransaction").FinalTransaction} wentOut
+   * @param {import("#lib/transactions/followTransaction.js").FinalTransaction} wentOut
    */
   function takeFound(wentOut) {
     if (outcome) {
@@ -261,7 +261,7 @@
    * Doesn't send it, as the node doesn't have it, its nonce still free:
    * still followed, as it may arrive all the same.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    */
   async function dontSend(send) {
     isDroppedHere = await dontSendHandedOver(send);
@@ -271,7 +271,7 @@
    * Sends it again as it is, its very bytes, as the node doesn't have it:
    * followed again here once the node takes it.
    *
-   * @param {import("$lib/transactions/unsentSends").UnsentSend} send
+   * @param {import("#lib/transactions/unsentSends.js").UnsentSend} send
    */
   async function sendItNow(send) {
     await sendHandedOverAgain(send);

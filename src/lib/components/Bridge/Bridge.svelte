@@ -5,7 +5,7 @@
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";
   import { browser } from "$app/env";
   import { resolve } from "$app/paths";
-  import { routePath } from "$lib/navigation/addBasePath";
+  import { routePath } from "#lib/navigation/addBasePath.js";
   import { onMount } from "svelte";
   import {
     mdiArrowDown,
@@ -27,7 +27,7 @@
   import { Gas } from "@dusk/w3sper";
 
   import { AnchorButton, Button, Icon } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
   import {
     AppAnchorButton,
     BalanceValue,
@@ -38,15 +38,15 @@
     OperationResult,
     ReviewWallet,
     SectionHead,
-  } from "$lib/components";
+  } from "#lib/components/index.js";
   import {
     amountProblem,
     readDuskInput,
-  } from "$lib/components/Stake/stakeAmount";
-  import NetworkMark from "$lib/components/NetworkPicker/NetworkMark.svelte";
-  import NetworkPicker from "$lib/components/NetworkPicker/NetworkPicker.svelte";
-  import SwapCard from "$lib/components/SwapCard/SwapCard.svelte";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
+  } from "#lib/components/Stake/stakeAmount.js";
+  import NetworkMark from "#lib/components/NetworkPicker/NetworkMark.svelte";
+  import NetworkPicker from "#lib/components/NetworkPicker/NetworkPicker.svelte";
+  import SwapCard from "#lib/components/SwapCard/SwapCard.svelte";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
   import "./routeReview.css";
   import {
@@ -58,7 +58,7 @@
     openingRoute,
     routeBetween,
     toChoices as toChoicesOf,
-  } from "$lib/bridge/cardRoutes";
+  } from "#lib/bridge/cardRoutes.js";
 
   import ArrivalNotice from "./ArrivalNotice.svelte";
   import MigrationRoute from "./MigrationRoute.svelte";
@@ -69,53 +69,56 @@
     duskEvm,
     modal,
     wagmiConfig,
-  } from "$lib/web3/walletConnection";
-  import { contractLabel } from "$lib/activity/knownContracts";
-  import { configuredBridge } from "$lib/bridge/bridgeCalls";
+  } from "#lib/web3/walletConnection.js";
+  import { contractLabel } from "#lib/activity/knownContracts.js";
+  import { configuredBridge } from "#lib/bridge/bridgeCalls.js";
   import {
     depositActivityStore,
     pendingDepositAmountLux,
     rememberDepositTransaction,
     resumeDepositTracking,
     trackDepositTransaction,
-  } from "$lib/bridge/depositActivity";
+  } from "#lib/bridge/depositActivity.js";
   import {
     rememberWithdrawalTransaction,
     resumeWithdrawalTracking,
     trackWithdrawalTransaction,
-  } from "$lib/bridge/withdrawalActivity";
-  import { withdrawalStart } from "$lib/bridge/withdrawals";
-  import { GAS_PRICE_ORACLE, duskEvmFee } from "$lib/bridge/duskEvmFee";
-  import bridgeTimes from "$lib/bridge/bridgeTimes";
+  } from "#lib/bridge/withdrawalActivity.js";
+  import { withdrawalStart } from "#lib/bridge/withdrawals.js";
+  import { GAS_PRICE_ORACLE, duskEvmFee } from "#lib/bridge/duskEvmFee.js";
+  import bridgeTimes from "#lib/bridge/bridgeTimes.js";
   import { beforeProofText } from "@dusk-network/networks/duskevm";
   import {
     DEPOSIT,
     WITHDRAWAL,
     routeTime,
     routeTimeText,
-  } from "$lib/bridge/routeTimes";
+  } from "#lib/bridge/routeTimes.js";
   import {
     figureWidth,
     formatDusk,
     formatDuskExact,
     formatFee,
     formatTotal,
-  } from "$lib/dusk/currency";
-  import { getDecimalSeparator } from "$lib/dusk/number";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { areValidGasSettings, followDefaultGas } from "$lib/contracts";
-  import { formDraft, gasToKeep, keptGas } from "$lib/navigation";
-  import { sendPasswordFor } from "$lib/security/sendPassword";
-  import { settingsStore, walletStore } from "$lib/stores";
+  } from "#lib/dusk/currency/index.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import {
+    areValidGasSettings,
+    followDefaultGas,
+  } from "#lib/contracts/index.js";
+  import { formDraft, gasToKeep, keptGas } from "#lib/navigation/index.js";
+  import { sendPasswordFor } from "#lib/security/sendPassword.js";
+  import { settingsStore, walletStore } from "#lib/stores/index.js";
   import {
     CHECK_EVM_WALLET_FIRST,
     describeFailure,
     nothingWentOut,
     outcomeUnknown,
     unconfirmedHash,
-  } from "$lib/transactions";
-  import { walletDataName, walletDataScope } from "$lib/wallets/dataNames";
-  import { LAST_WITHDRAWAL_KEY as LAST_WITHDRAWAL_TX_HASH_KEY } from "$lib/bridge/bridgeRecordKeys";
+  } from "#lib/transactions/index.js";
+  import { walletDataName, walletDataScope } from "#lib/wallets/dataNames.js";
+  import { LAST_WITHDRAWAL_KEY as LAST_WITHDRAWAL_TX_HASH_KEY } from "#lib/bridge/bridgeRecordKeys.js";
 
   /**
    * DuskEVM uses duskEvm.nativeCurrency.decimals (currently 18). DuskDS uses 9 decimals (Lux).
@@ -152,9 +155,9 @@
 
   /**
    * What the public balance has to keep for what the wallet holds elsewhere,
-   * which Max leaves in it (`$lib/wallet-reserve`).
+   * which Max leaves in it (`#lib/wallet-reserve/index.js`).
    *
-   * @type {import("$lib/wallet-reserve").FeeToKeep}
+   * @type {import("#lib/wallet-reserve/index.js").FeeToKeep}
    */
   export let keepForLater = { lux: 0n, why: "" };
 
@@ -248,7 +251,7 @@
    * wallet is asked for as it sends it, which keep the fee to that. Nothing
    * goes out without it.
    *
-   * @type {(import("$lib/bridge/duskEvmFee").DuskEvmQuote & { account: `0x${string}`, call: { data: `0x${string}`, to: `0x${string}`, value: bigint }, feeWei: bigint, recipient: string }) | null}
+   * @type {(import("#lib/bridge/duskEvmFee.js").DuskEvmQuote & { account: `0x${string}`, call: { data: `0x${string}`, to: `0x${string}`, value: bigint }, feeWei: bigint, recipient: string }) | null}
    */
   let withdrawalQuote = null;
 

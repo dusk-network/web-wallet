@@ -1,6 +1,6 @@
 <script>
   import { ProgressBar } from "@duskit/components";
-  import { settingsStore } from "$lib/stores";
+  import { settingsStore } from "#lib/stores/index.js";
 
   /** @type {bigint} */
   export let from;

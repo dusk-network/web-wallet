@@ -1,10 +1,10 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 
-import { walletStore } from "$lib/stores";
+import { walletStore } from "#lib/stores/index.js";
 
 import * as navigation from "..";
 
-vi.mock("$lib/stores/walletStore");
+vi.mock("#lib/stores/walletStore.js");
 
 describe("logout", () => {
   const gotoSpy = vi.spyOn(navigation, "goto");
@@ -16,7 +16,7 @@ describe("logout", () => {
 
   afterAll(() => {
     gotoSpy.mockRestore();
-    vi.doUnmock("$lib/stores/walletStore");
+    vi.doUnmock("#lib/stores/walletStore.js");
   });
 
   it("should reset the wallet store and redirect the user to the homepage, if the logout is not forced", async () => {

@@ -15,8 +15,8 @@
     rewardWorth,
   } from "@dusk-network/app-core/export";
 
-  import { currencyWords } from "$lib/activity/accountantExport";
-  import { formatDusk, formatDuskExact } from "$lib/dusk/currency";
+  import { currencyWords } from "#lib/activity/accountantExport.js";
+  import { formatDusk, formatDuskExact } from "#lib/dusk/currency/index.js";
 
   import BalanceValue from "../BalanceValue/BalanceValue.svelte";
 

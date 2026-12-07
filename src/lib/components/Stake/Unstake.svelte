@@ -5,28 +5,31 @@
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";
   import { createEventDispatcher, onMount } from "svelte";
 
-  import { areValidGasSettings, followDefaultGas } from "$lib/contracts";
+  import {
+    areValidGasSettings,
+    followDefaultGas,
+  } from "#lib/contracts/index.js";
   import {
     formatDusk,
     formatDuskExact,
     formatDuskPlain,
     formatFee,
-  } from "$lib/dusk/currency";
-  import { getDecimalSeparator } from "$lib/dusk/number";
+  } from "#lib/dusk/currency/index.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
   import { randomUUID } from "@duskit/string";
-  import { formDraft, gasToKeep, keptGas } from "$lib/navigation";
-  import { settingsStore } from "$lib/stores";
-  import { nothingWentOut } from "$lib/transactions";
+  import { formDraft, gasToKeep, keptGas } from "#lib/navigation/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import { nothingWentOut } from "#lib/transactions/index.js";
 
   import { Button, Stepper, Textbox } from "@duskit/components";
-  import { Wizard, WizardStep } from "$lib/dusk/components";
+  import { Wizard, WizardStep } from "#lib/dusk/components/index.js";
   import {
     BalanceValue,
     GasSettings,
     ReviewAmount,
     ReviewWallet,
     TransactionResult,
-  } from "$lib/components";
+  } from "#lib/components/index.js";
 
   import { checkAmount, readDuskInput } from "./stakeAmount";
 

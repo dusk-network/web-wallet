@@ -2,16 +2,20 @@
   import { toStore } from "svelte/store";
   import { page } from "$app/state";
   import { ProfileGenerator } from "@dusk/w3sper";
-  import { wholeActivity } from "$lib/activity";
-  import { verifiedNamesOf } from "$lib/activity/counterpartyNames";
-  import { contactsStore } from "$lib/contacts";
-  import { ContactsView } from "$lib/containers/Contacts";
-  import { appPath } from "$lib/containers/Shell";
-  import { resolveDuskName } from "$lib/dusk-domains";
-  import { sheetStep } from "$lib/navigation";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
-  import { profilesHere } from "$lib/wallets";
-  import { nodeBaseUrl } from "$lib/url";
+  import { wholeActivity } from "#lib/activity/index.js";
+  import { verifiedNamesOf } from "#lib/activity/counterpartyNames.js";
+  import { contactsStore } from "#lib/contacts/index.js";
+  import { ContactsView } from "#lib/containers/Contacts/index.js";
+  import { appPath } from "#lib/containers/Shell/index.js";
+  import { resolveDuskName } from "#lib/dusk-domains/index.js";
+  import { sheetStep } from "#lib/navigation/index.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
+  import { profilesHere } from "#lib/wallets/index.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
 
   const { networkName } = $networkStore;
 

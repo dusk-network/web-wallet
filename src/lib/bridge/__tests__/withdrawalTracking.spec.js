@@ -7,11 +7,11 @@ const mocks = vi.hoisted(() => ({
   loadWithdrawalStatus: vi.fn(),
 }));
 
-vi.mock("$lib/web3/walletConnection", () => ({
+vi.mock("#lib/web3/walletConnection.js", () => ({
   duskEvm: { id: 310 },
 }));
 
-vi.mock("$lib/bridge/withdrawals", () => ({
+vi.mock("#lib/bridge/withdrawals.js", () => ({
   loadDuskTransactionExecution: mocks.loadDuskTransactionExecution,
   loadL2BlockTime: mocks.loadL2BlockTime,
   loadWithdrawalStatus: mocks.loadWithdrawalStatus,

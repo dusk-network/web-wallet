@@ -7,8 +7,8 @@ import { labelFor, networks } from "@dusk-network/networks";
 import { contractRole } from "@duskdomains/sdk/releases";
 import { get } from "svelte/store";
 
-import { configuredBridge } from "$lib/bridge/bridgeCalls";
-import { sozuPools } from "$lib/sozu/config";
+import { configuredBridge } from "#lib/bridge/bridgeCalls.js";
+import { sozuPools } from "#lib/sozu/config.js";
 
 /**
  * @typedef {import("@duskdomains/sdk/call-facts").NameCall} NameCommit

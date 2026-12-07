@@ -10,15 +10,15 @@
 import { transferLedger } from "@dusk-network/app-core/bridge";
 import { claimText } from "@dusk-network/networks/duskevm";
 
-import { claimDay } from "$lib/bridge/claimDate";
-import { BALANCE_MASK } from "$lib/constants";
+import { claimDay } from "#lib/bridge/claimDate.js";
+import { BALANCE_MASK } from "#lib/constants/index.js";
 import {
   isDepositDelayed,
   isDepositStalled,
-} from "$lib/bridge/depositLifecycle";
-import { routeTimeText } from "$lib/bridge/routeTimes";
-import { formatDusk, formatDuskExact } from "$lib/dusk/currency";
-import { shortenAddress } from "$lib/dusk/string";
+} from "#lib/bridge/depositLifecycle.js";
+import { routeTimeText } from "#lib/bridge/routeTimes.js";
+import { formatDusk, formatDuskExact } from "#lib/dusk/currency/index.js";
+import { shortenAddress } from "#lib/dusk/string/index.js";
 
 import { claimDateOf } from "./withdrawalPresentation";
 
@@ -326,7 +326,7 @@ export function depositRow(item, options) {
 /**
  * Whether a transfer has taken more than twice its usual time.
  *
- * @param {import("$lib/bridge/migrationActivity").RouteTransfer} transfer
+ * @param {import("#lib/bridge/migrationActivity.js").RouteTransfer} transfer
  * @param {RouteTime | null | undefined} time
  * @param {number} [now]
  */
@@ -336,7 +336,7 @@ const isLate = (transfer, time, now = Date.now()) =>
 /**
  * What a transfer between Dusk and another chain's row says, by its stage.
  *
- * @param {import("$lib/bridge/migrationActivity").RouteTransfer} transfer
+ * @param {import("#lib/bridge/migrationActivity.js").RouteTransfer} transfer
  * @param {BridgeActivityOptions} options
  */
 function routeTransferLine(transfer, { locale, time }) {
@@ -371,7 +371,7 @@ function routeTransferLine(transfer, { locale, time }) {
  * What a row shows for a transfer: what arrived once it has, as the fee came
  * out of what was sent, and what was sent until then.
  *
- * @param {import("$lib/bridge/migrationActivity").RouteTransfer} transfer
+ * @param {import("#lib/bridge/migrationActivity.js").RouteTransfer} transfer
  */
 const shownLux = ({ amountLux, feeLux, stage }) =>
   stage === "arrived" && feeLux && amountLux > feeLux
@@ -470,7 +470,7 @@ export function ledgerOf({ item, kind }, { evm = {}, locale, rows, steps }) {
  * How a transfer just sent is getting on, in words, where there's more to say
  * than that it's on its way: `null` otherwise.
  *
- * @param {import("$lib/bridge/migrationActivity").RouteTransfer} transfer
+ * @param {import("#lib/bridge/migrationActivity.js").RouteTransfer} transfer
  * @param {{ locale?: string, masked?: boolean, now?: number, time?: RouteTime | null }} options
  * @returns {{ heading?: string, sentence: string } | null}
  */
@@ -511,7 +511,7 @@ export function transferOutcome(
  * Dusk, paid once the route's payout account pays it, or a transfer out,
  * sent until it arrives.
  *
- * @param {import("$lib/bridge/migrationActivity").RouteTransfer} transfer
+ * @param {import("#lib/bridge/migrationActivity.js").RouteTransfer} transfer
  * @param {BridgeActivityOptions} options
  * @returns {BridgeActivityRow}
  */
@@ -619,7 +619,7 @@ function approvalTitle(approval, before, unit, locale, masked) {
  * hidden while balances are (`masked`).
  *
  * @param {import("@dusk-network/app-core/bridge").MigrationApproval} approval
- * @param {{ approvals?: import("@dusk-network/app-core/bridge").MigrationApproval[], locale: string, masked?: boolean, route: import("$lib/bridge/cardRoutes").CardRoute }} options
+ * @param {{ approvals?: import("@dusk-network/app-core/bridge").MigrationApproval[], locale: string, masked?: boolean, route: import("#lib/bridge/cardRoutes.js").CardRoute }} options
  * @returns {BridgeActivityRow | null}
  */
 export function approvalRow(

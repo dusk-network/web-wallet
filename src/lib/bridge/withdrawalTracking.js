@@ -3,20 +3,20 @@ import {
   rememberedWithdrawals,
   updateWithdrawalTransaction,
   withdrawalActivityStore,
-} from "$lib/bridge/withdrawalActivityStorage";
+} from "#lib/bridge/withdrawalActivityStorage.js";
 import {
   MAX_ACTIVITY_ITEMS,
   stringValue,
-} from "$lib/bridge/withdrawalActivityValues";
-import { recipientOf } from "$lib/bridge/bridgeCalls";
-import { errorMessage } from "$lib/dusk/error";
+} from "#lib/bridge/withdrawalActivityValues.js";
+import { recipientOf } from "#lib/bridge/bridgeCalls.js";
+import { errorMessage } from "#lib/dusk/error/index.js";
 import {
   loadDuskTransactionExecution,
   loadL2BlockTime,
   loadWithdrawalStatus,
   withOneLatestBlock,
-} from "$lib/bridge/withdrawals";
-import { walletDataScope } from "$lib/wallets/dataNames";
+} from "#lib/bridge/withdrawals.js";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 
 /**
  * Each withdrawal is followed for the wallet that keeps it, open as the
@@ -24,7 +24,7 @@ import { walletDataScope } from "$lib/wallets/dataNames";
  * and no check begins once another wallet opened, as a check reads for the
  * account open.
  *
- * @typedef {import("$lib/wallets/dataNames").WalletDataScope} WalletDataScope
+ * @typedef {import("#lib/wallets/dataNames.js").WalletDataScope} WalletDataScope
  */
 
 const ACTIVE_POLL_INTERVAL_MS = 15_000;

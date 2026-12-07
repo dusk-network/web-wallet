@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { rowOf, rowsOf } from "$lib/activity/__tests__/fixtures/rows";
-import { shortAddress } from "$lib/activity/present";
+import { rowOf, rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { shortAddress } from "#lib/activity/present.js";
 
 import { lookupKind, lookupName, searchLocally } from "../search";
 

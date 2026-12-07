@@ -1,5 +1,5 @@
 <script>
-  import { WelcomeShell } from "$lib/containers/Shell";
+  import { WelcomeShell } from "#lib/containers/Shell/index.js";
 </script>
 
 <WelcomeShell>

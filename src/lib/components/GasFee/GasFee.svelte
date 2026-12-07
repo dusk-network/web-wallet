@@ -1,6 +1,6 @@
 <script>
-  import { formatFee } from "$lib/dusk/currency";
-  import { settingsStore } from "$lib/stores";
+  import { formatFee } from "#lib/dusk/currency/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   /** @type {bigint} */
   export let fee;

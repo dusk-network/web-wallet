@@ -7,26 +7,26 @@
 
 import { derived, get } from "svelte/store";
 
-import { currentActivity } from "$lib/activity";
-import { forgetWalletBridgeRecords } from "$lib/bridge/bridgeRecordKeys";
-import { forgetWalletRouteTransfers } from "$lib/bridge/migrationActivity";
-import PasskeyGoneError from "$lib/errors/passkey-gone-error";
-import { forgetPlace, keptProfile, logout } from "$lib/navigation";
+import { currentActivity } from "#lib/activity/index.js";
+import { forgetWalletBridgeRecords } from "#lib/bridge/bridgeRecordKeys.js";
+import { forgetWalletRouteTransfers } from "#lib/bridge/migrationActivity.js";
+import PasskeyGoneError from "#lib/errors/passkey-gone-error.js";
+import { forgetPlace, keptProfile, logout } from "#lib/navigation/index.js";
 import {
   askPasskey,
   createPasskey,
   signalPasskeyGone,
-} from "$lib/security/passkey";
-import { settingsStore, walletStore } from "$lib/stores";
+} from "#lib/security/passkey.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
 import vault, {
   NOT_HERE,
   ONLY_WALLET,
   isMovedFromV1,
   normalizedPhrase,
-} from "$lib/vault";
-import getSeedFromMnemonic from "$lib/wallet/getSeedFromMnemonic";
-import profileGeneratorFrom from "$lib/wallet/profileGeneratorFrom";
-import { walletCacheFor } from "$lib/wallet-cache";
+} from "#lib/vault/index.js";
+import getSeedFromMnemonic from "#lib/wallet/getSeedFromMnemonic.js";
+import profileGeneratorFrom from "#lib/wallet/profileGeneratorFrom.js";
+import { walletCacheFor } from "#lib/wallet-cache/index.js";
 
 import { keepIncarnation, startIncarnation } from "./dataNames";
 import {
@@ -222,7 +222,7 @@ async function placeWallets(opened, fromV1) {
 /**
  * Opens what the vault opened, the one open last.
  *
- * @param {{ fromV1: string | null, wallets: import("$lib/vault").OpenedWallet[] }} unlocked
+ * @param {{ fromV1: string | null, wallets: import("#lib/vault/index.js").OpenedWallet[] }} unlocked
  * @param {{ signal?: AbortSignal }} [options]
  */
 async function openUnlocked({ fromV1, wallets }, { signal } = {}) {

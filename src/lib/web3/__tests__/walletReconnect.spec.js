@@ -17,7 +17,9 @@ describe("startWalletConnection, for a wallet connected before", () => {
     const { startWalletConnection } = await import("../walletConnection");
     const { networks } = await import("@dusk-network/networks");
 
-    (await import("$lib/stores/nodeNetwork")).setNodeNetwork(networks.testnet);
+    (await import("#lib/stores/nodeNetwork.js")).setNodeNetwork(
+      networks.testnet,
+    );
 
     let started = false;
 

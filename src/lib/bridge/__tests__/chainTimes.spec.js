@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createChainTimes, readDepositLag } from "$lib/bridge/chainTimes";
+import { createChainTimes, readDepositLag } from "#lib/bridge/chainTimes.js";
 
 function memoryStorage() {
   /** @type {Map<string, string>} */

@@ -6,7 +6,7 @@
   import { toStore } from "svelte/store";
   import { page } from "$app/state";
   import { resolve } from "$app/paths";
-  import { routePath } from "$lib/navigation/addBasePath";
+  import { routePath } from "#lib/navigation/addBasePath.js";
   import {
     mdiAlertCircleOutline,
     mdiClockOutline,
@@ -15,21 +15,29 @@
     mdiServerOutline,
   } from "@mdi/js";
 
-  import { DOCUMENTATION_LINKS } from "$lib/constants";
-  import { areValidGasSettings, followDefaultGas } from "$lib/contracts";
+  import { DOCUMENTATION_LINKS } from "#lib/constants/index.js";
+  import {
+    areValidGasSettings,
+    followDefaultGas,
+  } from "#lib/contracts/index.js";
   import {
     formatDusk,
     formatDuskExact,
     formatDuskPlain,
     formatFee,
     formatTotal,
-  } from "$lib/dusk/currency";
-  import { getDecimalSeparator } from "$lib/dusk/number";
+  } from "#lib/dusk/currency/index.js";
+  import { getDecimalSeparator } from "#lib/dusk/number/index.js";
   import { randomUUID } from "@duskit/string";
   import { Button, Icon, Textbox } from "@duskit/components";
-  import { CONFIRM_DELAY } from "$lib/dusk/motion";
-  import { settingsStore } from "$lib/stores";
-  import { formDraft, gasToKeep, keptGas, reviewStep } from "$lib/navigation";
+  import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import {
+    formDraft,
+    gasToKeep,
+    keptGas,
+    reviewStep,
+  } from "#lib/navigation/index.js";
 
   import AmountQuestion from "../AmountQuestion/AmountQuestion.svelte";
   import BalanceValue from "../BalanceValue/BalanceValue.svelte";

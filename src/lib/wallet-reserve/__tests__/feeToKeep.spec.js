@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { get } from "svelte/store";
 
-import { SOZU_FN } from "$lib/sozu/config";
+import { SOZU_FN } from "#lib/sozu/config.js";
 
 import { feeToKeep } from "..";
 
@@ -29,7 +29,7 @@ const stores = vi.hoisted(() => {
   return state;
 });
 
-vi.mock("$lib/stores", async (importOriginal) => {
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
   const { writable } = await import("svelte/store");
 
   stores.wallet = writable({});
@@ -44,9 +44,9 @@ vi.mock("$lib/stores", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/sozu", async () => {
+vi.mock("#lib/sozu/index.js", async () => {
   const { writable } = await import("svelte/store");
-  const { isSozuFunction } = await import("$lib/sozu/config");
+  const { isSozuFunction } = await import("#lib/sozu/config.js");
 
   stores.sozu = Object.assign(writable({ account: "", status: null }), {
     load: vi.fn(),
@@ -55,7 +55,7 @@ vi.mock("$lib/sozu", async () => {
   return { isSozuFunction, sozuStore: stores.sozu };
 });
 
-vi.mock("$lib/activity", async () => {
+vi.mock("#lib/activity/index.js", async () => {
   const { derived, writable } = await import("svelte/store");
 
   const activity = writable({ rows: /** @type {any[]} */ ([]) });
@@ -76,7 +76,7 @@ vi.mock("$lib/activity", async () => {
   };
 });
 
-vi.mock("$lib/bridge/withdrawalActivityStorage", async () => {
+vi.mock("#lib/bridge/withdrawalActivityStorage.js", async () => {
   const { writable } = await import("svelte/store");
 
   stores.withdrawals = writable([]);

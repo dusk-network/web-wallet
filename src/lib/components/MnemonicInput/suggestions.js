@@ -4,7 +4,7 @@ import {
 } from "@dusk-network/app-core/recovery-words";
 import { wordlist } from "@scure/bip39/wordlists/english.js";
 
-import { announce } from "$lib/dusk/announce";
+import { announce } from "#lib/dusk/announce.js";
 
 /** The most words a box suggests. */
 const MOST = 4;

@@ -6,7 +6,7 @@
 
 import { writable } from "svelte/store";
 
-import { walletStore } from "$lib/stores";
+import { walletStore } from "#lib/stores/index.js";
 
 import { readWithdrawalClaims } from "./withdrawals";
 

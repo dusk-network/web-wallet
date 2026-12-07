@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   explorerUrl: "https://explorer.example.test",
 }));
 
-vi.mock("$lib/web3/walletConnection", () => ({
+vi.mock("#lib/web3/walletConnection.js", () => ({
   duskEvm: {
     blockExplorers: {
       default: {
@@ -25,10 +25,10 @@ vi.mock("$lib/web3/walletConnection", () => ({
 import { prepareNativeWithdrawal } from "@dusk/evm-sdk";
 import { networks } from "@dusk-network/networks";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { PAID, PAID_EXTRA_DATA } from "./fixtures/withdrawal-recipient";
-import { updateWithdrawalTransaction } from "$lib/bridge/withdrawalActivityStorage";
+import { updateWithdrawalTransaction } from "#lib/bridge/withdrawalActivityStorage.js";
 import {
   explorerStatusToStage,
   fetchWithdrawalActivity,
@@ -40,8 +40,8 @@ import {
   rememberHistoryWithdrawals,
   rememberWithdrawalTransaction,
   withdrawalStageProgress,
-} from "$lib/bridge/withdrawalActivity";
-import { rowsOf } from "$lib/activity/__tests__/fixtures/rows";
+} from "#lib/bridge/withdrawalActivity.js";
+import { rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
 
 const account = "0x2222222222222222222222222222222222222222";
 const otherAccount = "0x3333333333333333333333333333333333333333";

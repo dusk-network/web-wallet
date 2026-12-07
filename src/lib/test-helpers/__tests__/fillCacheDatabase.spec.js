@@ -6,7 +6,7 @@ import {
   cacheStakeInfo,
   cacheSyncInfo,
   cacheUnspentNotes,
-} from "$lib/mock-data";
+} from "#lib/mock-data/index.js";
 
 import { fillCacheDatabase, getCacheDatabase, sortByNullifier } from "..";
 

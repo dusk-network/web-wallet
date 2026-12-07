@@ -1,7 +1,7 @@
-import { keepPlace, redirect } from "$lib/navigation";
+import { keepPlace, redirect } from "#lib/navigation/index.js";
 import { get } from "svelte/store";
 
-import { walletStore } from "$lib/stores";
+import { walletStore } from "#lib/stores/index.js";
 
 /** @type {import("./$types").LayoutLoad} */
 export async function load({ untrack, url }) {

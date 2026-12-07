@@ -1,8 +1,8 @@
 import { get, writable } from "svelte/store";
-import { networkStore, walletStore } from "$lib/stores";
-import { followTransaction } from "$lib/transactions";
-import { nodeBaseUrl } from "$lib/url";
-import { currentWalletCache } from "$lib/wallet-cache";
+import { networkStore, walletStore } from "#lib/stores/index.js";
+import { followTransaction } from "#lib/transactions/index.js";
+import { nodeBaseUrl } from "#lib/url/index.js";
+import { currentWalletCache } from "#lib/wallet-cache/index.js";
 
 import { sozuContractsFor } from "./config";
 import { readSozuStatus } from "./status";

@@ -15,11 +15,11 @@ import {
 
 import { get } from "svelte/store";
 
-import { keptMigrations } from "$lib/bridge/migrationActivity";
-import { currencies } from "$lib/dusk/currency";
-import { shortenAddress } from "$lib/dusk/string";
+import { keptMigrations } from "#lib/bridge/migrationActivity.js";
+import { currencies } from "#lib/dusk/currency/index.js";
+import { shortenAddress } from "#lib/dusk/string/index.js";
 
-import { hasPrice } from "$lib/prices";
+import { hasPrice } from "#lib/prices/index.js";
 
 import { duskPrices } from "./duskPrice";
 

@@ -4,8 +4,8 @@
   import {
     depositActivityStore,
     trackDepositTransaction,
-  } from "$lib/bridge/depositActivity";
-  import { AppAnchorButton } from "$lib/components";
+  } from "#lib/bridge/depositActivity.js";
+  import { AppAnchorButton } from "#lib/components/index.js";
 
   import ArrivalNotice from "../Bridge/ArrivalNotice.svelte";
   import DepositLifecycle from "./DepositLifecycle.svelte";

@@ -1,6 +1,6 @@
 /**
  * Where this browser keeps a wallet's bridge transfers, before the ending
- * of the wallet's names ($lib/wallets/dataNames): the deposits, the
+ * of the wallet's names (#lib/wallets/dataNames): the deposits, the
  * withdrawals, and the last withdrawal sent.
  */
 

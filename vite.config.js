@@ -26,8 +26,6 @@ export function kitConfig(mode = "production") {
 
   return {
     adapter: adapter({ fallback: `${fallBackBase}index.html` }),
-    // Kit 3 dropped the built-in $lib alias; keep it so existing imports work.
-    alias: { $lib: "src/lib" },
 
     // Only the wallet's own scripts, its inline ones by their hashes, which
     // every page carries in its policy, and what it reads from

@@ -9,9 +9,9 @@
    */
   import { readable } from "svelte/store";
 
-  import { inCurrency, priceQuote } from "$lib/prices";
-  import { settingsStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
+  import { inCurrency, priceQuote } from "#lib/prices/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
   /**
    * The amount, in Lux: null for none.

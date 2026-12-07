@@ -9,14 +9,14 @@ import { networks } from "@dusk-network/networks";
  */
 async function on(net) {
   vi.resetModules();
-  vi.doMock("$lib/stores/nodeNetwork", () => ({ default: readable(net) }));
+  vi.doMock("#lib/stores/nodeNetwork.js", () => ({ default: readable(net) }));
 
   return await import("../duskEvm");
 }
 
 describe("DuskEVM", () => {
   afterEach(() => {
-    vi.doUnmock("$lib/stores/nodeNetwork");
+    vi.doUnmock("#lib/stores/nodeNetwork.js");
     vi.unstubAllEnvs();
   });
 

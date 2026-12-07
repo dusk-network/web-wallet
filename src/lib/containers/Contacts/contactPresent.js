@@ -5,7 +5,7 @@
 
 import { nameHides } from "@dusk-network/app-core/names";
 
-import { dayLabel, describeRow } from "$lib/activity/present";
+import { dayLabel, describeRow } from "#lib/activity/present.js";
 
 /**
  * @typedef {{
@@ -32,7 +32,7 @@ export const initialOf = (name) =>
  *
  * @param {ActivityRow[]} rows
  * @param {string} address
- * @param {import("$lib/activity/present").PresentContext} context
+ * @param {import("#lib/activity/present.js").PresentContext} context
  */
 export const activityWith = (rows, address, context) =>
   rows
@@ -44,7 +44,7 @@ export const activityWith = (rows, address, context) =>
  * that went through or is on its way, sent or received.
  *
  * @param {ActivityRow[]} rows The history, newest first
- * @param {import("$lib/activity/present").PresentContext} context
+ * @param {import("#lib/activity/present.js").PresentContext} context
  * @returns {Map<string, LastPayment>}
  */
 export function lastPayments(rows, context) {
@@ -91,7 +91,7 @@ export function lastPayments(rows, context) {
  *
  * @param {ActivityRow[]} rows The history, newest first
  * @param {{
- *   context: import("$lib/activity/present").PresentContext,
+ *   context: import("#lib/activity/present.js").PresentContext,
  *   limit?: number,
  *   saved: Set<string>,
  * }} options `saved`: the contacts' addresses and the wallet's own

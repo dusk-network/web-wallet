@@ -1,5 +1,5 @@
 <script>
-  import { networkStore } from "$lib/stores";
+  import { networkStore } from "#lib/stores/index.js";
 
   import { isTestNetwork, networkLabel, shownNetwork } from "./navigation";
 

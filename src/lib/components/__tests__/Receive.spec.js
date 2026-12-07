@@ -3,15 +3,15 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
 import { getAsHTMLElement } from "@duskit/test-helpers";
 
-import { Toast } from "$lib/dusk/components";
+import { Toast } from "#lib/dusk/components/index.js";
 import { Receive } from "..";
 
-vi.mock("$lib/dusk/components/Toast/store", async (importOriginal) => ({
+vi.mock("#lib/dusk/components/Toast/store.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   toast: vi.fn(),
 }));
 
-import { toast } from "$lib/dusk/components/Toast/store";
+import { toast } from "#lib/dusk/components/Toast/store.js";
 
 describe("Receive", () => {
   const address =

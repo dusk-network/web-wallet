@@ -12,8 +12,8 @@
 
 import { get, writable } from "svelte/store";
 
-import SendPasswordDeclinedError from "$lib/errors/send-password-declined-error";
-import vault from "$lib/vault";
+import SendPasswordDeclinedError from "#lib/errors/send-password-declined-error.js";
+import vault from "#lib/vault/index.js";
 
 const KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-send-password`;
 

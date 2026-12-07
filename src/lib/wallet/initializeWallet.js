@@ -1,13 +1,13 @@
 import { get } from "svelte/store";
 
-import { forgetBridgeRecords } from "$lib/bridge/forgetBridgeRecords";
-import { keepOnlyContactsOf } from "$lib/contacts";
-import { setSendPasswordLimit } from "$lib/security/sendPassword";
-import { settingsStore, walletStore } from "$lib/stores";
-import vault from "$lib/vault";
-import { startIncarnation } from "$lib/wallets/dataNames";
-import { startDirectory } from "$lib/wallets/directory";
-import { forgetOtherWalletsData } from "$lib/wallets/walletData";
+import { forgetBridgeRecords } from "#lib/bridge/forgetBridgeRecords.js";
+import { keepOnlyContactsOf } from "#lib/contacts/index.js";
+import { setSendPasswordLimit } from "#lib/security/sendPassword.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import vault from "#lib/vault/index.js";
+import { startIncarnation } from "#lib/wallets/dataNames.js";
+import { startDirectory } from "#lib/wallets/directory.js";
+import { forgetOtherWalletsData } from "#lib/wallets/walletData.js";
 
 import getSeedFromMnemonic from "./getSeedFromMnemonic";
 import profileGeneratorFrom from "./profileGeneratorFrom";

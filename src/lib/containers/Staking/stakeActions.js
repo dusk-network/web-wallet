@@ -1,4 +1,4 @@
-import { feeError } from "$lib/components/Stake/stakeAmount";
+import { feeError } from "#lib/components/Stake/stakeAmount.js";
 
 /**
  * Whether the stake can be unstaked and its rewards claimed, and if not,

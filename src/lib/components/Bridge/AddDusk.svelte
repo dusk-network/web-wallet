@@ -11,8 +11,8 @@
     addedKey,
     duskAdded,
     takesAddDusk,
-  } from "$lib/web3/addDusk";
-  import { account } from "$lib/web3/walletConnection";
+  } from "#lib/web3/addDusk.js";
+  import { account } from "#lib/web3/walletConnection.js";
 
   /**
    * The route's chain, as the network's file gives it, with its token.

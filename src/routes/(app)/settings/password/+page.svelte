@@ -9,14 +9,14 @@
   import { mdiArrowLeft, mdiCheck } from "@mdi/js";
 
   import { Button, Textbox } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
   import { randomUUID } from "@duskit/string";
-  import { AppAnchorButton } from "$lib/components";
-  import { InvalidPasswordError } from "$lib/errors";
-  import { goto, pageTitle } from "$lib/navigation";
-  import vault from "$lib/vault";
-  import { getPasswordStrength } from "$lib/wallet";
-  import { changeWalletPassword } from "$lib/wallets";
+  import { AppAnchorButton } from "#lib/components/index.js";
+  import { InvalidPasswordError } from "#lib/errors/index.js";
+  import { goto, pageTitle } from "#lib/navigation/index.js";
+  import vault from "#lib/vault/index.js";
+  import { getPasswordStrength } from "#lib/wallet/index.js";
+  import { changeWalletPassword } from "#lib/wallets/index.js";
 
   const id = randomUUID();
 

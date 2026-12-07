@@ -1,11 +1,11 @@
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 
-import { walletStore } from "$lib/stores";
+import { walletStore } from "#lib/stores/index.js";
 
 import { executeSend } from "..";
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
 
   return {
@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 afterAll(() => {
-  vi.doUnmock("$lib/stores/walletStore");
+  vi.doUnmock("#lib/stores/walletStore.js");
 });
 
 describe("executeSend", () => {

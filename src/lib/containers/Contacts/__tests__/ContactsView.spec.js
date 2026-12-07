@@ -18,12 +18,12 @@ import {
   markContactNameMoved,
   removeContact,
   saveContact,
-} from "$lib/contacts";
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
-import { shortenAddress } from "$lib/dusk/string";
-import { openTestContacts } from "$lib/test-helpers";
+} from "#lib/contacts/index.js";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { shortenAddress } from "#lib/dusk/string/index.js";
+import { openTestContacts } from "#lib/test-helpers/index.js";
 
-import { shortAddress } from "$lib/activity/present";
+import { shortAddress } from "#lib/activity/present.js";
 import { ContactsView } from "..";
 import ContactForm from "../ContactForm.svelte";
 

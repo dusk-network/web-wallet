@@ -16,12 +16,12 @@
 import { waitForTransactionReceipt } from "@wagmi/core";
 import { get } from "svelte/store";
 
-import { executeSend } from "$lib/contracts";
-import { sendPasswordFor } from "$lib/security/sendPassword";
-import { walletStore } from "$lib/stores";
-import { allowance, approve, migrate } from "$lib/web3/migration";
-import { account, wagmiConfig } from "$lib/web3/walletConnection";
-import { walletDataScope } from "$lib/wallets/dataNames";
+import { executeSend } from "#lib/contracts/index.js";
+import { sendPasswordFor } from "#lib/security/sendPassword.js";
+import { walletStore } from "#lib/stores/index.js";
+import { allowance, approve, migrate } from "#lib/web3/migration.js";
+import { account, wagmiConfig } from "#lib/web3/walletConnection.js";
+import { walletDataScope } from "#lib/wallets/dataNames.js";
 
 import {
   markMigrationConfirmed,

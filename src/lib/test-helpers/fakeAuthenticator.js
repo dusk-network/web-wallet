@@ -124,7 +124,7 @@ export function fakeAuthenticator({
     /**
      * Makes a passkey, and gives what the vault keeps of it with its PRF output.
      *
-     * @returns {import("$lib/vault").Passkey & { prf: Uint8Array<ArrayBuffer> }}
+     * @returns {import("#lib/vault/index.js").Passkey & { prf: Uint8Array<ArrayBuffer> }}
      */
     passkey() {
       const rawId = crypto.getRandomValues(new Uint8Array(16));

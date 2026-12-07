@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createAppKit } from "@reown/appkit";
 import { networks } from "@dusk-network/networks";
 
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 
 import { evmChains, startWalletConnection } from "../walletConnection";
 
@@ -48,7 +48,8 @@ describe("walletConnection", () => {
   it("should give a wallet adding a chain the network's own RPC, not WalletConnect's with this project's ID", async () => {
     vi.resetModules();
 
-    const { setNodeNetwork: setNet } = await import("$lib/stores/nodeNetwork");
+    const { setNodeNetwork: setNet } =
+      await import("#lib/stores/nodeNetwork.js");
     const { startWalletConnection: start } =
       await import("../walletConnection");
 
@@ -68,7 +69,8 @@ describe("walletConnection", () => {
   it("should keep the connected address from WalletConnect's name lookup", async () => {
     vi.resetModules();
 
-    const { setNodeNetwork: setNet } = await import("$lib/stores/nodeNetwork");
+    const { setNodeNetwork: setNet } =
+      await import("#lib/stores/nodeNetwork.js");
     const { startWalletConnection: start } =
       await import("../walletConnection");
 

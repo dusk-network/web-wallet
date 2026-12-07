@@ -16,28 +16,31 @@
     currentActivity,
     isHistoryEnabled,
     wholeActivity,
-  } from "$lib/activity";
+  } from "#lib/activity/index.js";
   import {
     exportCurrency,
     followRewardsByYear,
-  } from "$lib/activity/accountantExport";
-  import { LiquidStake, NativeStake, Unstake } from "$lib/components";
-  import { StakingOverview } from "$lib/containers";
-  import { IconHeadingCard } from "$lib/containers/Cards";
-  import { getGasLimits, getGasSettings } from "$lib/contracts";
-  import { goto } from "$lib/navigation";
-  import { hasPrice } from "$lib/prices";
-  import { readSozuGrowth, sozuStore } from "$lib/sozu";
-  import { followTransaction } from "$lib/transactions";
-  import { readNativeRewards, readProvisioners } from "$lib/staking/rewardRate";
-  import { nodeBaseUrl } from "$lib/url";
+  } from "#lib/activity/accountantExport.js";
+  import { LiquidStake, NativeStake, Unstake } from "#lib/components/index.js";
+  import { StakingOverview } from "#lib/containers/index.js";
+  import { IconHeadingCard } from "#lib/containers/Cards/index.js";
+  import { getGasLimits, getGasSettings } from "#lib/contracts/index.js";
+  import { goto } from "#lib/navigation/index.js";
+  import { hasPrice } from "#lib/prices/index.js";
+  import { readSozuGrowth, sozuStore } from "#lib/sozu/index.js";
+  import { followTransaction } from "#lib/transactions/index.js";
+  import {
+    readNativeRewards,
+    readProvisioners,
+  } from "#lib/staking/rewardRate.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
   import {
     gasPriceStore,
     gasStore,
     networkStore,
     settingsStore,
     walletStore,
-  } from "$lib/stores";
+  } from "#lib/stores/index.js";
 
   // What this page sends, it sends from the wallet it was drawn for.
   const forThisWallet = walletStore.forThisWallet();
@@ -166,7 +169,7 @@
    * extension's Stake shows them: the profile's, read again while a new
    * stake's or unstake's facts aren't, and with their value once asked.
    *
-   * @type {(Awaited<ReturnType<typeof import("$lib/activity/accountantExport").readRewardsByYear>> & { of: string }) | null}
+   * @type {(Awaited<ReturnType<typeof import("#lib/activity/accountantExport.js").readRewardsByYear>> & { of: string }) | null}
    */
   let rewards = null;
 
@@ -291,9 +294,10 @@
     sozuHistory = asked;
     Promise.resolve()
       .then(async () => {
-        const session = /** @type {import("$lib/activity").ActivitySession} */ (
-          walletStore.startHistory()
-        );
+        const session =
+          /** @type {import("#lib/activity/index.js").ActivitySession} */ (
+            walletStore.startHistory()
+          );
         const { rows } = await session.whole({ publicOnly: true });
         const facts = await session.sozuFacts(rows).catch(() => undefined);
 

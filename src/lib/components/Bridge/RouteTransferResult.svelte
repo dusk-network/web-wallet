@@ -6,11 +6,11 @@
    */
   import { onMount } from "svelte";
 
-  import { currentActivity } from "$lib/activity";
-  import { followRouteTransfers } from "$lib/bridge/routeFollowing";
-  import { routeTransfers } from "$lib/bridge/routeHistory";
-  import { settingsStore } from "$lib/stores";
-  import { duskExplorerTx } from "$lib/url";
+  import { currentActivity } from "#lib/activity/index.js";
+  import { followRouteTransfers } from "#lib/bridge/routeFollowing.js";
+  import { routeTransfers } from "#lib/bridge/routeHistory.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import { duskExplorerTx } from "#lib/url/index.js";
 
   import AppAnchorButton from "../AppAnchorButton/AppAnchorButton.svelte";
   import AddDusk from "./AddDusk.svelte";
@@ -26,7 +26,7 @@
   /** @type {string} */
   export let heading;
 
-  /** @type {import("$lib/bridge/cardRoutes").CardRoute} */
+  /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */
   export let route;
 
   /** What it says until there's more to say. */

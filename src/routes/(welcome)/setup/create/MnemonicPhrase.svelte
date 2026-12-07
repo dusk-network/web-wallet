@@ -9,12 +9,12 @@
   import { randomUUID } from "@duskit/string";
 
   import { Button } from "@duskit/components";
-  import { Words } from "$lib/dusk/components";
-  import { HoldToShow } from "$lib/components";
-  import { WarningCard } from "$lib/containers/Cards";
-  import onPageHidden from "$lib/security/onPageHidden";
-  import { touchOnly } from "$lib/security/touchOnly";
-  import { generateMnemonic } from "$lib/wallet";
+  import { Words } from "#lib/dusk/components/index.js";
+  import { HoldToShow } from "#lib/components/index.js";
+  import { WarningCard } from "#lib/containers/Cards/index.js";
+  import onPageHidden from "#lib/security/onPageHidden.js";
+  import { touchOnly } from "#lib/security/touchOnly.js";
+  import { generateMnemonic } from "#lib/wallet/index.js";
 
   /** @type {string[]} */
   export let mnemonicPhrase;

@@ -9,8 +9,8 @@
     openRouteStatus,
     routeStatuses,
     statusLine,
-  } from "$lib/bridge/routeStatus";
-  import { settingsStore } from "$lib/stores";
+  } from "#lib/bridge/routeStatus.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   /** @type {{ id: string, running?: boolean }} */
   export let route;

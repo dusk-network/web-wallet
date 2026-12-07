@@ -13,29 +13,33 @@
     InvalidPasswordError,
     MismatchedWalletError,
     PasskeyGoneError,
-  } from "$lib/errors";
+  } from "#lib/errors/index.js";
 
-  import { AppAnchorButton, Banner, MnemonicInput } from "$lib/components";
-  import { IconHeadingCard } from "$lib/containers/Cards";
+  import {
+    AppAnchorButton,
+    Banner,
+    MnemonicInput,
+  } from "#lib/components/index.js";
+  import { IconHeadingCard } from "#lib/containers/Cards/index.js";
 
   import PaymentAsked from "../PaymentAsked.svelte";
-  import { goto, lockedHere, takePlace } from "$lib/navigation";
+  import { goto, lockedHere, takePlace } from "#lib/navigation/index.js";
   import {
     mnemonicPhraseResetStore,
     settingsStore,
     walletStore,
-  } from "$lib/stores";
+  } from "#lib/stores/index.js";
   import {
     getSeedFromMnemonic,
     profileGeneratorFrom,
     validateMnemonic,
-  } from "$lib/wallet";
-  import vault from "$lib/vault";
+  } from "#lib/wallet/index.js";
+  import vault from "#lib/vault/index.js";
   import {
     unlockWallets,
     unlockWithPasskey,
     unlockWithoutPassword,
-  } from "$lib/wallets";
+  } from "#lib/wallets/index.js";
 
   /** @type {(seed: Uint8Array<ArrayBuffer>) => Promise<ProfileGenerator>} */
   async function checkLocalData(seed) {

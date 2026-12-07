@@ -9,18 +9,19 @@ import {
 } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 
-import * as navigation from "$lib/navigation";
-import { walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
-import { addWallet, unlockWallets } from "$lib/wallets";
+import * as navigation from "#lib/navigation/index.js";
+import { walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
+import { addWallet, unlockWallets } from "#lib/wallets/index.js";
 
 import ChangePassword from "../+page.svelte";
 
 // Each wallet's profiles their own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 const PASSWORD = "password123";

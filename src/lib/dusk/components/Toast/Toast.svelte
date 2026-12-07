@@ -2,7 +2,7 @@
   import { mdiAlertOutline } from "@mdi/js";
   import { flip } from "svelte/animate";
   import { Icon, NOTIFICATION_EVENT_KEY, notifier } from "@duskit/components";
-  import { closeUp, messageIn, messageOut } from "$lib/dusk/motion";
+  import { closeUp, messageIn, messageOut } from "#lib/dusk/motion/index.js";
   import { makeClassName } from "@duskit/string";
   import { toast, toastList, toastTimer } from "./store";
   import { onMount } from "svelte";

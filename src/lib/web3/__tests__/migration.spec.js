@@ -12,7 +12,7 @@ import {
 import { getContractError, getTransactionError } from "viem/utils";
 import { ConnectorNotConnectedError } from "@wagmi/core";
 
-import { describeFailure } from "$lib/transactions";
+import { describeFailure } from "#lib/transactions/index.js";
 
 import migrationABI from "../abi/migrationABI.json";
 import { getMigrationFee, migrate } from "../migration";

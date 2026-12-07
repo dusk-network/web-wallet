@@ -1,15 +1,19 @@
 <script>
   import { afterNavigate } from "$app/navigation";
-  import { alikeContacts, contactNamesOf, contactsStore } from "$lib/contacts";
-  import withdrawalClaims from "$lib/bridge/withdrawalClaims";
+  import {
+    alikeContacts,
+    contactNamesOf,
+    contactsStore,
+  } from "#lib/contacts/index.js";
+  import withdrawalClaims from "#lib/bridge/withdrawalClaims.js";
   import { createEventDispatcher, tick } from "svelte";
   import { mdiTrayArrowDown } from "@mdi/js";
   import { Button, Icon, Select } from "@duskit/components";
-  import { BalanceValue, MemoText } from "$lib/components";
+  import { BalanceValue, MemoText } from "#lib/components/index.js";
   import { displayText } from "@dusk-network/app-core/text";
-  import { transactionsFound } from "$lib/containers/Shell/search";
-  import { sidePanel } from "$lib/dusk/motion";
-  import { pageTitle } from "$lib/navigation";
+  import { transactionsFound } from "#lib/containers/Shell/search.js";
+  import { sidePanel } from "#lib/dusk/motion/index.js";
+  import { pageTitle } from "#lib/navigation/index.js";
   import {
     describeRow,
     fullDateTime,
@@ -18,18 +22,20 @@
     shortAddress,
     strangersMemo,
     timeLabel,
-  } from "$lib/activity/present";
-  import { BALANCE_MASK } from "$lib/constants";
-  import { settingsStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import { sentAfterDontSend } from "$lib/transactions/sentAfterDontSend";
-  import walletAccountNames, { profilesHere } from "$lib/wallets/accountNames";
+  } from "#lib/activity/present.js";
+  import { BALANCE_MASK } from "#lib/constants/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import { sentAfterDontSend } from "#lib/transactions/sentAfterDontSend.js";
+  import walletAccountNames, {
+    profilesHere,
+  } from "#lib/wallets/accountNames.js";
 
   import { ACTIVITY_ICONS } from "../Home/activityIcons";
   import ExportPanel from "./ExportPanel.svelte";
   import TransactionDetail from "./TransactionDetail.svelte";
 
-  /** @type {import("$lib/activity/activitySession").ActivityState} */
+  /** @type {import("#lib/activity/activitySession.js").ActivityState} */
   export let state;
 
   /** @type {string} */
@@ -52,7 +58,7 @@
   /** @type {string | null} */
   export let selected = null;
 
-  /** @type {import("$lib/activity/present").ActivityKindFilter} */
+  /** @type {import("#lib/activity/present.js").ActivityKindFilter} */
   export let kind = "all";
 
   /** Public, shielded or both ("all"). */
@@ -133,7 +139,7 @@
     }
   }
 
-  /** @type {{ id: import("$lib/activity/present").ActivityKindFilter, label: string }[]} */
+  /** @type {{ id: import("#lib/activity/present.js").ActivityKindFilter, label: string }[]} */
   const KINDS = [
     { id: "all", label: "All" },
     { id: "sent", label: "Sent" },
@@ -236,7 +242,7 @@
       matchesFilters(presentation, row, {
         kind,
         privacy:
-          /** @type {import("$lib/activity/present").ActivityPrivacyFilter} */ (
+          /** @type {import("#lib/activity/present.js").ActivityPrivacyFilter} */ (
             privacy
           ),
         since,

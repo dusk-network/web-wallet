@@ -1,4 +1,4 @@
-import vault from "$lib/vault";
+import vault from "#lib/vault/index.js";
 
 /**
  * The password setup's step: the wallet's phrase sealed under the password,

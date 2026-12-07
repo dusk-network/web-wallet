@@ -23,15 +23,15 @@
     FieldLimit,
     MemoText,
     SectionHead,
-  } from "$lib/components";
+  } from "#lib/components/index.js";
   import { fetchTxNonce } from "@dusk-network/app-core/history";
-  import { archiveAt } from "$lib/activity/activityHistory";
+  import { archiveAt } from "#lib/activity/activityHistory.js";
   import { claimText } from "@dusk-network/networks/duskevm";
   import {
     depositActivityStore,
     followHistoryDeposits,
-  } from "$lib/bridge/depositActivity";
-  import { contractLabel } from "$lib/activity/knownContracts";
+  } from "#lib/bridge/depositActivity.js";
+  import { contractLabel } from "#lib/activity/knownContracts.js";
   import {
     NOT_CONFIRMED_YET,
     SENT_AFTER_DONT_SEND,
@@ -40,13 +40,13 @@
     routeLabel,
     strangersMemo,
     timeLabel,
-  } from "$lib/activity/present";
-  import { BALANCE_MASK } from "$lib/constants";
-  import { settingsStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import { figureWidth, formatDuskExact } from "$lib/dusk/currency";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { addBasePath } from "$lib/navigation";
+  } from "#lib/activity/present.js";
+  import { BALANCE_MASK } from "#lib/constants/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import { figureWidth, formatDuskExact } from "#lib/dusk/currency/index.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import { addBasePath } from "#lib/navigation/index.js";
   import {
     addressType,
     contactNameProblem,
@@ -55,23 +55,25 @@
     duskNameIn,
     passesForDuskName,
     saveContact,
-  } from "$lib/contacts";
-  import { currentActivity } from "$lib/activity";
-  import { stDuskLines } from "$lib/sozu";
-  import { nodeBaseUrl } from "$lib/url";
-  import { duskEvmExplorerTx } from "$lib/web3/duskEvm";
-  import walletAccountNames, { profilesHere } from "$lib/wallets/accountNames";
+  } from "#lib/contacts/index.js";
+  import { currentActivity } from "#lib/activity/index.js";
+  import { stDuskLines } from "#lib/sozu/index.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
+  import { duskEvmExplorerTx } from "#lib/web3/duskEvm.js";
+  import walletAccountNames, {
+    profilesHere,
+  } from "#lib/wallets/accountNames.js";
   import {
     seenSentAfterDontSend,
     sentAfterDontSend,
-  } from "$lib/transactions/sentAfterDontSend";
+  } from "#lib/transactions/sentAfterDontSend.js";
 
   import { ACTIVITY_ICONS } from "../Home/activityIcons";
 
   /** @type {ActivityRow} */
   export let row;
 
-  /** @type {import("$lib/activity/present").ActivityPresentation} */
+  /** @type {import("#lib/activity/present.js").ActivityPresentation} */
   export let presentation;
 
   /** @type {string} */
@@ -244,7 +246,7 @@
    * claimed; otherwise that it can be claimed now, that its proof must be
    * made again, or from when it can be claimed, as the chain says.
    *
-   * @param {import("$lib/activity/present").WithdrawalStep | null} withdrawal
+   * @param {import("#lib/activity/present.js").WithdrawalStep | null} withdrawal
    * @param {string} lang
    */
   function nextStepOf(withdrawal, lang) {

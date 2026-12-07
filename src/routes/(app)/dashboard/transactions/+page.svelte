@@ -2,13 +2,21 @@
   import { onDestroy } from "svelte";
   import { toStore } from "svelte/store";
   import { page } from "$app/state";
-  import { activityState, isHistoryEnabled, keptActivity } from "$lib/activity";
-  import { HistoryView } from "$lib/containers/History";
-  import { appPath } from "$lib/containers/Shell";
-  import { sheetStep } from "$lib/navigation";
-  import { networkStore, settingsStore, walletStore } from "$lib/stores";
-  import { profileLabel, profileOutsideName } from "$lib/wallet";
-  import { openProfileNames } from "$lib/wallets";
+  import {
+    activityState,
+    isHistoryEnabled,
+    keptActivity,
+  } from "#lib/activity/index.js";
+  import { HistoryView } from "#lib/containers/History/index.js";
+  import { appPath } from "#lib/containers/Shell/index.js";
+  import { sheetStep } from "#lib/navigation/index.js";
+  import {
+    networkStore,
+    settingsStore,
+    walletStore,
+  } from "#lib/stores/index.js";
+  import { profileLabel, profileOutsideName } from "#lib/wallet/index.js";
+  import { openProfileNames } from "#lib/wallets/index.js";
 
   /** History's filters, as its address can give them; "all" is each default. */
   const FILTERS = {
@@ -34,10 +42,10 @@
    * The kind of rows shown, from the address.
    *
    * @param {{ searchParams: Pick<URLSearchParams, "get"> }} at
-   * @returns {import("$lib/activity/present").ActivityKindFilter}
+   * @returns {import("#lib/activity/present.js").ActivityKindFilter}
    */
   const kindOf = (at) =>
-    /** @type {import("$lib/activity/present").ActivityKindFilter} */ (
+    /** @type {import("#lib/activity/present.js").ActivityKindFilter} */ (
       filterOf(at, "kind")
     );
 

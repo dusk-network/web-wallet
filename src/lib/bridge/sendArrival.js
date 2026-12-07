@@ -8,10 +8,10 @@
 
 import { get } from "svelte/store";
 
-import { noteSentOutcome } from "$lib/activity";
-import { goto } from "$lib/navigation";
-import settingsStore from "$lib/stores/settingsStore";
-import { followTransaction } from "$lib/transactions";
+import { noteSentOutcome } from "#lib/activity/index.js";
+import { goto } from "#lib/navigation/index.js";
+import settingsStore from "#lib/stores/settingsStore.js";
+import { followTransaction } from "#lib/transactions/index.js";
 
 import { followsWhileAway, transferEnded } from "./arrivalNotice";
 
@@ -99,7 +99,7 @@ export function followSends() {
   const follow = (send) => {
     let isTold = false;
 
-    /** @param {import("$lib/transactions/followTransaction").FinalTransaction} outcome */
+    /** @param {import("#lib/transactions/followTransaction.js").FinalTransaction} outcome */
     const tell = (outcome) => {
       if (signal.aborted) {
         return;

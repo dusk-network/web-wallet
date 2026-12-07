@@ -2,14 +2,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 import { networks } from "@dusk-network/networks";
 
-import { rowsOf } from "$lib/activity/__tests__/fixtures/rows";
-import { cardRoutes } from "$lib/bridge/cardRoutes";
-import { settingsStore } from "$lib/stores";
+import { rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { cardRoutes } from "#lib/bridge/cardRoutes.js";
+import { settingsStore } from "#lib/stores/index.js";
 
 import TransferLedger from "../EvmTransactions/TransferLedger.svelte";
 import { ledgerOf } from "../EvmTransactions/bridgeActivity";
 
-const route = /** @type {import("$lib/bridge/cardRoutes").CardRoute} */ (
+const route = /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */ (
   cardRoutes(networks.mainnet).find(({ id }) => id === "bsc-to-dusk")
 );
 const PAID_AT = Date.UTC(2026, 9, 29, 16, 30);
@@ -18,7 +18,7 @@ const PAID_AT = Date.UTC(2026, 9, 29, 16, 30);
  * A migration from BNB Smart Chain, paid on Dusk.
  *
  * @param {number | null} at When it was sent, where that's known
- * @returns {import("$lib/bridge/migrationActivity").RouteTransfer}
+ * @returns {import("#lib/bridge/migrationActivity.js").RouteTransfer}
  */
 const migration = (at) => ({
   amountLux: 4_000_000_000n,
@@ -33,7 +33,7 @@ const migration = (at) => ({
 });
 
 describe("A transfer's amounts, as its details say them", () => {
-  const out = /** @type {import("$lib/bridge/cardRoutes").CardRoute} */ (
+  const out = /** @type {import("#lib/bridge/cardRoutes.js").CardRoute} */ (
     cardRoutes(networks.mainnet).find(({ id }) => id === "dusk-to-bsc")
   );
   const FEE = 1_000_000_000n;

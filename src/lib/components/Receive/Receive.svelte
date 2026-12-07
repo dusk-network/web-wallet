@@ -11,15 +11,18 @@
 
   import { displayText } from "@dusk-network/app-core/text";
 
-  import { AppAnchorButton, FullAddress } from "$lib/components";
+  import { AppAnchorButton, FullAddress } from "#lib/components/index.js";
   import { CopyButton, Icon, QrCode } from "@duskit/components";
-  import { toast } from "$lib/dusk/components/Toast/store";
-  import { formatDuskExact, formatDuskPlain } from "$lib/dusk/currency";
-  import { section } from "$lib/dusk/motion";
+  import { toast } from "#lib/dusk/components/Toast/store.js";
+  import {
+    formatDuskExact,
+    formatDuskPlain,
+  } from "#lib/dusk/currency/index.js";
+  import { section } from "#lib/dusk/motion/index.js";
   import { randomUUID } from "@duskit/string";
-  import { shortenAddress } from "$lib/dusk/string";
-  import { settingsStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
   import AddressActions from "./AddressActions.svelte";
   import PaidAlready from "./PaidAlready.svelte";

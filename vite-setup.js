@@ -57,9 +57,9 @@ globalThis.fetch = vi.fn((url) => {
 
 vi.mock("@dusk/w3sper", async (importOriginal) => ({
   ...(await importOriginal()),
-  AccountSyncer: (await import("$lib/mocks/AccountSyncer")).default,
-  AddressSyncer: (await import("$lib/mocks/AddressSyncer")).default,
-  Network: (await import("$lib/mocks/Network")).default,
+  AccountSyncer: (await import("#lib/mocks/AccountSyncer.js")).default,
+  AddressSyncer: (await import("#lib/mocks/AddressSyncer.js")).default,
+  Network: (await import("#lib/mocks/Network.js")).default,
 }));
 
 // Removing the console logging created by the walletConnect library after each test file

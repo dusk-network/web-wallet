@@ -4,7 +4,7 @@
  * got or gave back, to the lux, and what one stDUSK was worth then.
  */
 
-import { formatDuskExact } from "$lib/dusk/currency";
+import { formatDuskExact } from "#lib/dusk/currency/index.js";
 
 /** A lux of DUSK, in DUSK: one stDUSK's worth is counted to it. */
 const LUX_PER_DUSK = 1_000_000_000n;

@@ -2,8 +2,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
 import { tick } from "svelte";
 
-import { rememberMigration } from "$lib/bridge/migrationActivity";
-import { keepIncarnation, useWalletDataSuffix } from "$lib/wallets/dataNames";
+import { rememberMigration } from "#lib/bridge/migrationActivity.js";
+import {
+  keepIncarnation,
+  useWalletDataSuffix,
+} from "#lib/wallets/dataNames.js";
 
 import BridgeLayout from "../+layout.svelte";
 

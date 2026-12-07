@@ -46,13 +46,13 @@
 
 import { base64ToBytes, bytesToBase64 } from "@duskit/encoding";
 
-import InvalidPasswordError from "$lib/errors/invalid-password-error";
-import PasskeyGoneError from "$lib/errors/passkey-gone-error";
-import getDerivedKey from "$lib/wallet/getDerivedKey";
+import InvalidPasswordError from "#lib/errors/invalid-password-error.js";
+import PasskeyGoneError from "#lib/errors/passkey-gone-error.js";
+import getDerivedKey from "#lib/wallet/getDerivedKey.js";
 import {
   CURRENT_WALLET_ENCRYPTION_VERSION,
   getWalletEncryptionIterations,
-} from "$lib/wallet/walletEncryption";
+} from "#lib/wallet/walletEncryption.js";
 
 const V1_KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-login`;
 const V2_KEY = `${CONFIG.LOCAL_STORAGE_APP_KEY}-login-v2`;

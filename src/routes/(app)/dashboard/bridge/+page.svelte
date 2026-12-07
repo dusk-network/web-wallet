@@ -5,9 +5,9 @@
   import { toStore } from "svelte/store";
   import { page } from "$app/state";
 
-  import { updateOperation } from "$lib/contracts";
-  import { BridgeContract } from "$lib/containers";
-  import { gasPriceStore } from "$lib/stores";
+  import { updateOperation } from "#lib/contracts/index.js";
+  import { BridgeContract } from "#lib/containers/index.js";
+  import { gasPriceStore } from "#lib/stores/index.js";
 
   onDestroy(() => {
     updateOperation("");

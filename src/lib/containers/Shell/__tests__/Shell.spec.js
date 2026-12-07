@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render } from "@testing-library/svelte";
 
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
 
 import Shell from "../Shell.svelte";
 
@@ -11,8 +11,8 @@ const mocks = vi.hoisted(() => ({
   startHistory: vi.fn(),
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
 

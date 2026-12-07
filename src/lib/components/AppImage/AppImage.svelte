@@ -1,7 +1,7 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { addBasePath } from "$lib/navigation";
+  import { addBasePath } from "#lib/navigation/index.js";
 
   /** @type {string} */
   export let alt;

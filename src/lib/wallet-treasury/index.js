@@ -1,6 +1,6 @@
-import notesArrayToMap from "$lib/wallet/notesArrayToMap";
-import { currentWalletCache } from "$lib/wallet-cache";
-import networkStore from "$lib/stores/networkStore";
+import notesArrayToMap from "#lib/wallet/notesArrayToMap.js";
+import { currentWalletCache } from "#lib/wallet-cache/index.js";
+import networkStore from "#lib/stores/networkStore.js";
 
 /** The most nullifiers one request asks about: each fits in a contract call. */
 const NULLIFIERS_PER_REQUEST = 1_000;

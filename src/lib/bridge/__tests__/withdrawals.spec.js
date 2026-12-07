@@ -6,8 +6,8 @@ import { networks } from "@dusk-network/networks";
 import { duskRecipientOf, evmAddressOf } from "@dusk-network/networks/duskevm";
 import { WithdrawalError } from "@dusk-network/app-core/duskevm-withdrawals";
 
-import { WITHDRAWAL_GAS_REFUSAL } from "$lib/bridge/withdrawalLifecycle";
-import { settingsStore } from "$lib/stores";
+import { WITHDRAWAL_GAS_REFUSAL } from "#lib/bridge/withdrawalLifecycle.js";
+import { settingsStore } from "#lib/stores/index.js";
 
 import { PAID } from "./fixtures/withdrawal-recipient";
 
@@ -59,7 +59,7 @@ vi.mock(
   }),
 );
 
-vi.mock("$lib/stores", async (importOriginal) => ({
+vi.mock("#lib/stores/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   networkStore: { connect: vi.fn(), getLatestBlock: latest.getLatestBlock },
   walletStore: wallet,
@@ -119,16 +119,16 @@ const DATE = Object.freeze({
 });
 
 describe("DuskEVM withdrawals", () => {
-  /** @type {typeof import("$lib/bridge/withdrawals")} */
+  /** @type {typeof import("#lib/bridge/withdrawals.js")} */
   let withdrawals;
 
-  /** @type {typeof import("$lib/stores/nodeNetwork").setNodeNetwork} */
+  /** @type {typeof import("#lib/stores/nodeNetwork.js").setNodeNetwork} */
   let setNodeNetwork;
 
   // Each test starts the module afresh: no package made, no proof kept.
   beforeEach(async () => {
     vi.resetModules();
-    ({ setNodeNetwork } = await import("$lib/stores/nodeNetwork"));
+    ({ setNodeNetwork } = await import("#lib/stores/nodeNetwork.js"));
     setNodeNetwork(networks.testnet);
     pkg.made.length = 0;
 
@@ -144,7 +144,7 @@ describe("DuskEVM withdrawals", () => {
 
     wallet.getDuskEvmProofSubmitter.mockClear();
     wallet.sendDuskEvmWithdrawalCall.mockClear();
-    withdrawals = await import("$lib/bridge/withdrawals");
+    withdrawals = await import("#lib/bridge/withdrawals.js");
   });
 
   afterEach(() => {
@@ -603,7 +603,7 @@ describe("DuskEVM withdrawals", () => {
   });
 
   it("reads a submitted Dusk transaction's execution from the node", async () => {
-    const { networkStore } = await import("$lib/stores");
+    const { networkStore } = await import("#lib/stores/index.js");
     const query = vi.fn().mockResolvedValue({
       tx: { blockHeight: 14_002, err: "contract execution failed" },
     });

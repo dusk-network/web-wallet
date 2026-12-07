@@ -7,7 +7,7 @@
 import { switchChain } from "@wagmi/core";
 import { writable } from "svelte/store";
 
-import { wagmiConfig } from "$lib/web3/walletConnection";
+import { wagmiConfig } from "#lib/web3/walletConnection.js";
 
 const asking = writable(false);
 

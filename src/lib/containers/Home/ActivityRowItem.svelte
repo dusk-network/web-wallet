@@ -3,21 +3,21 @@
 <script>
   import { resolve } from "$app/paths";
   import { Icon } from "@duskit/components";
-  import { BalanceValue, MemoText } from "$lib/components";
-  import { BALANCE_MASK } from "$lib/constants";
+  import { BalanceValue, MemoText } from "#lib/components/index.js";
+  import { BALANCE_MASK } from "#lib/constants/index.js";
   import {
     fullDateTime,
     shortAddress,
     strangersMemo,
     timeLabel,
-  } from "$lib/activity/present";
+  } from "#lib/activity/present.js";
 
   import { ACTIVITY_ICONS } from "./activityIcons";
 
   /** @type {ActivityRow} */
   export let row;
 
-  /** @type {import("$lib/activity/present").ActivityPresentation} */
+  /** @type {import("#lib/activity/present.js").ActivityPresentation} */
   export let presentation;
 
   /** @type {string} */

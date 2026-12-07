@@ -1,10 +1,10 @@
 import { Dexie } from "dexie";
 
-import { walletDataSuffix } from "$lib/wallets/dataNames";
+import { walletDataSuffix } from "#lib/wallets/dataNames.js";
 
 /**
  * The cache's name: each wallet's own, with its ending, the wallet with the
- * names of before having none (see $lib/wallets/dataNames).
+ * names of before having none (see #lib/wallets/dataNames).
  */
 const NAME = "@dusk-network/wallet-cache";
 

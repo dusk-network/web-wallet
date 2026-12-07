@@ -16,9 +16,9 @@ const along = vi.hoisted(() => ({
 }));
 
 vi.mock("../status", () => ({ readSozuStatus }));
-vi.mock("$lib/transactions", () => ({ followTransaction }));
+vi.mock("#lib/transactions/index.js", () => ({ followTransaction }));
 
-vi.mock("$lib/stores", async () => {
+vi.mock("#lib/stores/index.js", async () => {
   const { readable } = await import("svelte/store");
   const { networks } = await import("@dusk-network/networks");
 
@@ -151,7 +151,7 @@ describe("sozuStore", () => {
 
   it("should show what was held as read last here while it can't be read, and read it again with the balances", async () => {
     const { default: sozuStore } = await import("../sozuStore");
-    const { currentWalletCache } = await import("$lib/wallet-cache");
+    const { currentWalletCache } = await import("#lib/wallet-cache/index.js");
     const { get } = await import("svelte/store");
     const read = /** @type {NonNullable<typeof along.read>} */ (along.read);
 

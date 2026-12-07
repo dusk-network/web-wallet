@@ -6,7 +6,7 @@
 
 import { mdiAlertOutline } from "@mdi/js";
 
-import { toast } from "$lib/dusk/components/Toast/store";
+import { toast } from "#lib/dusk/components/Toast/store.js";
 
 /** Whether the browser has a share sheet. */
 export const canShare = () =>

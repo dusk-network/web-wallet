@@ -10,15 +10,15 @@ import {
 } from "vitest";
 import { AccountSyncer, AddressSyncer, Bookkeeper } from "@dusk/w3sper";
 
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
 
-import { cachePendingNotesInfo } from "$lib/mock-data";
+import { cachePendingNotesInfo } from "#lib/mock-data/index.js";
 import {
   fillCacheDatabase,
   getCacheDatabase,
   sortNullifiers,
-} from "$lib/test-helpers";
-import networkStore from "$lib/stores/networkStore";
+} from "#lib/test-helpers/index.js";
+import networkStore from "#lib/stores/networkStore.js";
 
 import WalletTreasury from "..";
 
@@ -30,7 +30,7 @@ import WalletTreasury from "..";
  * @returns {T[K][]}
  */
 const pluckFrom = (entries, key) => entries.map((entry) => entry[key]);
-import walletCache from "$lib/wallet-cache";
+import walletCache from "#lib/wallet-cache/index.js";
 
 describe("WalletTreasury", () => {
   /** @type {WalletTreasury} */

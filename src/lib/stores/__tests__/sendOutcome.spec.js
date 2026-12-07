@@ -18,11 +18,11 @@ import {
   Transfer,
 } from "@dusk/w3sper";
 
-import { TransactionResult } from "$lib/components";
-import { timeLabel } from "$lib/activity/present";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import { generateMnemonic, getSeedFromMnemonic } from "$lib/wallet";
-import WalletTreasury from "$lib/wallet-treasury";
+import { TransactionResult } from "#lib/components/index.js";
+import { timeLabel } from "#lib/activity/present.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import { generateMnemonic, getSeedFromMnemonic } from "#lib/wallet/index.js";
+import WalletTreasury from "#lib/wallet-treasury/index.js";
 
 import { networkStore, walletStore } from "..";
 
@@ -32,8 +32,8 @@ const follow = vi.hoisted(() => ({
   spy: null,
 }));
 
-vi.mock("$lib/transactions/followTransaction", async (importOriginal) => {
-  /** @type {typeof import("$lib/transactions/followTransaction")} */
+vi.mock("#lib/transactions/followTransaction.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/transactions/followTransaction.js")} */
   const original = await importOriginal();
 
   follow.spy = vi.fn(original.default);
@@ -304,8 +304,9 @@ describe("A send that fails", () => {
   });
 
   it("calls off a send that waits, at once, with Cancel while the network doesn't answer, says nothing was sent, and never sends it, though the network answers after", async () => {
-    const { SendCancelledError, sendGate } = await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { SendCancelledError, sendGate } =
+      await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
     const synced = Promise.withResolvers();
     const update = vi
       .spyOn(WalletTreasury.prototype, "update")
@@ -361,7 +362,7 @@ describe("A send that fails", () => {
 
   /** A transfer that can be called off, as Send makes it, and its result screen. */
   async function gatedTransfer() {
-    const { sendGate } = await import("$lib/transactions");
+    const { sendGate } = await import("#lib/transactions/index.js");
     const gate = sendGate();
     const sending = walletStore.transfer(
       String(get(walletStore).profiles[0].account),
@@ -386,8 +387,8 @@ describe("A send that fails", () => {
   const backOnline = () => act(() => window.dispatchEvent(new Event("online")));
 
   it("waits for the network where a send that can still be called off couldn't reach it, offline, says so with Cancel, and sends it once, once the network answers", async () => {
-    const { broadcastsAsked } = await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { broadcastsAsked } = await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
     const asked = get(broadcastsAsked);
     const offline = () => Promise.reject(new TypeError("Failed to fetch"));
     // Offline: the sync can't reach the node, and nor can the network be asked.
@@ -485,8 +486,9 @@ describe("A send that fails", () => {
   });
 
   it("sends two that waited for the network one after the other as it answers, each with a nonce of its own", async () => {
-    const { broadcastsAsked, sendGate } = await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { broadcastsAsked, sendGate } =
+      await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
     const asked = get(broadcastsAsked);
     let isOffline = true;
     /** @type {any} */
@@ -597,7 +599,7 @@ describe("A send that fails", () => {
    * @param {"offline" | "silent"} how
    */
   async function heldSend(how) {
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
     // The account's nonce, as the node says it: another device moves it.
     const node = { isAnswering: true, nonce: 20_000n };
     /** @type {PromiseWithResolvers<void>} */
@@ -689,7 +691,7 @@ describe("A send that fails", () => {
   }
 
   it("holds a send that waited for the network while its account sent something else, says so on its screen, and sends it only once the person says Send it too", async () => {
-    const { broadcastsAsked } = await import("$lib/transactions");
+    const { broadcastsAsked } = await import("#lib/transactions/index.js");
     const asked = get(broadcastsAsked);
 
     executeUntil("propagate", null);
@@ -749,7 +751,7 @@ describe("A send that fails", () => {
 
   it("never sends a send held so once the person says Don't send, and says nothing was sent", async () => {
     const { SendCancelledError, broadcastsAsked } =
-      await import("$lib/transactions");
+      await import("#lib/transactions/index.js");
     const asked = get(broadcastsAsked);
     const { gate, rendered, restore, sending } = await heldSend("offline");
 
@@ -907,7 +909,7 @@ describe("A send that fails", () => {
   }
 
   it("counts as this wallet's own only what a block has of it: one dropped, whose nonce another device took, holds a send that waited, and one in a block doesn't", async () => {
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
     const { built, node, restore } = await nodeAt(30_000n);
     const to = String(get(walletStore).profiles[1].account);
     const gas = new Gas({ limit: 1n, price: 1n });
@@ -964,7 +966,7 @@ describe("A send that fails", () => {
   });
 
   it("asks again where the account sent more while it asked, synced afresh after Send it too, and is built on the account as it is then", async () => {
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
     const { built, node, restore } = await nodeAt(50_000n);
 
     try {
@@ -1001,7 +1003,7 @@ describe("A send that fails", () => {
 
   it("sends the next once one waiting on the node before it was handed over is called off", async () => {
     const { SendCancelledError, broadcastsAsked, sendGate } =
-      await import("$lib/transactions");
+      await import("#lib/transactions/index.js");
     const asked = get(broadcastsAsked);
     const to = String(get(walletStore).profiles[1].account);
     const gas = new Gas({ limit: 1n, price: 1n });
@@ -1045,8 +1047,8 @@ describe("A send that fails", () => {
   });
 
   it("calls off a send that waits for the network it couldn't reach, at once, and never sends it, though the network answers after", async () => {
-    const { SendCancelledError } = await import("$lib/transactions");
-    const { setNetworkReach } = await import("$lib/stores/networkReach");
+    const { SendCancelledError } = await import("#lib/transactions/index.js");
+    const { setNetworkReach } = await import("#lib/stores/networkReach.js");
 
     vi.spyOn(WalletTreasury.prototype, "update").mockRejectedValueOnce(
       new TypeError("Failed to fetch"),
@@ -1196,7 +1198,7 @@ describe("A send that fails", () => {
   });
 
   it("sends for the wallet opened next at once, though a send of the one open before still waits on the node", async () => {
-    const { broadcastsAsked } = await import("$lib/transactions");
+    const { broadcastsAsked } = await import("#lib/transactions/index.js");
     const asked = get(broadcastsAsked);
     const gas = new Gas({ limit: 1n, price: 1n });
 

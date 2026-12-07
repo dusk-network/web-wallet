@@ -6,12 +6,12 @@
    * was sent and with what, where it's paid, and what paid it. A migration
    * known only by its payout says when it was paid, not when it was sent.
    */
-  import { duskExplorerTx } from "$lib/url";
+  import { duskExplorerTx } from "#lib/url/index.js";
 
   import WithdrawalHash from "./WithdrawalHash.svelte";
   import { formatTimestamp } from "./withdrawalPresentation";
 
-  /** @type {import("$lib/bridge/migrationActivity").RouteTransfer} */
+  /** @type {import("#lib/bridge/migrationActivity.js").RouteTransfer} */
   export let transfer;
 
   $: ({ chain } = transfer.route);

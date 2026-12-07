@@ -3,24 +3,24 @@
 <script>
   import { get, readable } from "svelte/store";
 
-  import { isHistoryEnabled } from "$lib/activity";
+  import { isHistoryEnabled } from "#lib/activity/index.js";
   import { Button, ErrorAlert, Suspense, Throbber } from "@duskit/components";
-  import { settingsStore } from "$lib/stores";
-  import networkReach from "$lib/stores/networkReach";
+  import { settingsStore } from "#lib/stores/index.js";
+  import networkReach from "#lib/stores/networkReach.js";
   import {
     CHECK_BALANCE_FIRST,
     broadcastsAsked,
     describeFailure,
     unconfirmedHash,
     waitingSends,
-  } from "$lib/transactions";
+  } from "#lib/transactions/index.js";
   import {
     meanwhileKey,
     sayMeanwhile,
     sentMeanwhileChecking,
     sentMeanwhileTold,
-  } from "$lib/transactions/sentMeanwhile";
-  import accountNamer from "$lib/wallets/accountNamer";
+  } from "#lib/transactions/sentMeanwhile.js";
+  import accountNamer from "#lib/wallets/accountNamer.js";
 
   import AppAnchorButton from "../AppAnchorButton/AppAnchorButton.svelte";
   import MemoText from "../MemoText/MemoText.svelte";
@@ -82,7 +82,7 @@
    * Told what the chain says once the block with it is final, and its hash:
    * the one it went out with, also where the send's answer got lost.
    *
-   * @type {(outcome: import("$lib/transactions/followTransaction").FinalTransaction, hash: string) => void}
+   * @type {(outcome: import("#lib/transactions/followTransaction.js").FinalTransaction, hash: string) => void}
    */
   export let onFinal = () => {};
 
@@ -105,7 +105,7 @@
    * or couldn't be reached, it says so with Cancel, and Home to leave it
    * waiting, as Home shows it.
    *
-   * @type {import("$lib/transactions/sendGate").SendGate | undefined}
+   * @type {import("#lib/transactions/sendGate.js").SendGate | undefined}
    */
   export let gate = undefined;
 

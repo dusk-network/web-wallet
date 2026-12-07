@@ -5,21 +5,21 @@ import { networks } from "@dusk-network/networks";
 import { tick } from "svelte";
 import { get } from "svelte/store";
 
-import { cardRoutes } from "$lib/bridge/cardRoutes";
-import { CONFIRM_DELAY } from "$lib/dusk/motion";
-import { afterConfirmDelay } from "$lib/dusk/test-helpers";
-import { InvalidPasswordError } from "$lib/errors";
+import { cardRoutes } from "#lib/bridge/cardRoutes.js";
+import { CONFIRM_DELAY } from "#lib/dusk/motion/index.js";
+import { afterConfirmDelay } from "#lib/dusk/test-helpers/index.js";
+import { InvalidPasswordError } from "#lib/errors/index.js";
 import {
   cancelSendPassword,
   sendPasswordAsk,
   setSendPasswordLimit,
-} from "$lib/security/sendPassword";
-import { settingsStore, walletStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { routesStopped, stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
-import { outcomeUnknown } from "$lib/transactions/outcomeUnknown";
-import { forgetDuskAdded } from "$lib/web3/addDusk";
+} from "#lib/security/sendPassword.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { routesStopped, stubWalletNetwork } from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
+import { outcomeUnknown } from "#lib/transactions/outcomeUnknown.js";
+import { forgetDuskAdded } from "#lib/web3/addDusk.js";
 
 import { Bridge } from "..";
 
@@ -59,7 +59,7 @@ const mocks = vi.hoisted(() => ({
   watchAsset: vi.fn(async () => true),
 }));
 
-vi.mock("$lib/bridge/bridgeTimes", async () => {
+vi.mock("#lib/bridge/bridgeTimes.js", async () => {
   const { readable } = await import("svelte/store");
 
   return {
@@ -86,7 +86,7 @@ vi.mock("$app/navigation", async (importOriginal) => ({
   pushState: mocks.pushState,
 }));
 
-vi.mock("$lib/bridge/routeHistory", async () => {
+vi.mock("#lib/bridge/routeHistory.js", async () => {
   const { writable } = await import("svelte/store");
 
   mocks.transfers = writable([]);
@@ -94,12 +94,12 @@ vi.mock("$lib/bridge/routeHistory", async () => {
   return { routeTransfers: mocks.transfers };
 });
 
-vi.mock("$lib/bridge/routeTracking", async (importOriginal) => ({
+vi.mock("#lib/bridge/routeTracking.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   followTransfers: mocks.followTransfers,
 }));
 
-vi.mock("$lib/web3/walletConnection", async () => {
+vi.mock("#lib/web3/walletConnection.js", async () => {
   const { writable } = await import("svelte/store");
 
   mocks.account = writable({
@@ -133,7 +133,7 @@ vi.mock("@wagmi/core", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/web3/migration", () => ({
+vi.mock("#lib/web3/migration.js", () => ({
   allowance: mocks.allowance,
   approve: mocks.approve,
   getBalanceOfCoin: mocks.getBalanceOfCoin,
@@ -143,14 +143,14 @@ vi.mock("$lib/web3/migration", () => ({
   migrate: mocks.migrate,
 }));
 
-vi.mock("$lib/contracts", async (importOriginal) => ({
+vi.mock("#lib/contracts/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   executeSend: mocks.executeSend,
 }));
 
 // What the chain says of a transaction followed: nothing yet, unless a test
 // says.
-vi.mock("$lib/transactions", async (importOriginal) => ({
+vi.mock("#lib/transactions/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   followTransaction: mocks.followTransaction,
 }));
@@ -1934,7 +1934,7 @@ describe("the Bridge card's routes to and from other chains", () => {
     });
 
     it("never offers to send it again when the wallet's answer got lost, as it may have gone out", async () => {
-      const { outcomeUnknown } = await import("$lib/transactions");
+      const { outcomeUnknown } = await import("#lib/transactions/index.js");
 
       mocks.allowance.mockResolvedValue(5n * DUSK * DUSK);
       mocks.migrate.mockRejectedValue(
@@ -2166,7 +2166,7 @@ describe("the Bridge card's routes to and from other chains", () => {
         new Error("User rejected the request."),
       );
 
-      const { askToSwitch } = await import("$lib/bridge/chainSwitch");
+      const { askToSwitch } = await import("#lib/bridge/chainSwitch.js");
       const { findByRole, getByRole, queryByRole } = await toReview();
 
       connect({ address: EVM, chainId: 56 });

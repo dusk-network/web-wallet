@@ -2,9 +2,9 @@
   import { mdiKeyOutline } from "@mdi/js";
   import { Textbox } from "@duskit/components";
   import { randomUUID } from "@duskit/string";
-  import { ToggleableCard } from "$lib/containers/Cards";
-  import { Banner } from "$lib/components";
-  import { getPasswordStrength } from "$lib/wallet";
+  import { ToggleableCard } from "#lib/containers/Cards/index.js";
+  import { Banner } from "#lib/components/index.js";
+  import { getPasswordStrength } from "#lib/wallet/index.js";
 
   /** @type {string} */
   export let password = "";

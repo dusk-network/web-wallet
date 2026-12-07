@@ -8,21 +8,25 @@ import {
 } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import mockedWalletStore from "$lib/mocks/mockedWalletStore";
-import { getGasSettings } from "$lib/contracts";
+import mockedWalletStore from "#lib/mocks/mockedWalletStore.js";
+import { getGasSettings } from "#lib/contracts/index.js";
 import {
   formatDusk,
   formatDuskExact,
   formatDuskPlain,
-} from "$lib/dusk/currency";
-import { gasPriceStore, networkStore, settingsStore } from "$lib/stores";
-import { keepWaiting, sendGate } from "$lib/transactions";
-import { feeToKeep } from "$lib/wallet-reserve";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+} from "#lib/dusk/currency/index.js";
+import {
+  gasPriceStore,
+  networkStore,
+  settingsStore,
+} from "#lib/stores/index.js";
+import { keepWaiting, sendGate } from "#lib/transactions/index.js";
+import { feeToKeep } from "#lib/wallet-reserve/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 import { GAS_PRICE_BUSY } from "@dusk-network/app-core/gas";
 import { networks } from "@dusk-network/networks";
 
-import { rowOf } from "$lib/activity/__tests__/fixtures/rows";
+import { rowOf } from "#lib/activity/__tests__/fixtures/rows.js";
 
 import SendPage from "../+page.svelte";
 
@@ -77,7 +81,7 @@ const history = vi.hoisted(() => ({
   whole: null,
 }));
 
-vi.mock("$lib/activity", async (importOriginal) => {
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
   const { writable } = await import("svelte/store");
 
   history.whole = writable({
@@ -93,8 +97,10 @@ vi.mock("$lib/activity", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/dusk-domains", async (importOriginal) => ({
-  .../** @type {typeof import("$lib/dusk-domains")} */ (await importOriginal()),
+vi.mock("#lib/dusk-domains/index.js", async (importOriginal) => ({
+  .../** @type {typeof import("#lib/dusk-domains/index.js")} */ (
+    await importOriginal()
+  ),
   resolveDuskName,
 }));
 
@@ -108,8 +114,8 @@ vi.mock("@duskit/string", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
 
   return {
@@ -157,7 +163,7 @@ const summaryRow = (container, label) =>
 
 // The profiles' addresses here are made up, so none is two keys, and the
 // accounts none a key.
-vi.mock("$lib/wallet/isShieldedAddress", () => ({ default: () => true }));
+vi.mock("#lib/wallet/isShieldedAddress.js", () => ({ default: () => true }));
 vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   isAccount: () => true,
@@ -173,10 +179,10 @@ describe("Send page", () => {
 
   afterAll(() => {
     vi.doUnmock("$app/state");
-    vi.doUnmock("$lib/activity");
-    vi.doUnmock("$lib/dusk-domains");
+    vi.doUnmock("#lib/activity/index.js");
+    vi.doUnmock("#lib/dusk-domains/index.js");
     vi.doUnmock("@duskit/string");
-    vi.doUnmock("$lib/stores");
+    vi.doUnmock("#lib/stores/index.js");
   });
 
   describe("opened from a link", () => {

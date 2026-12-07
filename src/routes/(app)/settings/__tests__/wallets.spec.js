@@ -2,19 +2,24 @@ import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import * as navigation from "$lib/navigation";
-import { settingsStore, walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
-import fixtures from "$lib/vault/__tests__/fixtures/login-v1.json";
-import { addWallet, switchToWallet, unlockWallets } from "$lib/wallets";
+import * as navigation from "#lib/navigation/index.js";
+import { settingsStore, walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
+import fixtures from "#lib/vault/__tests__/fixtures/login-v1.json";
+import {
+  addWallet,
+  switchToWallet,
+  unlockWallets,
+} from "#lib/wallets/index.js";
 
 import Settings from "../+page.svelte";
 
 // Each wallet's profiles their own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 const EVENT = `${CONFIG.LOCAL_STORAGE_APP_KEY}-wallet-event`;

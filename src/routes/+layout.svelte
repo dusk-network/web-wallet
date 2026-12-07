@@ -5,12 +5,12 @@
   import {
     arrivalTitle,
     followNotificationClicks,
-  } from "$lib/bridge/arrivalNotice";
-  import { tabTitle } from "$lib/containers/Shell/navigation";
-  import { settingsStore } from "$lib/stores";
-  import { goto, logout, peekPlace } from "$lib/navigation";
+  } from "#lib/bridge/arrivalNotice.js";
+  import { tabTitle } from "#lib/containers/Shell/navigation.js";
+  import { settingsStore } from "#lib/stores/index.js";
+  import { goto, logout, peekPlace } from "#lib/navigation/index.js";
   import { Tooltip } from "@duskit/components";
-  import { Toast } from "$lib/dusk/components";
+  import { Toast } from "#lib/dusk/components/index.js";
 
   import "../style/main.css";
 

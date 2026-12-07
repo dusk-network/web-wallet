@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, within } from "@testing-library/svelte";
 
-import { forgetPlace, keepPlace } from "$lib/navigation";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
+import { forgetPlace, keepPlace } from "#lib/navigation/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 import { networks } from "@dusk-network/networks";
 
 import Setup from "../+page.svelte";
 
 // The name the account a request pays goes by, as the chain says, and what
 // a .dusk name is, as the name service says it: Sofía's, and no other.
-vi.mock("$lib/dusk-domains", async (importOriginal) => ({
+vi.mock("#lib/dusk-domains/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   getPrimaryName: vi.fn(async () => "sofia.dusk"),
   resolveDuskName: vi.fn(async (/** @type {string} */ name) =>

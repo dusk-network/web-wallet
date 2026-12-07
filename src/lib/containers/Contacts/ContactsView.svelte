@@ -11,12 +11,16 @@
     mdiSendOutline,
   } from "@mdi/js";
   import { AnchorButton, Button, Icon } from "@duskit/components";
-  import { BalanceValue, SectionHead } from "$lib/components";
-  import { sidePanel } from "$lib/dusk/motion";
-  import { alikeContacts, contactNameText, removeContact } from "$lib/contacts";
-  import { historyDuskNames, shortAddress } from "$lib/activity/present";
-  import { contactHas } from "$lib/containers/Shell/search";
-  import { addBasePath, pageTitle } from "$lib/navigation";
+  import { BalanceValue, SectionHead } from "#lib/components/index.js";
+  import { sidePanel } from "#lib/dusk/motion/index.js";
+  import {
+    alikeContacts,
+    contactNameText,
+    removeContact,
+  } from "#lib/contacts/index.js";
+  import { historyDuskNames, shortAddress } from "#lib/activity/present.js";
+  import { contactHas } from "#lib/containers/Shell/search.js";
+  import { addBasePath, pageTitle } from "#lib/navigation/index.js";
 
   import ContactDetail from "./ContactDetail.svelte";
   import ContactForm from "./ContactForm.svelte";

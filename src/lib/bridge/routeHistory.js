@@ -4,7 +4,7 @@
  * the history shows its payout; a transfer out shows once its send is in a
  * block. Each read carries on from where the last one got to. None is made
  * while nothing waits, or while the page is hidden, unless they asked to be
- * told when it arrives ($lib/bridge/arrivalNotice). A change in the public
+ * told when it arrives (#lib/bridge/arrivalNotice). A change in the public
  * balance, as the wallet's sync finds one, reads it too, at once and again
  * every few seconds until it has something new
  * (`ActivitySession#lookForNew`): a payout of a migration sent elsewhere,
@@ -15,9 +15,13 @@
 
 import { derived } from "svelte/store";
 
-import { activityState, currentActivity, wholeActivity } from "$lib/activity";
-import { walletStore } from "$lib/stores";
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import {
+  activityState,
+  currentActivity,
+  wholeActivity,
+} from "#lib/activity/index.js";
+import { walletStore } from "#lib/stores/index.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 import { followsWhileAway } from "./arrivalNotice";
 import {

@@ -7,7 +7,7 @@
 import { SOZU_FN } from "@dusk-network/networks/sozu";
 import { get, writable } from "svelte/store";
 
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 export { SOZU_FN };
 

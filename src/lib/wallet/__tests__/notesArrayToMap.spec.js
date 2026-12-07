@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cacheUnspentNotes } from "$lib/mock-data";
+import { cacheUnspentNotes } from "#lib/mock-data/index.js";
 
 import { notesArrayToMap } from "..";
 

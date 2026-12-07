@@ -4,7 +4,7 @@ import { FOLLOW_INTERVAL, FOLLOW_TIMEOUT, followTransaction } from "..";
 
 const { connect } = vi.hoisted(() => ({ connect: vi.fn() }));
 
-vi.mock("$lib/stores", () => ({ networkStore: { connect } }));
+vi.mock("#lib/stores/index.js", () => ({ networkStore: { connect } }));
 
 const hash = "8dcf6f8a".padEnd(64, "0");
 const blockHash = "bc5176b5".padEnd(64, "1");

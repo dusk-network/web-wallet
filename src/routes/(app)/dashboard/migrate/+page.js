@@ -1,8 +1,8 @@
 import { get } from "svelte/store";
 
-import { cardRoutes, migrationRoutes } from "$lib/bridge/cardRoutes";
-import { redirect } from "$lib/navigation";
-import nodeNetwork from "$lib/stores/nodeNetwork";
+import { cardRoutes, migrationRoutes } from "#lib/bridge/cardRoutes.js";
+import { redirect } from "#lib/navigation/index.js";
+import nodeNetwork from "#lib/stores/nodeNetwork.js";
 
 /**
  * Migrating is one of the Bridge's routes: this opens the Bridge on the

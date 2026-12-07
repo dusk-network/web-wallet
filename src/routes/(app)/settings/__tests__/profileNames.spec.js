@@ -2,27 +2,28 @@ import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, within } from "@testing-library/svelte";
 import { get } from "svelte/store";
 
-import { toastList } from "$lib/dusk/components/Toast/store";
-import TopBar from "$lib/containers/Shell/TopBar.svelte";
-import { shellTabs } from "$lib/containers/Shell/navigation";
-import * as navigation from "$lib/navigation";
-import { walletStore } from "$lib/stores";
-import { stubWalletNetwork } from "$lib/test-helpers";
-import vault from "$lib/vault";
+import { toastList } from "#lib/dusk/components/Toast/store.js";
+import TopBar from "#lib/containers/Shell/TopBar.svelte";
+import { shellTabs } from "#lib/containers/Shell/navigation.js";
+import * as navigation from "#lib/navigation/index.js";
+import { walletStore } from "#lib/stores/index.js";
+import { stubWalletNetwork } from "#lib/test-helpers/index.js";
+import vault from "#lib/vault/index.js";
 import {
   addWallet,
   openProfileNames,
   removeWallet,
   switchToWallet,
   unlockWallets,
-} from "$lib/wallets";
+} from "#lib/wallets/index.js";
 
 import Settings from "../+page.svelte";
 
 // Each wallet's profiles their own accounts, as on the network.
-vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
+vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
-  generateProfile: (await import("$lib/test-helpers/distinctProfile")).default,
+  generateProfile: (await import("#lib/test-helpers/distinctProfile.js"))
+    .default,
 }));
 
 // No `.dusk` name the node gives any account, and what the name service says
@@ -30,12 +31,12 @@ vi.mock("$lib/mocks/ProtocolDriver", async (importOriginal) => ({
 // a test says.
 const dusk = vi.hoisted(() => ({ resolved: new Map() }));
 
-vi.mock("$lib/dusk-domains", async (importOriginal) => ({
+vi.mock("#lib/dusk-domains/index.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   getPrimaryName: async () => "",
 }));
 
-vi.mock("$lib/dusk-domains/resolveDuskName", () => ({
+vi.mock("#lib/dusk-domains/resolveDuskName.js", () => ({
   default: async (/** @type {string} */ name) =>
     dusk.resolved.get(name) ?? { error: "unsupported-network", name },
 }));
@@ -186,8 +187,9 @@ describe("Settings › Profiles", () => {
   });
 
   it("refuses a profile name that is, or looks like, the other profile's or a contact's, saying whose", async () => {
-    const { openTestContacts } = await import("$lib/test-helpers");
-    const { removeContact, saveContact } = await import("$lib/contacts");
+    const { openTestContacts } = await import("#lib/test-helpers/index.js");
+    const { removeContact, saveContact } =
+      await import("#lib/contacts/index.js");
 
     await vault.setUp(A, PASSWORD);
     await unlockWallets(PASSWORD);
@@ -234,8 +236,8 @@ describe("Settings › Profiles", () => {
 
   it("refuses a profile name that is, or looks like, another profile's .dusk name, saying which", async () => {
     const { keepVerifiedName } =
-      await import("$lib/dusk-domains/verifiedNames");
-    const { networkStore } = await import("$lib/stores");
+      await import("#lib/dusk-domains/verifiedNames.js");
+    const { networkStore } = await import("#lib/stores/index.js");
 
     await vault.setUp(A, PASSWORD);
     await unlockWallets(PASSWORD);
@@ -263,8 +265,9 @@ describe("Settings › Profiles", () => {
   });
 
   it("asks about a profile name a contact's starts as, word for word, and saves it only once answered", async () => {
-    const { openTestContacts } = await import("$lib/test-helpers");
-    const { removeContact, saveContact } = await import("$lib/contacts");
+    const { openTestContacts } = await import("#lib/test-helpers/index.js");
+    const { removeContact, saveContact } =
+      await import("#lib/contacts/index.js");
 
     await vault.setUp(A, PASSWORD);
     await unlockWallets(PASSWORD);
@@ -314,11 +317,12 @@ describe("Settings › Profiles", () => {
   });
 
   it("asks about a profile name with any .dusk name in it, a contact's, the other profile's or a stranger's, naming whose where it can, and saves it only once answered", async () => {
-    const { openTestContacts } = await import("$lib/test-helpers");
-    const { removeContact, saveContact } = await import("$lib/contacts");
+    const { openTestContacts } = await import("#lib/test-helpers/index.js");
+    const { removeContact, saveContact } =
+      await import("#lib/contacts/index.js");
     const { keepVerifiedName } =
-      await import("$lib/dusk-domains/verifiedNames");
-    const { networkStore } = await import("$lib/stores");
+      await import("#lib/dusk-domains/verifiedNames.js");
+    const { networkStore } = await import("#lib/stores/index.js");
 
     await vault.setUp(A, PASSWORD);
     await unlockWallets(PASSWORD);
@@ -445,8 +449,9 @@ describe("Settings › Profiles", () => {
   });
 
   it("refuses a profile name that reads as a contact's with letters in pairs or a digit for a letter, as VVendy for Wendy and Dav1d for David", async () => {
-    const { openTestContacts } = await import("$lib/test-helpers");
-    const { removeContact, saveContact } = await import("$lib/contacts");
+    const { openTestContacts } = await import("#lib/test-helpers/index.js");
+    const { removeContact, saveContact } =
+      await import("#lib/contacts/index.js");
 
     await vault.setUp(A, PASSWORD);
     await unlockWallets(PASSWORD);

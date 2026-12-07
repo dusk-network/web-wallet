@@ -7,7 +7,7 @@ import {
 } from "@wagmi/core";
 import ERC20Abi from "./abi/erc_bep_20.json";
 import migrationABI from "./abi/migrationABI.json";
-import { outcomeUnknown } from "$lib/transactions/outcomeUnknown";
+import { outcomeUnknown } from "#lib/transactions/outcomeUnknown.js";
 import { wagmiConfig } from "./walletConnection";
 
 /**

@@ -6,14 +6,17 @@
   import NetworkSyncing from "./NetworkSyncSettings.svelte";
   import AllSet from "../AllSet.svelte";
   import MnemonicAuthenticate from "./MnemonicAuthenticate.svelte";
-  import { Wizard, WizardStep } from "$lib/dusk/components";
-  import { ExistingWalletNotice } from "$lib/components";
-  import { mnemonicPhraseResetStore, settingsStore } from "$lib/stores";
+  import { Wizard, WizardStep } from "#lib/dusk/components/index.js";
+  import { ExistingWalletNotice } from "#lib/components/index.js";
+  import {
+    mnemonicPhraseResetStore,
+    settingsStore,
+  } from "#lib/stores/index.js";
   import {
     initializeWallet,
     refreshLocalStoragePasswordInfo,
-  } from "$lib/wallet";
-  import { goto, takePlace } from "$lib/navigation";
+  } from "#lib/wallet/index.js";
+  import { goto, takePlace } from "#lib/navigation/index.js";
   import { onDestroy } from "svelte";
   import NetworkSyncProgress from "./NetworkSyncProgress.svelte";
 

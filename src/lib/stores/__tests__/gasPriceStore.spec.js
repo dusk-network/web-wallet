@@ -3,7 +3,7 @@ import { get } from "svelte/store";
 
 const { connect } = vi.hoisted(() => ({ connect: vi.fn() }));
 
-vi.mock("$lib/stores/networkStore", () => ({ default: { connect } }));
+vi.mock("#lib/stores/networkStore.js", () => ({ default: { connect } }));
 
 describe("gasPriceStore", () => {
   /** @type {GasPriceStore} */

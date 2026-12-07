@@ -1,7 +1,7 @@
 <script>
   import { onMount } from "svelte";
-  import { AppAnchorButton } from "$lib/components";
-  import { WarningCard } from "$lib/containers/Cards";
+  import { AppAnchorButton } from "#lib/components/index.js";
+  import { WarningCard } from "#lib/containers/Cards/index.js";
 
   // What locked this tab: another one set up a wallet here, in place of
   // the ones here, or reset them, as the settings it changed say.

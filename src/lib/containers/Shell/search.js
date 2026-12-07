@@ -12,10 +12,10 @@ import { searchKey } from "@dusk-network/app-core/text";
 import { labelFor, networks } from "@dusk-network/networks";
 import { asDuskName, isDuskName } from "@duskdomains/sdk/names";
 
-import { BALANCE_MASK } from "$lib/constants/balanceMask";
+import { BALANCE_MASK } from "#lib/constants/balanceMask.js";
 
-import { contractLabel } from "$lib/activity/knownContracts";
-import { contactNameText } from "$lib/contacts";
+import { contractLabel } from "#lib/activity/knownContracts.js";
+import { contactNameText } from "#lib/contacts/index.js";
 import {
   dayLabel,
   describeRow,
@@ -23,7 +23,7 @@ import {
   shortAddress,
   strangersMemo,
   timeLabel,
-} from "$lib/activity/present";
+} from "#lib/activity/present.js";
 
 /**
  * @typedef {{
@@ -56,7 +56,7 @@ import {
  *   memoAmong?: Parameters<typeof strangersMemo>[1],
  *   network?: string,
  *   pages: { href: string, keywords?: string, label: string }[],
- *   present?: Omit<import("$lib/activity/present").PresentContext, "locale">,
+ *   present?: Omit<import("#lib/activity/present.js").PresentContext, "locale">,
  *   profiles: { account: string, address: string, label: string, name: string }[],
  * }} SearchIndex
  *   `present` what the history's rows are told by, as History tells them;
@@ -198,7 +198,7 @@ const isHash = (row, q) => q.length >= 4 && row.hash.includes(q);
  *
  * @param {string} query
  * @param {Pick<SearchIndex, "contacts" | "history" | "locale" | "network" | "present">} index
- * @returns {{ row: ActivityRow, shown: import("$lib/activity/present").ActivityPresentation }[]}
+ * @returns {{ row: ActivityRow, shown: import("#lib/activity/present.js").ActivityPresentation }[]}
  */
 export function transactionsFound(
   query,

@@ -12,17 +12,21 @@ import { get } from "svelte/store";
 
 import { networks } from "@dusk-network/networks";
 
-import { rowsOf } from "$lib/activity/__tests__/fixtures/rows";
-import { hydrateExportAddresses } from "$lib/activity/exportAddresses";
-import { shortAddress } from "$lib/activity/present";
-import { listContacts, removeContact, saveContact } from "$lib/contacts";
+import { rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
+import { hydrateExportAddresses } from "#lib/activity/exportAddresses.js";
+import { shortAddress } from "#lib/activity/present.js";
+import {
+  listContacts,
+  removeContact,
+  saveContact,
+} from "#lib/contacts/index.js";
 import {
   forgetVerifiedNames,
   keepVerifiedName,
-} from "$lib/dusk-domains/verifiedNames";
-import { settingsStore } from "$lib/stores";
-import { setNodeNetwork } from "$lib/stores/nodeNetwork";
-import { openTestContacts } from "$lib/test-helpers";
+} from "#lib/dusk-domains/verifiedNames.js";
+import { settingsStore } from "#lib/stores/index.js";
+import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
+import { openTestContacts } from "#lib/test-helpers/index.js";
 
 import History from "../+page.svelte";
 
@@ -76,7 +80,7 @@ vi.mock("$app/state", async () => {
   };
 });
 
-vi.mock("$lib/navigation/goto", () => ({
+vi.mock("#lib/navigation/goto.js", () => ({
   default: mocks.goto.mockImplementation(
     (/** @type {string} */ path, /** @type {any} */ { state } = {}) => {
       stores.page?.set({
@@ -87,8 +91,8 @@ vi.mock("$lib/navigation/goto", () => ({
   ),
 }));
 
-vi.mock("$lib/stores", async (importOriginal) => {
-  /** @type {typeof import("$lib/stores")} */
+vi.mock("#lib/stores/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/stores/index.js")} */
   const original = await importOriginal();
   const { readable } = await import("svelte/store");
 
@@ -120,8 +124,8 @@ vi.mock("$lib/stores", async (importOriginal) => {
 });
 
 // What Sozu says the account holds now, as read for the rewards by year.
-vi.mock("$lib/sozu", async (importOriginal) => {
-  /** @type {typeof import("$lib/sozu")} */
+vi.mock("#lib/sozu/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/sozu/index.js")} */
   const original = await importOriginal();
 
   return {
@@ -130,8 +134,8 @@ vi.mock("$lib/sozu", async (importOriginal) => {
   };
 });
 
-vi.mock("$lib/activity", async (importOriginal) => {
-  /** @type {typeof import("$lib/activity")} */
+vi.mock("#lib/activity/index.js", async (importOriginal) => {
+  /** @type {typeof import("#lib/activity/index.js")} */
   const original = await importOriginal();
   const { writable } = await import("svelte/store");
 
@@ -188,7 +192,7 @@ const rows = rowsOf([
   },
 ]);
 
-/** @param {Partial<import("$lib/activity/activitySession").ActivityState>} state */
+/** @param {Partial<import("#lib/activity/activitySession.js").ActivityState>} state */
 const setHistory = (state) =>
   act(() =>
     stores.history?.set({
@@ -600,9 +604,9 @@ describe("History", () => {
           ({ id }) => id === "bsc-to-dusk",
         )
       );
-      const { toastList } = await import("$lib/dusk/components/Toast/store");
+      const { toastList } = await import("#lib/dusk/components/Toast/store.js");
       const { forgetRouteTransfers, rememberMigration } =
-        await import("$lib/bridge/migrationActivity");
+        await import("#lib/bridge/migrationActivity.js");
 
       /** What the panel says of the file's network fees. */
       const feesSaid = (/** @type {HTMLElement} */ container) =>

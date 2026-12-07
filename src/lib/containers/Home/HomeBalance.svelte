@@ -1,17 +1,17 @@
 <script>
-  import { lastReadText } from "$lib/activity/present";
+  import { lastReadText } from "#lib/activity/present.js";
   import { mdiEyeOffOutline, mdiEyeOutline } from "@mdi/js";
   import { Icon } from "@duskit/components";
-  import { BalanceValue } from "$lib/components";
-  import { BALANCE_MASK } from "$lib/constants";
+  import { BalanceValue } from "#lib/components/index.js";
+  import { BALANCE_MASK } from "#lib/constants/index.js";
   import {
     createCurrencyFormatter,
     figureWidth,
     formatDusk,
     formatDuskExact,
     luxToDusk,
-  } from "$lib/dusk/currency";
-  import { settingsStore } from "$lib/stores";
+  } from "#lib/dusk/currency/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
   /** @type {bigint} */
   export let shielded;

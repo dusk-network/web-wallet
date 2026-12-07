@@ -7,13 +7,13 @@
   import { onMount, tick } from "svelte";
 
   import { Button } from "@duskit/components";
-  import { formatDuskExact } from "$lib/dusk/currency";
+  import { formatDuskExact } from "#lib/dusk/currency/index.js";
   import { randomUUID } from "@duskit/string";
-  import { UnlockPasswordField } from "$lib/components";
-  import { InvalidPasswordError } from "$lib/errors";
-  import { settingsStore } from "$lib/stores";
+  import { UnlockPasswordField } from "#lib/components/index.js";
+  import { InvalidPasswordError } from "#lib/errors/index.js";
+  import { settingsStore } from "#lib/stores/index.js";
 
-  /** @type {import("$lib/security/sendPassword").SendPasswordAsk} */
+  /** @type {import("#lib/security/sendPassword.js").SendPasswordAsk} */
   export let ask;
 
   const id = randomUUID();

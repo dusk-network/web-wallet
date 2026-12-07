@@ -19,13 +19,13 @@
 
   import { onMount } from "svelte";
 
-  import { MemoText } from "$lib/components";
+  import { MemoText } from "#lib/components/index.js";
   import { AnchorButton, Button } from "@duskit/components";
-  import { getPrimaryName, resolveDuskName } from "$lib/dusk-domains";
-  import { formatDuskExact } from "$lib/dusk/currency";
-  import { shortenAddress } from "$lib/dusk/string";
+  import { getPrimaryName, resolveDuskName } from "#lib/dusk-domains/index.js";
+  import { formatDuskExact } from "#lib/dusk/currency/index.js";
+  import { shortenAddress } from "#lib/dusk/string/index.js";
   import { isDuskName } from "@duskdomains/sdk/names";
-  import { peekPlace } from "$lib/navigation";
+  import { peekPlace } from "#lib/navigation/index.js";
   import {
     LINK_BAD_ADDRESS,
     asksPayment,
@@ -33,14 +33,14 @@
     inFirefox,
     isBrokenAddress,
     ownWalletUrl,
-  } from "$lib/payment-requests";
+  } from "#lib/payment-requests/index.js";
   import {
     findLinkTaker,
     openInExtension,
-  } from "$lib/payment-requests/extension";
-  import { networkStore, settingsStore } from "$lib/stores";
-  import nodeNetwork from "$lib/stores/nodeNetwork";
-  import { nodeBaseUrl } from "$lib/url";
+  } from "#lib/payment-requests/extension.js";
+  import { networkStore, settingsStore } from "#lib/stores/index.js";
+  import nodeNetwork from "#lib/stores/nodeNetwork.js";
+  import { nodeBaseUrl } from "#lib/url/index.js";
 
   /** What to do to pay it, as "Unlock to pay it." */
   /** @type {string} */
@@ -82,7 +82,7 @@
    * The Dusk Wallet extension, where one takes the request: it pays it from
    * its own Send, on its own network.
    *
-   * @type {import("$lib/payment-requests/extension").DuskProvider | null}
+   * @type {import("#lib/payment-requests/extension.js").DuskProvider | null}
    */
   let extension = null;
 

@@ -2,7 +2,7 @@ import { pushState } from "$app/navigation";
 import { page } from "$app/state";
 import { onDestroy } from "svelte";
 
-import { nothingWentOut } from "$lib/transactions/describeFailure";
+import { nothingWentOut } from "#lib/transactions/describeFailure.js";
 
 /**
  * A form's review as a step of its own in the browser's history: Back returns
