@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update `viem` to 2.58.10 and `@coinbase/cdp-sdk` to 1.64.0, with `ws` 8.23.1 and `axios` 1.22.0
+
 ### Removed
 
 ### Fixed
