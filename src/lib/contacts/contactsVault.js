@@ -14,7 +14,7 @@
  * to another wallet's place doesn't open.
  */
 
-import { base64ToBytes, bytesToBase64 } from "$lib/dusk/base64";
+import { base64ToBytes, bytesToBase64 } from "@duskit/encoding";
 
 /** HKDF's info for the contacts' key; it labels their places and records too. */
 export const CONTACTS_INFO = "dusk-wallet/contacts/v1";

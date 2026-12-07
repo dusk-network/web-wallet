@@ -6,7 +6,8 @@
  * without PRF isn't offered it: nothing here stands in for that.
  */
 
-import { base64ToBytes, bytesToBase64 } from "$lib/dusk/base64";
+import { base64ToBytes, bytesToBase64 } from "@duskit/encoding";
+
 import PasskeyNoPrfError from "$lib/errors/passkey-no-prf-error";
 
 const NO_PRF = `${CONFIG.LOCAL_STORAGE_APP_KEY}-passkey-no-prf`;
