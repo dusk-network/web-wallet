@@ -63,9 +63,15 @@ jobs:
 
       # The Cloudflare CLI's lockfile too, which no pull request's CI checks.
       - name: Validate package release ages
-        run: |
-          node scripts/verify-package-release-ages.js --days 0.5
-          node scripts/verify-package-release-ages.js --days 0.5 --lockfile deploy/package-lock.json
+        uses: dusk-network/.github/actions/verify-package-release-ages@ed1d64a0017f28a8b9abc85b0345763e56a4b07c
+        with:
+          days: "0.5"
+
+      - name: Validate deploy package release ages
+        uses: dusk-network/.github/actions/verify-package-release-ages@ed1d64a0017f28a8b9abc85b0345763e56a4b07c
+        with:
+          days: "0.5"
+          lockfile: deploy/package-lock.json
 
       - name: Pin npm
         run: npm install --global npm@11.18.0 --ignore-scripts
