@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { nativeRateEstimate } from "@dusk-network/networks/rates";
+import { nativeRateEstimate } from "@dusk-network/app-core/sozu";
 
 import {
   ratePercent,

@@ -9,9 +9,13 @@
 
   import {
     POSITION_WORDS,
+    feePercent,
+    leastSozuStake,
+    sozuFee,
     sozuPosition,
     sozuRate,
     sozuRateLine,
+    sozuStake,
     sozuYear,
   } from "@dusk-network/app-core/sozu";
 
@@ -41,12 +45,6 @@
   } from "#lib/navigation/index.js";
   import { SOZU_URL } from "#lib/sozu/config.js";
   import { stDuskLines } from "#lib/sozu/facts.js";
-  import {
-    feePercent,
-    leastSozuStake,
-    sozuFee,
-    sozuStake,
-  } from "@dusk-network/networks/sozu";
   import { ratePercent } from "#lib/staking/rewardRate.js";
   import {
     networkStore,

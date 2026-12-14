@@ -3,8 +3,8 @@ import {
   claimAfterProving,
   claimText,
   proveNowText,
-} from "@dusk-network/networks/duskevm";
-import { durationWords, formatTime } from "@dusk-network/networks/format";
+} from "@dusk-network/app-core/duskevm";
+import { durationWords, formatTime } from "@dusk-network/app-core/format";
 import { get } from "svelte/store";
 
 import { claimDay } from "#lib/bridge/claimDate.js";
@@ -62,7 +62,7 @@ export function activityAmount(item) {
  * made up from a fixed wait.
  *
  * @param {any} item
- * @returns {import("@dusk-network/networks/duskevm").ClaimDate | null}
+ * @returns {import("@dusk-network/app-core/duskevm").ClaimDate | null}
  */
 export function claimDateOf(item) {
   return item?.readyAt
@@ -77,7 +77,7 @@ export function claimDateOf(item) {
 /**
  * @typedef {{
  *   locale?: string,
- *   proveNow?: import("@dusk-network/networks/duskevm").ClaimDate | null,
+ *   proveNow?: import("@dusk-network/app-core/duskevm").ClaimDate | null,
  *   time?: RouteTime | null,
  * }} StageMessageOptions
  *   `time` is what the chain said about withdrawals (`routeTime`), and

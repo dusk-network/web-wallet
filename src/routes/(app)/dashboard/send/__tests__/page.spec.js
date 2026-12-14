@@ -163,10 +163,10 @@ const summaryRow = (container, label) =>
 
 // The profiles' addresses here are made up, so none is two keys, and the
 // accounts none a key.
-vi.mock("#lib/wallet/isShieldedAddress.js", () => ({ default: () => true }));
-vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
+vi.mock("@dusk-network/app-core/account", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   isAccount: () => true,
+  isAddress: () => true,
 }));
 
 describe("Send page", () => {

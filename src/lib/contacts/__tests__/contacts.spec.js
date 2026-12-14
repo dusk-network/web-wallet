@@ -23,7 +23,7 @@ import {
 } from "../contactsVault";
 
 // The accounts here are made up, so none is a key: a test says when it matters.
-vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
+vi.mock("@dusk-network/app-core/account", async (importOriginal) => ({
   ...(await importOriginal()),
   isAccount: vi.fn(() => true),
 }));

@@ -20,8 +20,11 @@
   } from "#lib/components/index.js";
   import { goto, pageTitle } from "#lib/navigation/index.js";
   import { SOZU_URL } from "#lib/sozu/config.js";
-  import { sozuRate as sozuRateOf } from "@dusk-network/app-core/sozu";
-  import { duskPerStDusk, feePercent } from "@dusk-network/networks/sozu";
+  import {
+    duskPerStDusk,
+    feePercent,
+    sozuRate as sozuRateOf,
+  } from "@dusk-network/app-core/sozu";
   import { ratePercent } from "#lib/staking/rewardRate.js";
   import { settingsStore } from "#lib/stores/index.js";
 

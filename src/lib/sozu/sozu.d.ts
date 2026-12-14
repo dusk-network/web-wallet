@@ -4,23 +4,23 @@ type SozuContracts = NonNullable<
 >;
 
 /** The pool's rate: the DUSK staked through it over the stDUSK there is. */
-type SozuPool = import("@dusk-network/networks/sozu").SozuPool;
+type SozuPool = import("@dusk-network/app-core/sozu").SozuPool;
 
 /** A fee rate as Sozu's substrate gives it: the numerator over the denominator. */
-type SozuFeeRate = import("@dusk-network/networks/sozu").SozuFeeRate;
+type SozuFeeRate = import("@dusk-network/app-core/sozu").SozuFeeRate;
 
 /** Sozu's fees: on each deposit, and on the rewards. */
-type SozuFees = import("@dusk-network/networks/sozu").SozuFees;
+type SozuFees = import("@dusk-network/app-core/sozu").SozuFees;
 
 /** Sozu's switches: each null when it couldn't be read. */
-type SozuFlags = import("@dusk-network/networks/sozu").SozuFlags;
+type SozuFlags = import("@dusk-network/app-core/sozu").SozuFlags;
 
 /**
  * What an account has with Sozu, as the wallet shows it: the package's
  * status, with the pool, its rate and both balances read.
  */
 type SozuStatus = Omit<
-  import("@dusk-network/networks/sozu").SozuStatus,
+  import("@dusk-network/app-core/sozu").SozuStatus,
   "contracts" | "pool" | "position"
 > & {
   contracts: {

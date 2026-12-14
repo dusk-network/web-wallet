@@ -26,7 +26,7 @@
   } from "#lib/components/index.js";
   import { fetchTxNonce } from "@dusk-network/app-core/history";
   import { archiveAt } from "#lib/activity/activityHistory.js";
-  import { claimText } from "@dusk-network/networks/duskevm";
+  import { claimText } from "@dusk-network/app-core/duskevm";
   import {
     depositActivityStore,
     followHistoryDeposits,

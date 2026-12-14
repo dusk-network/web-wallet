@@ -8,7 +8,7 @@
  */
 
 import { transferLedger } from "@dusk-network/app-core/bridge";
-import { claimText } from "@dusk-network/networks/duskevm";
+import { claimText } from "@dusk-network/app-core/duskevm";
 
 import { claimDay } from "#lib/bridge/claimDate.js";
 import { BALANCE_MASK } from "#lib/constants/index.js";

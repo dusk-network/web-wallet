@@ -2,11 +2,11 @@ import {
   formatContractId,
   formatEvmAddress,
   shortAccount,
-} from "@dusk-network/networks/format";
+} from "@dusk-network/app-core/format";
 
 /**
  * An ID shortened the one way the Dusk apps shorten them, with
- * `@dusk-network/networks/format`: a Dusk account, contract ID or hash to
+ * `@dusk-network/app-core/format`: a Dusk account, contract ID or hash to
  * its first and last six characters, as in `2in5nc…fMMLNz`, an EVM address
  * to 0x and four characters with its checksum, and the last four, as in
  * `0xAB84…C86F`, and an EVM transaction hash to 0x and four, and the last

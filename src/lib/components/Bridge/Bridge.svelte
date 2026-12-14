@@ -87,7 +87,7 @@
   import { withdrawalStart } from "#lib/bridge/withdrawals.js";
   import { GAS_PRICE_ORACLE, duskEvmFee } from "#lib/bridge/duskEvmFee.js";
   import bridgeTimes from "#lib/bridge/bridgeTimes.js";
-  import { beforeProofText } from "@dusk-network/networks/duskevm";
+  import { beforeProofText } from "@dusk-network/app-core/duskevm";
   import {
     DEPOSIT,
     WITHDRAWAL,

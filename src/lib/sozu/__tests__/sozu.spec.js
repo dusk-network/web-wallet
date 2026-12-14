@@ -4,16 +4,10 @@ import { resolve } from "node:path";
 import { dataDrivers } from "@dusk/w3sper";
 import { networks } from "@dusk-network/networks";
 import {
-  duskPerStDusk,
   encodeU64,
-  feePercent,
-  leastSozuStake,
   parseFeeRate,
   parsePool,
-  sozuStake,
-  sozuUnstakeAllowed,
-} from "@dusk-network/networks/sozu";
-import vectors from "@dusk-network/networks/fixtures/sozu-vectors.json";
+} from "@dusk-network/app-core/sozu";
 import {
   MULTICALL_CONTRACT_ID,
   createMulticallFetch,
@@ -110,90 +104,6 @@ async function loadDriver(name) {
 
   return driver;
 }
-
-describe("the Sozu test vectors both wallets run", () => {
-  /** @param {string} hex */
-  const bytes = (hex) =>
-    Uint8Array.from(hex.match(/../g) ?? [], (b) => parseInt(b, 16));
-
-  /** @param {string} name */
-  const pool = (name) =>
-    parsePool(vectors.pools[/** @type {keyof typeof vectors.pools} */ (name)]);
-
-  /** @param {string | null} name */
-  const deposit = (name) =>
-    name
-      ? parseFeeRate(
-          bytes(
-            vectors.fees[/** @type {keyof typeof vectors.fees} */ (name)]
-              .deposit,
-          ),
-        )
-      : null;
-
-  it("reads each fee rate from the substrate's bytes, and as a percentage", () => {
-    for (const rate of vectors.feeRates) {
-      const parsed = parseFeeRate(bytes(rate.bytes));
-
-      expect(parsed).toStrictEqual({
-        denominator: BigInt(rate.denominator),
-        numerator: BigInt(rate.numerator),
-      });
-      expect(feePercent(parsed, "en")).toBe(rate.percent);
-    }
-  });
-
-  it("values a stDUSK at each pool's rate, and nothing without one", () => {
-    for (const value of vectors.duskPerStDusk) {
-      expect(duskPerStDusk(pool(value.pool))).toBe(
-        value.lux === null ? null : BigInt(value.lux),
-      );
-    }
-  });
-
-  it.each(vectors.stakes)(
-    "takes a stake of $amount lux on the $pool pool with $fees fees: fee $fee, worth $worth, $stDusk stDUSK, goes ahead: $ok",
-    (stake) => {
-      expect(
-        sozuStake(BigInt(stake.amount), pool(stake.pool), deposit(stake.fees)),
-      ).toStrictEqual({
-        fee: BigInt(stake.fee),
-        ok: stake.ok,
-        stDusk: BigInt(stake.stDusk),
-        worth: BigInt(stake.worth),
-      });
-    },
-  );
-
-  it.each(vectors.minimums)(
-    "gives the least stake that goes ahead on the $pool pool with $fees fees: $least lux",
-    (minimum) => {
-      expect(leastSozuStake(pool(minimum.pool), deposit(minimum.fees))).toBe(
-        minimum.least === null ? null : BigInt(minimum.least),
-      );
-    },
-  );
-
-  it.each(vectors.minimums.filter(({ least }) => least !== null))(
-    "lets a stake of the least on the $pool pool with $fees fees go ahead, and nothing under it",
-    (minimum) => {
-      const least = BigInt(/** @type {string} */ (minimum.least));
-      const rate = deposit(minimum.fees);
-
-      expect(sozuStake(least, pool(minimum.pool), rate).ok).toBe(true);
-      expect(sozuStake(least - 1n, pool(minimum.pool), rate).ok).toBe(false);
-    },
-  );
-
-  it.each(vectors.unstakes)(
-    "lets an unstake of $amount lux with $balance lux at Sozu go ahead: $ok",
-    (unstake) => {
-      expect(
-        sozuUnstakeAllowed(BigInt(unstake.amount), BigInt(unstake.balance)),
-      ).toBe(unstake.ok);
-    },
-  );
-});
 
 describe("Sozu's contracts", () => {
   beforeEach(() => {

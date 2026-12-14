@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { decodeFunctionData, parseAbi } from "viem";
 import { networks } from "@dusk-network/networks";
-import { duskRecipientOf, evmAddressOf } from "@dusk-network/networks/duskevm";
+import { duskRecipientOf, evmAddressOf } from "@dusk-network/app-core/duskevm";
 import { WithdrawalError } from "@dusk-network/app-core/duskevm-withdrawals";
 
 import { WITHDRAWAL_GAS_REFUSAL } from "#lib/bridge/withdrawalLifecycle.js";

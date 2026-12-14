@@ -1,13 +1,12 @@
 /**
  * About what native staking pays a year: measured from the chain over the
  * last 30 days, as app-core's `nativeRewards` reads it, kept an hour; else as
- * `@dusk-network/networks/rates` estimates it from the node's provisioners
+ * `@dusk-network/app-core/sozu` estimates it from the node's provisioners
  * and what a block mints, read at most once a day per network, and kept in
  * this browser.
  */
 
-import { nativeRewards } from "@dusk-network/app-core/sozu";
-import { nativeRateEstimate } from "@dusk-network/networks/rates";
+import { nativeRateEstimate, nativeRewards } from "@dusk-network/app-core/sozu";
 
 import { archiveAt } from "#lib/activity/activityHistory.js";
 

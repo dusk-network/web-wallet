@@ -18,7 +18,7 @@ import { account } from "#lib/web3/walletConnection.js";
 import { Bridge } from "..";
 import { decodeFunctionData, parseAbi } from "viem";
 import { networks } from "@dusk-network/networks";
-import { duskRecipientOf } from "@dusk-network/networks/duskevm";
+import { duskRecipientOf } from "@dusk-network/app-core/duskevm";
 import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 import { PAID } from "#lib/bridge/__tests__/fixtures/withdrawal-recipient.js";
 

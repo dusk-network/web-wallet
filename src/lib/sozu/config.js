@@ -4,7 +4,7 @@
  * only until the hub has been read.
  */
 
-import { SOZU_FN } from "@dusk-network/networks/sozu";
+import { SOZU_FN } from "@dusk-network/app-core/sozu";
 import { get, writable } from "svelte/store";
 
 import nodeNetwork from "#lib/stores/nodeNetwork.js";

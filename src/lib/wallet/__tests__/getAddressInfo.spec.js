@@ -1,4 +1,4 @@
-import { decodeBase58, encodeBase58 } from "@dusk-network/networks/account";
+import { decodeBase58, encodeBase58 } from "@dusk-network/app-core/account";
 import { describe, expect, it } from "vitest";
 
 import { getAddressInfo } from "..";

@@ -1,12 +1,12 @@
 /**
- * What an account has with Sozu, as `@dusk-network/networks/sozu` reads it:
+ * What an account has with Sozu, as `@dusk-network/app-core/sozu` reads it:
  * the contracts the hub names, the pool's rate, the account's balances
  * there, and Sozu's fees and switches. Its reads go through this wallet's
  * Multicall for Dusk batcher, so a refresh is one query.
  */
 
 import { dataDrivers } from "@dusk/w3sper";
-import { readSozuStatus as readStatus } from "@dusk-network/networks/sozu";
+import { readSozuStatus as readStatus } from "@dusk-network/app-core/sozu";
 import { createMulticallFetch } from "@hdauven/dusk-multicall";
 import { get } from "svelte/store";
 
@@ -86,7 +86,7 @@ function batchedFetch(nodeUrl) {
  * A contract read as the package asks for it: the reply's bytes.
  *
  * @param {{ fetch: typeof fetch, nodeUrl: string, signal?: AbortSignal }} reader
- * @returns {import("@dusk-network/networks/sozu").SozuRead}
+ * @returns {import("@dusk-network/app-core/sozu").SozuRead}
  */
 const contractRead = (reader) => async (contractId, fnName, args) => {
   const res = await reader.fetch(
@@ -113,7 +113,7 @@ const contractRead = (reader) => async (contractId, fnName, args) => {
  *
  * @param {{
  *   account: string,
- *   contracts: import("@dusk-network/networks/sozu").SozuStart,
+ *   contracts: import("@dusk-network/app-core/sozu").SozuStart,
  *   fetch?: typeof fetch,
  *   loadDriver?: (name: SozuDriverName) => Promise<SozuDriver>,
  *   nodeUrl: string,
