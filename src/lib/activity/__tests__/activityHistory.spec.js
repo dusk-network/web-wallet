@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { activityRows } from "@dusk-network/app-core/activity";
 import { StaleHistoryError } from "@dusk-network/app-core/history";
 import { networks } from "@dusk-network/networks";
-import { depositCall } from "@dusk-network/networks/duskevm";
+import { depositCall } from "@dusk-network/app-core/duskevm";
 
 import fixture from "./fixtures/activity-testnet.json";
 import { fakeArchive } from "./fixtures/fakeArchive";

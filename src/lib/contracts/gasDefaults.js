@@ -2,12 +2,12 @@ import {
   DEPOSIT_GAS,
   SOZU_GAS,
   TRANSFER_GAS,
-} from "@dusk-network/networks/gas";
+} from "@dusk-network/app-core/gas";
 
 /**
  * Default gas limit and client-side minimum for each operation, in gas units.
  * The Dusk Wallet extension uses the same numbers for the operations both
- * wallets have, from `@dusk-network/networks/gas` where it has them.
+ * wallets have, from `@dusk-network/app-core/gas` where it has them.
  *
  * Only the gas a transaction uses is charged, but a failed transaction,
  * including one that runs out of gas, is charged its whole limit. On mainnet

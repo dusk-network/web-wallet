@@ -1,7 +1,5 @@
-import { isAccount } from "@dusk-network/networks/account";
+import { isAccount, isAddress } from "@dusk-network/app-core/account";
 import { ProfileGenerator } from "@dusk/w3sper";
-
-import isShieldedAddress from "./isShieldedAddress";
 
 /**
  * Validates if an input is a shielded or an public address, with feedback on failure or success.
@@ -20,7 +18,7 @@ export default function getAddressInfo(input, shieldedAddress, publicAddress) {
 
   if (
     (type === "account" && !isAccount(input)) ||
-    (type === "address" && !isShieldedAddress(input))
+    (type === "address" && !isAddress(input))
   ) {
     return { isValid: false };
   }

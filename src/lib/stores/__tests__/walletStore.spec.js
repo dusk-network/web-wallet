@@ -25,7 +25,7 @@ import {
   noteSentOutcome,
   stopActivity,
 } from "#lib/activity/index.js";
-import { encodeDepositArgs } from "@dusk-network/networks/duskevm";
+import { encodeDepositArgs } from "@dusk-network/app-core/duskevm";
 import {
   getVerifiedName,
   keepVerifiedName,

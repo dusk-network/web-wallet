@@ -12,7 +12,7 @@
  */
 
 import { routes } from "@dusk-network/networks";
-import { aboutTime } from "@dusk-network/networks/format";
+import { aboutTime } from "@dusk-network/app-core/format";
 
 /** Dusk makes a block every 10 seconds: a deposit waits for one. */
 const DUSK_BLOCK_SECONDS = 10;

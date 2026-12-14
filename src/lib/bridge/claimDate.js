@@ -1,9 +1,9 @@
 /**
  * A DuskEVM withdrawal's claim date as the wallet writes it. The date, and
- * the words around it, come from `@dusk-network/networks/duskevm`.
+ * the words around it, come from `@dusk-network/app-core/duskevm`.
  */
 
-import { formatTime } from "@dusk-network/networks/format";
+import { formatTime } from "@dusk-network/app-core/format";
 
 /**
  * A claim date as the wallet writes it, in English on the locale's clock and

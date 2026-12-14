@@ -9,7 +9,7 @@ import {
   parseDusk,
   readAmount,
 } from "@dusk-network/app-core/amounts";
-import { leastSozuStake } from "@dusk-network/networks/sozu";
+import { leastSozuStake } from "@dusk-network/app-core/sozu";
 
 import { BALANCE_MASK } from "#lib/constants/balanceMask.js";
 import { formatDusk, formatFee } from "#lib/dusk/currency/formatDusk.js";

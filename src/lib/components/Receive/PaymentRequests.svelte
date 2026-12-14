@@ -12,7 +12,7 @@
   import { onDestroy } from "svelte";
   import { refundOf, sentAlready } from "@dusk-network/app-core/requests";
   import { displayText, numbersNote } from "@dusk-network/app-core/text";
-  import { formatTime } from "@dusk-network/networks/format";
+  import { formatTime } from "@dusk-network/app-core/format";
 
   import {
     arrivalsNotIn,

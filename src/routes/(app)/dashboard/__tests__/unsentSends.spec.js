@@ -9,7 +9,7 @@ import {
   vi,
 } from "vitest";
 import { get } from "svelte/store";
-import { formatTime } from "@dusk-network/networks/format";
+import { formatTime } from "@dusk-network/app-core/format";
 
 import {
   listLocalTransactions,

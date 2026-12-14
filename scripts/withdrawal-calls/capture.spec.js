@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Contract, dataDrivers } from "@dusk/w3sper";
 import { networks } from "@dusk-network/networks";
-import { evmAddressOf } from "@dusk-network/networks/duskevm";
+import { evmAddressOf } from "@dusk-network/app-core/duskevm";
 
 import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";
 import { fetchWithdrawalActivity } from "#lib/bridge/blockscoutWithdrawalActivity.js";

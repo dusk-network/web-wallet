@@ -14,8 +14,8 @@ import {
 import { sendersMemo } from "@dusk-network/app-core/activity";
 import { displayText } from "@dusk-network/app-core/text";
 import { labelFor, routeForAccount } from "@dusk-network/networks";
-import { claimText } from "@dusk-network/networks/duskevm";
-import { formatTime } from "@dusk-network/networks/format";
+import { claimText } from "@dusk-network/app-core/duskevm";
+import { formatTime } from "@dusk-network/app-core/format";
 
 import { shortenAddress } from "#lib/dusk/string/index.js";
 
@@ -53,7 +53,7 @@ import { TX_KIND } from "./constants";
  * it.
  *
  * @typedef {{
- *   claim: import("@dusk-network/networks/duskevm").ClaimDate | null,
+ *   claim: import("@dusk-network/app-core/duskevm").ClaimDate | null,
  *   claimed: boolean,
  *   ready: boolean,
  *   reprove: boolean,

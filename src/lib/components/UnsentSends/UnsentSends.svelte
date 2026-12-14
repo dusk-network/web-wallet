@@ -1,7 +1,7 @@
 <svelte:options immutable={true} />
 
 <script>
-  import { formatTime } from "@dusk-network/networks/format";
+  import { formatTime } from "@dusk-network/app-core/format";
   import { mdiCheck } from "@mdi/js";
 
   import { isHistoryEnabled } from "#lib/activity/index.js";

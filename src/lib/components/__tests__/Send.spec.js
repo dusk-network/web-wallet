@@ -61,10 +61,22 @@ import { Send } from "..";
 
 // Each wallet's profiles their own accounts, as on the network.
 // The accounts here are made up, so none is a key: a test says when it matters.
-vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
-  ...(await importOriginal()),
-  isAccount: vi.fn(() => true),
-}));
+// Another wallet's shielded addresses are too: a test says which.
+const madeUpAddresses = vi.hoisted(() => new Set());
+
+vi.mock("@dusk-network/app-core/account", async (importOriginal) => {
+  const account =
+    /** @type {typeof import("@dusk-network/app-core/account")} */ (
+      await importOriginal()
+    );
+
+  return {
+    ...account,
+    isAccount: vi.fn(() => true),
+    isAddress: (/** @type {unknown} */ address) =>
+      madeUpAddresses.has(address) || account.isAddress(address),
+  };
+});
 
 vi.mock("#lib/mocks/ProtocolDriver.js", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
@@ -227,21 +239,6 @@ vi.mock("$app/state", async () => {
 
 const historyAt = (/** @type {{ sendReview?: boolean }} */ state) =>
   pageState.set(state);
-
-// Another wallet's addresses here are made up: none of them is two keys.
-const madeUpAddresses = vi.hoisted(() => new Set());
-
-vi.mock("#lib/wallet/isShieldedAddress.js", async (importOriginal) => {
-  const { default: isShieldedAddress } =
-    /** @type {typeof import("#lib/wallet/isShieldedAddress.js")} */ (
-      await importOriginal()
-    );
-
-  return {
-    default: (/** @type {unknown} */ address) =>
-      madeUpAddresses.has(address) || isShieldedAddress(address),
-  };
-});
 
 /** A send that can be called off until it goes out, as Send gives each. */
 const aGate = expect.objectContaining({

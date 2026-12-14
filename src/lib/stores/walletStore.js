@@ -4,7 +4,7 @@ import {
   BRIDGE_FUNCTIONS,
   encodeDepositArgs,
   evmAddressOf,
-} from "@dusk-network/networks/duskevm";
+} from "@dusk-network/app-core/duskevm";
 
 import { configuredBridge } from "#lib/bridge/bridgeCalls.js";
 import {
@@ -28,7 +28,7 @@ import { closeContacts, openContacts } from "#lib/contacts/index.js";
 import { forgetVerifiedNames } from "#lib/dusk-domains/verifiedNames.js";
 import WalletChangedError from "#lib/errors/wallet-changed-error.js";
 import { forgetRouteTransfers } from "#lib/bridge/migrationActivity.js";
-import { SOZU_FN, sozuCall } from "@dusk-network/networks/sozu";
+import { SOZU_FN, sozuCall } from "@dusk-network/app-core/sozu";
 import {
   cancelSendPassword,
   sendPasswordFor,

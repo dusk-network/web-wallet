@@ -26,7 +26,7 @@ import {
   nameHides,
 } from "@dusk-network/app-core/names";
 import { displayText, searchKey } from "@dusk-network/app-core/text";
-import { isAccount } from "@dusk-network/networks/account";
+import { isAccount } from "@dusk-network/app-core/account";
 import { ProfileGenerator } from "@dusk/w3sper";
 import { writable } from "svelte/store";
 

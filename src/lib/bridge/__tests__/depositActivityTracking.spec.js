@@ -12,7 +12,7 @@ import { networks } from "@dusk-network/networks";
 import {
   encodeDepositArgs,
   evmAddressOf,
-} from "@dusk-network/networks/duskevm";
+} from "@dusk-network/app-core/duskevm";
 
 import { rowOf, rowsOf } from "#lib/activity/__tests__/fixtures/rows.js";
 import { setNodeNetwork } from "#lib/stores/nodeNetwork.js";

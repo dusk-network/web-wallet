@@ -30,7 +30,7 @@ import { outcomeUnknown } from "#lib/transactions/index.js";
 import { generateMnemonic, getSeedFromMnemonic } from "#lib/wallet/index.js";
 
 // The accounts here are made up, so none is a key.
-vi.mock("@dusk-network/networks/account", async (importOriginal) => ({
+vi.mock("@dusk-network/app-core/account", async (importOriginal) => ({
   .../** @type {object} */ (await importOriginal()),
   isAccount: vi.fn(() => true),
 }));

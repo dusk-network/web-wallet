@@ -17,7 +17,7 @@ import {
 import { get } from "svelte/store";
 import { goto } from "$app/navigation";
 
-import { formatTime } from "@dusk-network/networks/format";
+import { formatTime } from "@dusk-network/app-core/format";
 import { shortenAddress } from "#lib/dusk/string/index.js";
 import { toastList, toastTimer } from "#lib/dusk/components/Toast/store.js";
 
@@ -276,6 +276,9 @@ describe("Receive", () => {
     // A link is only made for a key: the bridge's on testnet stands in.
     const ACCOUNT =
       "25z9o6qCaVk1ReyHjmB4pyXcE3D1vRu4FVV1rR8ChYcosdTSktkANLDHq9GD6B4985Q1S2KrDZYBRrohWAjrNmACFUb3UMSRyYctJRzh3d28R1ZNC1ZyKm1HwXL4FF5Etftt";
+    // A shielded address that's two keys: app-core asks for no other.
+    const ADDRESS =
+      "47jNTgAhzn9KCKF3msCfvKg3k1P1QpPCLZ3HG3AoNp87sQ5WNS3QyjckYHWeuXqW7uvLmbKgejpP8Xkcip89vnMM";
     const before = mockedWalletStore.getMockedStoreValue();
 
     beforeEach(() => {
@@ -286,7 +289,7 @@ describe("Receive", () => {
         ...before,
         currentProfile: /** @type {any} */ ({
           account: ACCOUNT,
-          address: expectedAddress,
+          address: ADDRESS,
         }),
       });
     });
@@ -447,19 +450,19 @@ describe("Receive", () => {
 
       await fireEvent.click(screen.getByRole("radio", { checked: false }));
 
-      expect(shownAddress()).toBe(expectedAddress);
+      expect(shownAddress()).toBe(ADDRESS);
       expect(await held()).toMatchObject({
         ...asked,
         amountDusk: "0.2",
         memo: "Factura 34",
-        to: expectedAddress,
+        to: ADDRESS,
       });
 
       // Nothing asked again: the address alone.
       await type("Amount (optional)", "");
       await type("Memo (optional)", "");
 
-      expect(await qrHolds()).toBe(expectedAddress);
+      expect(await qrHolds()).toBe(ADDRESS);
     });
 
     it("should say what a request comes to in the person's currency on mainnet, with the price's time, its link asking DUSK, and nothing on testnet", async () => {
@@ -601,7 +604,7 @@ describe("Receive", () => {
         .lastCall?.[0];
 
       expect(parsePaymentLink(linkIn(copied))).toMatchObject({
-        to: expectedAddress,
+        to: ADDRESS,
       });
     });
 

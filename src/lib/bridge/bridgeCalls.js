@@ -3,7 +3,7 @@
  * and whom a withdrawal pays on Dusk.
  */
 
-import { evmAddressOf } from "@dusk-network/networks/duskevm";
+import { evmAddressOf } from "@dusk-network/app-core/duskevm";
 import { get } from "svelte/store";
 
 import nodeNetwork from "#lib/stores/nodeNetwork.js";
@@ -20,7 +20,7 @@ const norm = (id) =>
  * Whom a withdrawal pays on Dusk, as the wallet keeps it: a Dusk account, or
  * a Dusk contract's ID; null for none.
  *
- * @param {import("@dusk-network/networks/duskevm").DuskRecipient | null | undefined} recipient
+ * @param {import("@dusk-network/app-core/duskevm").DuskRecipient | null | undefined} recipient
  */
 export const recipientOf = (recipient) =>
   recipient
