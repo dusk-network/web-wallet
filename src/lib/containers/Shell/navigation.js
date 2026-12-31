@@ -106,7 +106,7 @@ export function tabTitle(pathname, place) {
 
   const name = pageName(pathname);
 
-  return name ? `${name} · Dusk Wallet` : "Dusk Wallet";
+  return name ? `${name} · Dusk Web Wallet` : "Dusk Web Wallet";
 }
 
 /**

@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Redirect the site root to `/wallet/` and use the Dusk Web Wallet name and icons in browser tabs, search metadata and shared links
+
 ## [2.0.1] - 2026-12-06
 
 ### Added

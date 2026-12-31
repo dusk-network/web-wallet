@@ -12,7 +12,7 @@
       pages out of search results. -->
     <link rel="canonical" href="https://apps.dusk.network/wallet/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Dusk" />
+    <meta property="og:site_name" content="Dusk Web Wallet" />
     <meta property="og:title" content="Dusk Web Wallet" />
     <meta
       property="og:description"
@@ -30,6 +30,29 @@
       content="Dusk Web Wallet: send, receive and stake DUSK in your browser. apps.dusk.network/wallet"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DuskFoundation" />
+    <meta name="twitter:title" content="Dusk Web Wallet" />
+    <meta
+      name="twitter:description"
+      content="Send, receive and stake DUSK in your browser. Your recovery phrase stays on your device."
+    />
+    <meta
+      name="twitter:image"
+      content="https://apps.dusk.network/wallet/social.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://apps.dusk.network/#website",
+        "name": "Dusk Web Wallet",
+        "alternateName": ["Dusk Wallet", "apps.dusk.network"],
+        "url": "https://apps.dusk.network/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://dusk.network/#organization" }
+      }
+    </script>
+    <link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="32x32" />
     <link
       rel="icon"
       type="image/png"
@@ -41,6 +64,11 @@
       type="image/svg+xml"
       sizes="any"
       href="%sveltekit.assets%/favicon.svg"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="%sveltekit.assets%/apple-touch-icon.png"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- The page offers the Dusk Wallet extension a request itself. -->

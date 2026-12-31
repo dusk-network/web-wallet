@@ -51,7 +51,9 @@ const build = (base = BASE_PATH) =>
     "build-manifest.json": JSON.stringify({
       settings: { VITE_BASE_PATH: base },
     }),
+    "favicon.ico": "icon",
     "index.html": head("a1"),
+    "robots.txt": "User-agent: *\nAllow: /\n",
     "setup/index.html": `${head("b2")}<title>Setup</title>`,
   });
 
@@ -82,8 +84,15 @@ describe("Placing the build where Cloudflare serves it", () => {
     expect(filesIn(join(site, "wallet"))).toEqual(filesIn(built));
     expect(filesIn(site)).toEqual([
       "_headers",
+      "favicon.ico",
+      "robots.txt",
       ...filesIn(built).map((path) => join("wallet", path)),
     ]);
+    for (const file of ["favicon.ico", "robots.txt"]) {
+      expect(readFileSync(join(site, file))).toEqual(
+        readFileSync(join(built, file)),
+      );
+    }
     expect(readFileSync(join(site, "wallet/index.html"), "utf8")).toBe(
       head("a1"),
     );

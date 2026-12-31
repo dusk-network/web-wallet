@@ -153,6 +153,9 @@ export const stage = (build, site, headers, network) => {
 
   rmSync(to, { force: true, recursive: true });
   cpSync(build, to, { recursive: true });
+  for (const file of ["favicon.ico", "robots.txt"]) {
+    cpSync(join(build, file), join(site, file));
+  }
   writeFileSync(join(site, "_headers"), served);
 
   return to;
