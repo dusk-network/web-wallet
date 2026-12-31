@@ -199,12 +199,13 @@ To run a local node different steps are needed, so please read the [related sect
 Testnet and devnet run on Cloudflare (`wrangler.jsonc`), at
 `https://apps.testnet.dusk.network/wallet/` and
 `https://apps.devnet.dusk.network/wallet/`. Their addresses mustn't change:
-browsers keep each wallet by its origin. Cloudflare serves `deploy/site/`:
-the build at `wallet/`, where `NETWORK=testnet node deploy/stage.js` places
-it after `npm run build`, and the headers for it in `deploy/site/_headers`,
-which stage.js writes from `deploy/headers` with the build's
-Content-Security-Policy. Every network's pages but mainnet's also say
-`X-Robots-Tag: noindex`, so search engines list mainnet's alone.
+browsers keep each wallet by its origin. Cloudflare serves `deploy/site/`.
+After `npm run build`, `NETWORK=testnet node deploy/stage.js` places the
+build in `deploy/site/wallet/` and copies `favicon.ico` and `robots.txt` to
+the site root alongside `wallet/`. It writes `_headers` there from
+`deploy/headers` with the build's Content-Security-Policy. The Worker
+redirects `/` permanently to `/wallet/`, keeping the query string.
+Off mainnet, pages and redirects carry `X-Robots-Tag: noindex`.
 
 Every page carries that policy itself (SvelteKit's `kit.csp`, from
 `scripts/csp.js`), wherever it's hosted, and Cloudflare sends it as a header
