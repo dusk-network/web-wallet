@@ -3,7 +3,7 @@
  * from deploy/site/, the build at wallet/, with the headers deploy/stage.js
  * writes in deploy/site/_headers, and this runs only for a request no file
  * answers:
- * the wallet's page at an address of its own, the explorer's old addresses,
+ * the site's root, the wallet's own addresses, the explorer's old addresses,
  * and the Android app's links' statement at the domain's root.
  */
 
@@ -71,7 +71,7 @@ const pathOf = (url) => {
 export default {
   /**
    * @param {Request} request
-   * @param {{ ANDROID_CERTS?: string, ASSETS: { fetch: typeof fetch }, EXPLORER: string }} env
+   * @param {{ ANDROID_CERTS?: string, ASSETS: { fetch: typeof fetch }, EXPLORER: string, NETWORK?: string }} env
    */
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -79,6 +79,20 @@ export default {
 
     if (!["GET", "HEAD"].includes(request.method)) {
       return answer(405, { Allow: "GET, HEAD" });
+    }
+
+    // Static asset headers don't apply to redirects the Worker creates.
+    const redirect = (
+      /** @type {number} */ status,
+      /** @type {string} */ location,
+    ) =>
+      answer(status, {
+        Location: location,
+        ...(env.NETWORK === "mainnet" ? {} : { "X-Robots-Tag": "noindex" }),
+      });
+
+    if (path === "/") {
+      return redirect(301, `/wallet/${url.search}`);
     }
 
     // The Dusk Wallet app may open the wallet's links, as Android checks at
@@ -109,9 +123,7 @@ export default {
     // Where the explorer was, sent to its own domain as DigitalOcean did:
     // the explorer takes its old addresses from there.
     if (/^\/explorer(\/|$)/.test(path)) {
-      return answer(302, {
-        Location: `${env.EXPLORER}${url.pathname}${url.search}`,
-      });
+      return redirect(302, `${env.EXPLORER}${url.pathname}${url.search}`);
     }
 
     // An address of the wallet's that no page has opens the wallet, which says

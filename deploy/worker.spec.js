@@ -14,7 +14,7 @@ const PAGE = "<!doctype html><title>Dusk Web Wallet</title>";
  *
  * @param {string} path
  * @param {RequestInit} [init]
- * @param {{ ANDROID_CERTS?: string, EXPLORER?: string }} [vars] The
+ * @param {{ ANDROID_CERTS?: string, EXPLORER?: string, NETWORK?: string }} [vars] The
  * environment's, with testnet's EXPLORER unless they name one
  */
 const ask = async (path, init, vars = {}) => {
@@ -61,6 +61,30 @@ describe("The wallet's Worker", () => {
       ]);
     }
   });
+
+  it.each(["GET", "HEAD"])(
+    "should redirect %s at the root permanently, keeping the query",
+    async (method) => {
+      for (const network of ["mainnet", "testnet", "devnet", undefined]) {
+        for (const query of ["", "?x=a%2Bb&y=1"]) {
+          const { asked, response } = await ask(
+            "/" + query,
+            { method },
+            { NETWORK: network },
+          );
+
+          expect(response.status).toBe(301);
+          expect(response.headers.get("Location")).toBe("/wallet/" + query);
+          expect(response.headers.get("X-Robots-Tag")).toBe(
+            network === "mainnet" ? null : "noindex",
+          );
+          expect(response.body).toBeNull();
+          expect(asked).toEqual([]);
+          expectOwnAnswer(response);
+        }
+      }
+    },
+  );
 
   it("should open the wallet's page at an address of its own that no file has, as asked", async () => {
     for (const path of [
@@ -143,6 +167,10 @@ describe("The wallet's Worker", () => {
     for (const [network, { vars }] of Object.entries(config.env)) {
       const { response } = await ask("/explorer/blocks?x=1", undefined, vars);
 
+      expect(vars.NETWORK).toBe(network);
+      expect(response.headers.get("X-Robots-Tag")).toBe(
+        network === "mainnet" ? null : "noindex",
+      );
       expect(response.status).toBe(302);
       expect(response.headers.get("Location")).toBe(
         `${explorers[network]}/explorer/blocks?x=1`,
@@ -216,7 +244,7 @@ describe("The wallet's Worker", () => {
   });
 
   it("should answer anything else with a 404, and nothing but GET and HEAD", async () => {
-    for (const path of ["/", "/foo", "/WALLET/", "/walletx/"]) {
+    for (const path of ["/foo", "/WALLET/", "/walletx/"]) {
       const { asked, response } = await ask(path);
 
       expect(response.status).toBe(404);

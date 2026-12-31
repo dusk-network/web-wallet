@@ -1,8 +1,7 @@
 .DS_Store
 node_modules
 /build
-/deploy/site/wallet
-/deploy/site/_headers
+/deploy/site/
 /coverage
 /.svelte-kit
 /package
